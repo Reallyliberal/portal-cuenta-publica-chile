@@ -526,16 +526,46 @@
       'use strict';
 
       // ==========================================================
-      // CLAVES DE ACCESO (Cámbialas antes de subir a GitHub)
+      // VERIFICACIÓN CRIPTOGRÁFICA (SHA-256 CON SALT POR ROL)
+      // Ninguna contraseña se guarda en texto plano en este archivo.
       // ==========================================================
-      const ACCESS_KEYS = {
-        PRESIDENTE: 'PRES-2026',
-        FPCH: 'FPCH-2026',
-        PP: 'PP-2026',
-        PLC: 'PLC-2026',
-        USAL: 'USAL-2026',
-        CA: 'CA-2026'
+      const ACCESS_HASHES = {
+        "PRESIDENTE": {
+                "salt": "860c00350a77680ad552f48d",
+                "hash": "70440e6c835cf504a5249e20f7013ebb545fb00cfc2ed79ec2c84616b10e69de"
+              },
+        "FPCH": {
+                "salt": "ae6a380ef84f2f2f38792a9e",
+                "hash": "7381b22d7e103b119c08a8695e8adeee44419a2ded351f2f8c74241b3d420848"
+              },
+        "PP": {
+                "salt": "dfba5ca91613cc0a1b580bc0",
+                "hash": "993c84454cb85755569aa5140a08d79dcaf8e63799bc2d19c3f3f0597e1ee518"
+              },
+        "PLC": {
+                "salt": "6d6ceb2e91fa1e5667d8096a",
+                "hash": "61e37e429ba606c51afd51316a826c7ed6d97331bb56e8030cfa43ff3d7880f1"
+              },
+        "USAL": {
+                "salt": "614391c0e4c5084bfc7215a3",
+                "hash": "f811e65fc48e9e8fc66e7f4844b16789341ccf2614756281ec3f1d2076604a0e"
+              },
+        "CA": {
+                "salt": "047209d72789a68c23189558",
+                "hash": "40548f46e0a7eebb7be6054e583c53091617233a5678acffbda17b80299e660b"
+              }
       };
+
+      async function verifyPassword(role, plainPassword) {
+        const entry = ACCESS_HASHES[role];
+        if (!entry) return false;
+        const data = new TextEncoder().encode(`${entry.salt}:${role}:${plainPassword}`);
+        const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+        const hashHex = Array.from(new Uint8Array(hashBuffer))
+          .map((b) => b.toString(16).padStart(2, '0'))
+          .join('');
+        return hashHex === entry.hash;
+      }
 
       const PARTIES = [
         { id: 'FPCH', name: 'FPCH', fullName: 'Futuro por Chile', icon: '🦅', badge: 'bg-navy-900 text-white' },
@@ -765,17 +795,39 @@
         authModal.classList.remove('flex');
       });
 
-      document.getElementById('authForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('authName').value.trim();
-        const role = document.getElementById('authRole').value;
-        const pass = document.getElementById('authPass').value.trim();
+      let failedAttempts = 0;
+      let lockoutUntil = 0;
 
-        if (ACCESS_KEYS[role] !== pass) {
+      document.getElementById('authForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nowMs = Date.now();
+        if (nowMs < lockoutUntil) {
+          const secs = Math.ceil((lockoutUntil - nowMs) / 1000);
+          authError.textContent = `Demasiados intentos fallidos. Espera ${secs} segundos.`;
           authError.classList.remove('hidden');
           return;
         }
 
+        const name = document.getElementById('authName').value.trim();
+        const role = document.getElementById('authRole').value;
+        const pass = document.getElementById('authPass').value.trim();
+
+        const isValid = await verifyPassword(role, pass);
+        if (!isValid) {
+          failedAttempts += 1;
+          if (failedAttempts >= 5) {
+            lockoutUntil = Date.now() + 30000;
+            failedAttempts = 0;
+            authError.textContent = 'Demasiados intentos fallidos. Bloqueado por 30 segundos.';
+          } else {
+            authError.textContent = `Contraseña incorrecta para ese rol (intento ${failedAttempts}/5).`;
+          }
+          authError.classList.remove('hidden');
+          return;
+        }
+
+        failedAttempts = 0;
+        authError.classList.add('hidden');
         currentUser = { name, role };
         saveJSON(STORAGE_KEYS.USER, currentUser);
 
