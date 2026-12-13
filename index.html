@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal de Cuenta Pública, Decretos y Parlamento · Gran Coalición por Chile</title>
+  <meta name="description" content="Portal oficial de Cuenta Pública, registro de decretos con firmantes, Parlamento de los 5 Partidos y participación ciudadana de la Gran Coalición por Chile." />
+
+  <!-- Tipografía oficial moderna: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#071426',
+              900: '#0B1F3A',
+              800: '#132D52',
+              700: '#1D4173',
+            },
+            chileRed: '#D52B1E',
+            chileGold: '#D97706',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#F8FAFC] text-slate-800 font-sans antialiased selection:bg-navy-900 selection:text-white">
+
+  <!-- Barra superior de anuncio electoral -->
+  <div class="bg-navy-950 text-white text-xs sm:text-sm py-2.5 px-4 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 text-center">
+      <span class="inline-flex items-center gap-1.5 font-semibold text-amber-400">
+        <span class="w-2 h-2 rounded-full bg-chileRed animate-pulse"></span>
+        Elecciones Presidenciales · Los 2 Chile
+      </span>
+      <span class="hidden sm:inline text-slate-500">—</span>
+      <span class="text-slate-200">Domingo de <strong class="text-white">10:00 AM a 9:00 PM</strong> | Transparencia total desde el día 1</span>
+    </div>
+  </div>
+
+  <!-- Encabezado institucional -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <!-- Franja tricolor sutil -->
+    <div class="h-1 w-full flex">
+      <div class="w-1/3 bg-navy-900"></div>
+      <div class="w-1/3 bg-slate-200"></div>
+      <div class="w-1/3 bg-chileRed"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Identidad del Portal -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-navy-900 text-white flex items-center justify-center shadow-md group-hover:bg-navy-800 transition">
+            <span class="text-xl" aria-hidden="true">🦅</span>
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base lg:text-lg font-extrabold text-navy-900 leading-tight tracking-tight">
+              Portal de Cuenta Pública y Parlamento
+            </h1>
+            <p class="text-[11px] sm:text-xs font-medium text-slate-500">
+              Gran Coalición por Chile · Gobierno de los 5 Partidos
+            </p>
+          </div>
+        </a>
+
+        <!-- Navegación Desktop -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Navegación principal">
+          <a href="#cuenta-publica" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition">Cuenta Pública</a>
+          <a href="#parlamento" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition">Parlamento (5 Partidos)</a>
+          <a href="#decretos" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition">Decretos y Firmas</a>
+          <a href="#propuestas" class="ml-2 px-4 py-2 rounded-xl text-sm font-semibold bg-navy-900 text-white hover:bg-navy-800 shadow-sm transition">Propuestas</a>
+        </nav>
+
+        <!-- Botón menú móvil -->
+        <button id="mobileMenuBtn" type="button" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-navy-900">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú móvil desplegable -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+      <a href="#cuenta-publica" class="mobile-link block px-3 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">Cuenta Pública</a>
+      <a href="#parlamento" class="mobile-link block px-3 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">Parlamento (5 Partidos)</a>
+      <a href="#decretos" class="mobile-link block px-3 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">Decretos y Firmas</a>
+      <a href="#propuestas" class="mobile-link block px-3 py-3 rounded-xl text-sm font-semibold bg-navy-900 text-white text-center mt-2">Enviar Propuesta</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. SECCIÓN HERO -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white">
+      <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 28px 28px;"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
+        <div class="max-w-4xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs sm:text-sm font-medium text-amber-300 mb-6">
+            <span>🏛️</span>
+            <span>Plataforma Oficial de Transparencia · Los 2 Chile</span>
+          </div>
+
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white">
+            Cuenta Pública abierta, registro de decretos y Parlamento de los 5 partidos
+          </h2>
+
+          <p class="mt-5 text-base sm:text-lg text-slate-200 leading-relaxed max-w-3xl">
+            Cada indicador del país, cada decreto con su acta de firmantes y cada votación parlamentaria de los cinco partidos en un solo lugar. Reglas claras, trazabilidad pública y participación real para toda la comunidad.
+          </p>
+
+          <!-- Badges de los 5 partidos del Parlamento -->
+          <div class="mt-8 flex flex-wrap items-center gap-2.5">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs sm:text-sm font-semibold text-white">
+              🦅 FPCH
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs sm:text-sm font-semibold text-white">
+              🛡️ Partido Popular
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs sm:text-sm font-semibold text-white">
+              ⚖️ PLC
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs sm:text-sm font-semibold text-white">
+              🤝 USAL
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/40 text-xs sm:text-sm font-semibold text-amber-200">
+              ⭐ CA (Invitado Permanente)
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-xs sm:text-sm font-semibold text-emerald-200">
+              ✨ Abierto a PNC e Independientes
+            </span>
+          </div>
+
+          <!-- Botones CTA principales -->
+          <div class="mt-9 flex flex-col sm:flex-row gap-3.5">
+            <a href="#parlamento" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-chileRed hover:bg-red-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-red-950/30 transition">
+              <span>Ir al Parlamento de 5 Partidos</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </a>
+            <a href="#decretos" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white text-navy-900 hover:bg-slate-100 font-bold text-sm sm:text-base shadow-lg transition">
+              <span>Ver Decretos y Firmantes</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SECCIÓN CUENTA PÚBLICA (Indicadores Año 2 vs Año 3 + Balance de Gestión) -->
+    <section id="cuenta-publica" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-20">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-chileRed">Cuenta Pública Oficial · Datos Verificables</span>
+          <h3 class="mt-1 text-2xl sm:text-3xl font-extrabold text-navy-900">
+            Tablero de Cuenta Pública y Situación País
+          </h3>
+          <p class="mt-2 text-slate-600 max-w-2xl text-sm sm:text-base">
+            Revisa sin maquillaje el cierre del Año 2 y las metas concretas con las que la Gran Coalición rendirá cuentas trimestre a trimestre en el Año 3.
+          </p>
+        </div>
+
+        <!-- Selector interactivo Diagnóstico Año 2 vs Metas Año 3 -->
+        <div class="inline-flex p-1.5 rounded-2xl bg-slate-200/80 border border-slate-300/60 self-start lg:self-auto" role="tablist" aria-label="Vista de indicadores">
+          <button id="tabYear2" type="button" role="tab" aria-selected="true"
+            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-navy-900 text-white shadow-sm">
+            Cierre Oficial (Año 2)
+          </button>
+          <button id="tabYear3" type="button" role="tab" aria-selected="false"
+            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:text-navy-900">
+            Metas Gran Coalición (Año 3)
+          </button>
+        </div>
+      </div>
+
+      <!-- Tarjetas KPI -->
+      <div id="kpiGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Inyectado dinámicamente -->
+      </div>
+
+      <!-- Resumen Ejecutivo de Rendición de Cuentas -->
+      <div class="mt-10 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-navy-700">Compromisos de Auditoría y Transparencia</span>
+            <h4 class="text-lg sm:text-xl font-extrabold text-navy-900 mt-0.5">Resumen de Cuenta Pública · Ejes de Control</h4>
+          </div>
+          <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800 self-start md:self-auto">
+            ✓ Publicación abierta a todo el servidor
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6">
+          <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">1. Protección Social Blindada</div>
+            <p class="mt-2 text-sm font-bold text-navy-900">Gratuidad y PGU 100% intactas</p>
+            <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">
+              El ajuste del déficit fiscal (de 2,7% hacia el equilibrio) se hará eliminando programas duplicados o mal evaluados, sin recortar beneficios sociales esenciales.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">2. Rendición Ministerial</div>
+            <p class="mt-2 text-sm font-bold text-navy-900">Cada decreto con responsables</p>
+            <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">
+              Ningún decreto se publica de forma anónima: cada medida muestra quién la redactó, qué ministros la firmaron y cómo votaron los 5 partidos.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">3. Control de Deuda y Cárceles</div>
+            <p class="mt-2 text-sm font-bold text-navy-900">Metas verificables en Año 3</p>
+            <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">
+              Contener la deuda pública bajo el 46,7% del PIB y ejecutar un plan interpartidario para reducir el 147% de hacinamiento carcelario.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PARLAMENTO DE LOS 5 PARTIDOS (VOTACIONES INTERACTIVAS) -->
+    <section id="parlamento" class="py-16 sm:py-20 bg-white border-y border-slate-200 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Encabezado del Parlamento -->
+        <div class="rounded-3xl bg-navy-900 text-white p-6 sm:p-10 mb-12 shadow-xl relative overflow-hidden">
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7">
+              <span class="inline-block px-3 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider mb-3">
+                Parlamento Interpartidario · Reglas Claras
+              </span>
+              <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                Cámara de Votación de los 5 Partidos
+              </h3>
+              <p class="mt-3 text-slate-200 text-sm sm:text-base leading-relaxed">
+                Cada decreto y proyecto de ley se somete al voto transparente de las cinco fuerzas políticas (<strong class="text-white">FPCH, PP, PLC, USAL y CA</strong>). Se aprueba con mayoría simple (mínimo 3 de 5 partidos a favor) y queda registrado públicamente.
+              </p>
+            </div>
+            <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+              <div class="rounded-2xl bg-white/10 border border-white/15 p-4">
+                <div class="text-2xl font-extrabold text-amber-400">3 / 5</div>
+                <div class="text-xs sm:text-sm font-semibold text-white mt-1">Quórum de aprobación</div>
+                <p class="text-xs text-slate-300 mt-1">Ningún partido impone medidas solo.</p>
+              </div>
+              <div class="rounded-2xl bg-white/10 border border-white/15 p-4">
+                <div id="parlTotalCount" class="text-2xl font-extrabold text-emerald-400">6</div>
+                <div class="text-xs sm:text-sm font-semibold text-white mt-1">Proyectos en tabla</div>
+                <p class="text-xs text-slate-300 mt-1">Votación nominal por bancada.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra de resumen de las 5 bancadas -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-10" id="partiesSummary">
+          <!-- Inyectado dinámicamente -->
+        </div>
+
+        <!-- Tabla / Tarjetas de Votación Parlamentaria -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div>
+            <h4 class="text-xl sm:text-2xl font-extrabold text-navy-900">Sesión Parlamentaria en Curso</h4>
+            <p class="text-sm text-slate-600 mt-1">
+              Haz clic en el voto de cualquier partido para actualizar su postura en la sesión (<span class="font-semibold text-emerald-700">A favor</span>, <span class="font-semibold text-red-700">En contra</span> o <span class="font-semibold text-amber-700">Abstención</span>).
+            </p>
+          </div>
+          <button id="resetParliamentBtn" type="button"
+            class="self-start sm:self-auto px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition">
+            ↺ Restaurar votaciones base
+          </button>
+        </div>
+
+        <div id="parliamentBoard" class="space-y-5">
+          <!-- Inyectado dinámicamente -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. REGISTRO OFICIAL DE TODOS LOS DECRETOS Y FIRMANTES -->
+    <section id="decretos" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-20">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-chileRed">Diario Oficial · Trazabilidad Completa</span>
+          <h3 class="mt-1 text-2xl sm:text-3xl font-extrabold text-navy-900">
+            Registro de Todos los Decretos y Quién los Firmó
+          </h3>
+          <p class="mt-2 text-slate-600 max-w-2xl text-sm sm:text-base">
+            Consulta todos los decretos ejecutivos, su estado legislativo, los ministros y representantes que estamparon su firma y el respaldo ciudadano de cada norma.
+          </p>
+        </div>
+
+        <!-- Filtros de Decretos -->
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="decreeStatusFilter" aria-label="Filtrar por estado"
+            class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-navy-900">
+            <option value="ALL">Todos los estados</option>
+            <option value="Promulgado">Promulgado y Firmado</option>
+            <option value="En votación parlamentaria">En votación parlamentaria</option>
+            <option value="En consulta abierta">En consulta abierta</option>
+          </select>
+
+          <input id="decreeSearchInput" type="search" placeholder="Buscar decreto, ministerio o firmante..."
+            class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-700 w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-navy-900" />
+        </div>
+      </div>
+
+      <!-- Listado de decretos -->
+      <div id="decreesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Inyectado dinámicamente -->
+      </div>
+    </section>
+
+    <!-- 5. BUZÓN ABIERTO DE PARTICIPACIÓN CIUDADANA -->
+    <section id="propuestas" class="py-16 sm:py-20 bg-white border-t border-slate-200 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <span class="text-xs font-bold uppercase tracking-wider text-chileRed">Democracia Directa · Todos los Sectores</span>
+          <h3 class="mt-1 text-2xl sm:text-3xl font-extrabold text-navy-900">
+            Buzón Abierto de Participación Ciudadana
+          </h3>
+          <p class="mt-2 text-slate-600 max-w-2xl text-sm sm:text-base">
+            Cualquier ciudadano o militante —sin importar su partido— puede ingresar una propuesta concreta para que sea evaluada en el Parlamento de los 5 Partidos.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Formulario -->
+          <div class="lg:col-span-5 bg-[#F8FAFC] rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-7">
+            <h4 class="text-lg font-bold text-navy-900 mb-1">Ingresar nueva propuesta</h4>
+            <p class="text-xs text-slate-500 mb-5">Tu iniciativa se publicará de inmediato en el listado abierto.</p>
+
+            <form id="proposalForm" class="space-y-4">
+              <div>
+                <label for="propName" class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">Nombre o Usuario</label>
+                <input id="propName" type="text" required maxlength="50" placeholder="Ej: Ciudadano Chileno"
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-navy-900 transition" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="propParty" class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">Partido / Sector</label>
+                  <select id="propParty" required
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy-900 transition">
+                    <option value="Independiente">Independiente</option>
+                    <option value="FPCH">FPCH</option>
+                    <option value="PP">PP (Partido Popular)</option>
+                    <option value="PLC">PLC</option>
+                    <option value="USAL">USAL</option>
+                    <option value="CA">CA</option>
+                    <option value="PNC">PNC</option>
+                    <option value="REP">REP</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="propArea" class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">Área</label>
+                  <select id="propArea" required
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy-900 transition">
+                    <option value="Hacienda">Hacienda</option>
+                    <option value="Economía">Economía</option>
+                    <option value="Seguridad">Seguridad</option>
+                    <option value="Educación">Educación</option>
+                    <option value="Salud">Salud</option>
+                    <option value="Obras Públicas">Obras Públicas</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="propText" class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">Propuesta concreta</label>
+                <textarea id="propText" rows="4" required maxlength="400" placeholder="Describe tu medida o mejora para el Año 3..."
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-navy-900 transition resize-none"></textarea>
+              </div>
+
+              <button type="submit"
+                class="w-full py-3.5 px-5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                <span>Publicar Propuesta Ciudadana</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+              </button>
+            </form>
+          </div>
+
+          <!-- Listado en vivo -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 class="text-base sm:text-lg font-bold text-navy-900">
+                Propuestas recibidas (<span id="proposalCount">0</span>)
+              </h4>
+              <span class="text-xs font-medium text-slate-500">Ordenadas por apoyo ciudadano</span>
+            </div>
+
+            <div id="proposalsList" class="space-y-4">
+              <!-- Inyectado dinámicamente -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. FOOTER INSTITUCIONAL -->
+  <footer class="bg-navy-950 text-slate-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+        <div>
+          <p class="text-sm sm:text-base font-bold text-white">
+            Portal de Cuenta Pública y Parlamento · Gran Coalición por Chile (FPCH, PP, PLC, USAL) · El Cóndor 🦅🇨🇱
+          </p>
+          <p class="text-xs text-slate-400 mt-1">
+            Plataforma oficial de transparencia y votaciones de los 5 partidos para Los 2 Chile.
+          </p>
+        </div>
+        <div class="flex items-center gap-3 text-xs text-slate-400">
+          <a href="#cuenta-publica" class="hover:text-white transition">Cuenta Pública</a>
+          <span>·</span>
+          <a href="#parlamento" class="hover:text-white transition">Parlamento</a>
+          <span>·</span>
+          <a href="#decretos" class="hover:text-white transition">Decretos</a>
+          <span>·</span>
+          <a href="#propuestas" class="hover:text-white transition">Propuestas</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal: Acta Oficial de Decreto y Firmantes -->
+  <div id="decreeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="sticky top-0 bg-white/95 backdrop-blur border-b border-slate-200 px-6 py-4 flex items-center justify-between">
+        <div>
+          <span id="modalCode" class="text-[11px] font-extrabold uppercase tracking-wider text-chileRed">DECRETO</span>
+          <h4 id="modalTitle" class="text-lg font-extrabold text-navy-900">Título del Decreto</h4>
+        </div>
+        <button id="closeModalBtn" type="button" aria-label="Cerrar acta"
+          class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 hover:text-navy-900 transition">
+          ✕
+        </button>
+      </div>
+      <div id="modalBody" class="p-6 space-y-5">
+        <!-- Inyectado dinámicamente -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificación flotante (Toast) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="bg-navy-900 text-white px-5 py-3.5 rounded-2xl shadow-xl border border-white/15 flex items-center gap-3 text-sm font-semibold">
+      <span class="text-emerald-400">✓</span>
+      <span id="toastMessage">Acción registrada correctamente</span>
+    </div>
+  </div>
+
+  <!-- Lógica de la aplicación -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ==========================================
+      // 1. LOS 5 PARTIDOS DEL PARLAMENTO
+      // ==========================================
+      const PARTIES = [
+        { id: 'FPCH', name: 'FPCH', fullName: 'Futuro por Chile', icon: '🦅', badge: 'bg-navy-900 text-white' },
+        { id: 'PP', name: 'PP', fullName: 'Partido Popular', icon: '🛡️', badge: 'bg-blue-100 text-blue-800' },
+        { id: 'PLC', name: 'PLC', fullName: 'Partido Liberal Conservador', icon: '⚖️', badge: 'bg-amber-100 text-amber-800' },
+        { id: 'USAL', name: 'USAL', fullName: 'Unión Social y Libertad', icon: '🤝', badge: 'bg-emerald-100 text-emerald-800' },
+        { id: 'CA', name: 'CA', fullName: 'Chile Avanza', icon: '⭐', badge: 'bg-yellow-100 text-yellow-900' }
+      ];
+
+      // ==========================================
+      // 2. DATOS DE CUENTA PÚBLICA (AÑO 2 vs AÑO 3)
+      // ==========================================
+      const KPI_DATA = [
+        {
+          id: 'pib',
+          label: 'Crecimiento PIB',
+          valueY2: '-0,7%',
+          statusY2: 'En recesión (mejoró desde -1,2%)',
+          badgeColorY2: 'bg-red-100 text-red-700',
+          goalY3: 'Reactivación Productiva (+1,5%)',
+          descY2: 'Contracción económica persistente al cierre del Año 2.',
+          descY3: 'Salir de la recesión con reactivación productiva, inversión y certeza jurídica.',
+          icon: '📉'
+        },
+        {
+          id: 'deficit',
+          label: 'Déficit Fiscal',
+          valueY2: '2,7% del PIB',
+          statusY2: 'Al alza desde 1,8%',
+          badgeColorY2: 'bg-amber-100 text-amber-800',
+          goalY3: 'Orden Fiscal Responsable',
+          descY2: 'Presión fiscal acumulada que exige eficiencia en el gasto.',
+          descY3: 'Orden fiscal revisando programas duplicados sin tocar jamás la Gratuidad ni la PGU.',
+          icon: '⚖️'
+        },
+        {
+          id: 'deuda',
+          label: 'Deuda Pública',
+          valueY2: '46,7% del PIB',
+          statusY2: 'Subió desde 44,7%',
+          badgeColorY2: 'bg-amber-100 text-amber-800',
+          goalY3: 'Contención y Eficiencia',
+          descY2: 'Trayectoria ascendente que reduce el margen futuro del Estado.',
+          descY3: 'Contención de la deuda y eficiencia del gasto mediante evaluación técnica.',
+          icon: '🏛️'
+        },
+        {
+          id: 'desempleo',
+          label: 'Desempleo',
+          valueY2: '9,6%',
+          statusY2: 'Bajó levemente desde 9,8%',
+          badgeColorY2: 'bg-red-100 text-red-700',
+          goalY3: 'Empleo Formal y Pymes',
+          descY2: 'Cerca de uno de cada diez chilenos sigue buscando empleo formal.',
+          descY3: 'Empleo formal y agilización de permisos para Pymes con incentivos financiados.',
+          icon: '💼'
+        },
+        {
+          id: 'carceles',
+          label: 'Hacinamiento Carcelario',
+          valueY2: '147%',
+          statusY2: 'Situación crítica',
+          badgeColorY2: 'bg-red-100 text-red-700',
+          goalY3: 'Seguridad e Infraestructura',
+          descY2: '147 personas por cada 100 plazas disponibles en el sistema penitenciario.',
+          descY3: 'Infraestructura penitenciaria y seguridad integral coordinada entre los 5 partidos.',
+          icon: '🛡️'
+        },
+        {
+          id: 'seguridad',
+          label: 'Homicidios / Pobreza',
+          valueY2: '5,1 / 17,1%',
+          statusY2: 'Confianza inversora en 62',
+          badgeColorY2: 'bg-emerald-100 text-emerald-800',
+          goalY3: 'Consolidar Seguridad y Crecimiento',
+          descY2: 'Homicidios bajaron a 5,1 por 100 mil hab. y sensación de seguridad subió a 59.',
+          descY3: 'Mantener la tendencia a la baja en delitos con dotación policial en calle y foco territorial.',
+          icon: '📊'
+        }
+      ];
+
+      // ==========================================
+      // 3. TODOS LOS DECRETOS, FIRMANTES Y VOTOS DE LOS 5 PARTIDOS
+      // ==========================================
+      const DEFAULT_DECREES = [
+        {
+          id: 'dec-1',
+          code: 'DECRETO N° 001 · HACIENDA',
+          ministry: 'Ministerio de Hacienda',
+          date: '14 Dic 2026',
+          title: 'Blindaje Social y Eficiencia Fiscal',
+          description: 'Revisión y reasignación de programas duplicados o de bajo desempeño fiscal, blindando por ley la Gratuidad universitaria y la PGU.',
+          fullText: 'Artículo 1°: Instrúyase a la Dirección de Presupuestos realizar una auditoría trimestral de programas con evaluación deficiente. Artículo 2°: Prohíbase cualquier recorte presupuestario a la Pensión Garantizada Universal (PGU) y a la Gratuidad en Educación Superior. Artículo 3°: Todo ahorro fiscal se destinará a reducir el déficit desde 2,7% y financiar inversión en seguridad.',
+          status: 'Promulgado',
+          votes: 48,
+          signers: [
+            { name: 'El Cóndor', role: 'Presidente de la República', party: 'FPCH' },
+            { name: 'Equipo Técnico Hacienda', role: 'Ministro de Hacienda (Propuesto)', party: 'PP' },
+            { name: 'Mesa de Acuerdos', role: 'Refrendación Interpartidaria', party: 'PLC' }
+          ],
+          parliamentVotes: { FPCH: 'favor', PP: 'favor', PLC: 'favor', USAL: 'favor', CA: 'abstencion' }
+        },
+        {
+          id: 'dec-2',
+          code: 'DECRETO N° 002 · ECONOMÍA',
+          ministry: 'Ministerio de Economía',
+          date: '14 Dic 2026',
+          title: 'Impulso Pyme, Permisos Ágiles y Empleo Formal',
+          description: 'Ventanilla única digital con plazos máximos de 30 días para permisos sectoriales e incentivos financiados a la contratación formal.',
+          fullText: 'Artículo 1°: Créase la Ventanilla Única de Permisos Productivos con silencio administrativo positivo a los 30 días hábiles para micro, pequeñas y medianas empresas. Artículo 2°: Establézcase un incentivo tributario focalizado y financiado mediante reasignaciones para nuevos contratos indefinidos.',
+          status: 'Promulgado',
+          votes: 43,
+          signers: [
+            { name: 'El Cóndor', role: 'Presidente de la República', party: 'FPCH' },
+            { name: 'Fomez', role: 'Ministro de Economía (Propuesto)', party: 'PLC' },
+            { name: 'Raúl Ugarte', role: 'Desarrollo Social', party: 'USAL' }
+          ],
+          parliamentVotes: { FPCH: 'favor', PP: 'favor', PLC: 'favor', USAL: 'favor', CA: 'favor' }
+        },
+        {
+          id: 'dec-3',
+          code: 'DECRETO N° 003 · SEGURIDAD',
+          ministry: 'Ministerio de Seguridad Pública',
+          date: '15 Dic 2026',
+          title: 'Plan de Descongestión Carcelaria y Seguridad',
+          description: 'Construcción modular de nuevas plazas penitenciarias mediante alianzas público-privadas y reasignación de policías administrativos a las calles.',
+          fullText: 'Artículo 1°: Declárese prioridad nacional reducir el hacinamiento penitenciario desde el 147% actual mediante módulos de alta seguridad y separación de internos primerizos. Artículo 2°: Transfiérase personal policial en labores administrativas hacia patrullaje preventivo territorial.',
+          status: 'En votación parlamentaria',
+          votes: 54,
+          signers: [
+            { name: 'El Cóndor', role: 'Presidente de la República', party: 'FPCH' },
+            { name: 'Víctor Manuel', role: 'Seguridad / Interior (Propuesto)', party: 'PP' },
+            { name: 'Mesa de Seguridad', role: 'Comisión Interpartidaria', party: 'USAL' }
+          ],
+          parliamentVotes: { FPCH: 'favor', PP: 'favor', PLC: 'favor', USAL: 'favor', CA: 'favor' }
+        },
+        {
+          id: 'dec-4',
+          code: 'DECRETO N° 004 · INNOVACIÓN',
+          ministry: 'Ministerio de Ciencia y Trabajo',
+          date: '15 Dic 2026',
+          title: 'Resguardo a la Innovación y Capacitación Laboral',
+          description: 'Protección operativa a Corfo, ANID y las OTEC con auditoría de resultados para fortalecer la productividad sin perjudicar trabajadores.',
+          fullText: 'Artículo 1°: Garantícese la continuidad presupuestaria de Corfo y ANID orientada a productividad regional. Artículo 2°: Establézcanse metas de empleabilidad efectiva para los cursos impartidos por OTEC.',
+          status: 'En votación parlamentaria',
+          votes: 35,
+          signers: [
+            { name: 'El Cóndor', role: 'Presidente de la República', party: 'FPCH' },
+            { name: 'José María Rajoy', role: 'SEGPRES (Propuesto)', party: 'PP' }
+          ],
+          parliamentVotes: { FPCH: 'favor', PP: 'favor', PLC: 'favor', USAL: 'abstencion', CA: 'abstencion' }
+        },
+        {
+          id: 'dec-5',
+          code: 'DECRETO N° 005 · PROBIDAD',
+          ministry: 'Ministerio Secretaría General de la Presidencia',
+          date: '16 Dic 2026',
+          title: 'Estatuto del Parlamento de los 5 Partidos y Cuenta Pública Digital',
+          description: 'Institucionaliza la votación obligatoria de los 5 partidos en leyes y decretos mayores, publicando cada firma y voto en este portal.',
+          fullText: 'Artículo 1°: Todo decreto supremo de impacto fiscal o institucional será publicado previamente en el Portal de Cuenta Pública con identificación de sus firmantes. Artículo 2°: Los cinco partidos con representación (FPCH, PP, PLC, USAL y CA) dispondrán de voto nominal público en la Cámara de Acuerdos.',
+          status: 'Promulgado',
+          votes: 61,
+          signers: [
+            { name: 'El Cóndor', role: 'Presidente de la República', party: 'FPCH' },
+            { name: 'Zorro Almeida', role: 'Representante Parlamentario', party: 'PP' },
+            { name: 'Costero 81', role: 'Representante Parlamentario', party: 'PLC' },
+            { name: 'Raúl Ugarte', role: 'Representante Parlamentario', party: 'USAL' }
+          ],
+          parliamentVotes: { FPCH: 'favor', PP: 'favor', PLC: 'favor', USAL: 'favor', CA: 'abstencion' }
+        },
+        {
+          id: 'dec-6',
+          code: 'DECRETO N° 006 · REGLAS DEMOCRÁTICAS',
+          ministry: 'Ministerio del Interior',
+          date: '16 Dic 2026',
+          title: 'Respeto a los Plazos Constitucionales y Alternancia',
+          description: 'Ratifica las reglas originales de duración del mandato sin modificaciones unilaterales, asegurando alternancia democrática.',
+          fullText: 'Artículo único: El Ejecutivo se compromete a respetar estrictamente las reglas y plazos vigentes de la simulación, sometiendo cualquier reforma institucional futura a un quórum reforzado de 4 de 5 partidos.',
+          status: 'En consulta abierta',
+          votes: 49,
+          signers: [
+            { name: 'El Cóndor', role: 'Presidente de la República', party: 'FPCH' },
+            { name: 'Costero 81', role: 'Patrocinante', party: 'PLC' }
+          ],
+          parliamentVotes: { FPCH: 'favor', PP: 'favor', PLC: 'favor', USAL: 'favor', CA: 'contra' }
+        }
+      ];
+
+      // ==========================================
+      // 4. PROPUESTAS CIUDADANAS INICIALES
+      // ==========================================
+      const DEFAULT_PROPOSALS = [
+        {
+          id: 'prop-seed-1',
+          name: 'Martín Valdés',
+          party: 'PP',
+          area: 'Hacienda',
+          text: 'Publicar un informe trimestral abierto de ejecución presupuestaria por ministerio para que los 5 partidos puedan fiscalizar el ahorro fiscal.',
+          votes: 19,
+          createdAt: 'Hace 2 horas'
+        },
+        {
+          id: 'prop-seed-2',
+          name: 'Camila Rojas',
+          party: 'Independiente',
+          area: 'Economía',
+          text: 'Crear una ventanilla única digital con silencio administrativo positivo para que las Pymes obtengan permisos municipales y sectoriales en menos de 30 días.',
+          votes: 15,
+          createdAt: 'Hace 1 hora'
+        },
+        {
+          id: 'prop-seed-3',
+          name: 'Andrés Salgado',
+          party: 'USAL',
+          area: 'Seguridad',
+          text: 'Destinar los ahorros de programas mal evaluados a financiar plazas carcelarias modulares y separar a primerizos del crimen organizado.',
+          votes: 12,
+          createdAt: 'Hace 35 min'
+        }
+      ];
+
+      // Claves de almacenamiento local
+      const STORAGE_KEYS = {
+        DECREE_VOTES: 'gc_decree_votes_v2',
+        DECREE_USER_VOTED: 'gc_decree_user_voted_v2',
+        PARLIAMENT_VOTES: 'gc_parliament_votes_v2',
+        PROPOSALS: 'gc_proposals_v2',
+        PROPOSAL_USER_VOTED: 'gc_proposal_user_voted_v2'
+      };
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function saveJSON(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {}
+      }
+
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function getPartyBadgeColor(party) {
+        const map = {
+          FPCH: 'bg-navy-900 text-white',
+          PP: 'bg-blue-100 text-blue-800',
+          PLC: 'bg-amber-100 text-amber-800',
+          USAL: 'bg-emerald-100 text-emerald-800',
+          CA: 'bg-yellow-100 text-yellow-900',
+          PNC: 'bg-purple-100 text-purple-800',
+          REP: 'bg-indigo-100 text-indigo-800',
+          Independiente: 'bg-slate-200 text-slate-800'
+        };
+        return map[party] || 'bg-slate-200 text-slate-800';
+      }
+
+      // Toast
+      let toastTimer = null;
+      function showToast(message) {
+        const toast = document.getElementById('toast');
+        const msgEl = document.getElementById('toastMessage');
+        msgEl.textContent = message;
+        toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+        toast.classList.add('translate-y-0', 'opacity-100');
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+          toast.classList.remove('translate-y-0', 'opacity-100');
+        }, 2800);
+      }
+
+      // ==========================================
+      // RENDER: CUENTA PÚBLICA (KPIs)
+      // ==========================================
+      let currentKpiMode = 'year2';
+
+      function renderKPIs() {
+        const grid = document.getElementById('kpiGrid');
+        const isY2 = currentKpiMode === 'year2';
+
+        grid.innerHTML = KPI_DATA.map((item) => {
+          if (isY2) {
+            return `
+              <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">${item.label}</span>
+                    <span class="text-lg" aria-hidden="true">${item.icon}</span>
+                  </div>
+                  <div class="text-3xl font-extrabold text-navy-900 tracking-tight">${item.valueY2}</div>
+                  <span class="inline-block mt-2 px-2.5 py-1 rounded-lg text-xs font-bold ${item.badgeColorY2}">
+                    ${item.statusY2}
+                  </span>
+                  <p class="mt-3 text-sm text-slate-600 leading-relaxed">${item.descY2}</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-semibold text-navy-700">
+                  Cierre oficial Año 2 · Los 2 Chile
+                </div>
+              </article>
+            `;
+          } else {
+            return `
+              <article class="bg-gradient-to-br from-white to-slate-50 rounded-2xl border-2 border-navy-900/15 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-navy-700">${item.label}</span>
+                    <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800">Meta Año 3</span>
+                  </div>
+                  <div class="text-xl font-extrabold text-navy-900 tracking-tight">${item.goalY3}</div>
+                  <p class="mt-2.5 text-sm text-slate-700 leading-relaxed">${item.descY3}</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-between text-xs">
+                  <span class="text-slate-500 font-medium">Base Año 2:</span>
+                  <span class="font-bold text-slate-700">${item.valueY2}</span>
+                </div>
+              </article>
+            `;
+          }
+        }).join('');
+      }
+
+      const tabYear2 = document.getElementById('tabYear2');
+      const tabYear3 = document.getElementById('tabYear3');
+
+      function setKpiMode(mode) {
+        currentKpiMode = mode;
+        const activeClasses = ['bg-navy-900', 'text-white', 'shadow-sm'];
+        const inactiveClasses = ['text-slate-600', 'hover:text-navy-900'];
+
+        if (mode === 'year2') {
+          tabYear2.classList.add(...activeClasses);
+          tabYear2.classList.remove(...inactiveClasses);
+          tabYear2.setAttribute('aria-selected', 'true');
+          tabYear3.classList.remove(...activeClasses);
+          tabYear3.classList.add(...inactiveClasses);
+          tabYear3.setAttribute('aria-selected', 'false');
+        } else {
+          tabYear3.classList.add(...activeClasses);
+          tabYear3.classList.remove(...inactiveClasses);
+          tabYear3.setAttribute('aria-selected', 'true');
+          tabYear2.classList.remove(...activeClasses);
+          tabYear2.classList.add(...inactiveClasses);
+          tabYear2.setAttribute('aria-selected', 'false');
+        }
+        renderKPIs();
+      }
+
+      tabYear2.addEventListener('click', () => setKpiMode('year2'));
+      tabYear3.addEventListener('click', () => setKpiMode('year3'));
+
+      // ==========================================
+      // RENDER: PARLAMENTO DE LOS 5 PARTIDOS
+      // ==========================================
+      let parliamentVotesState = loadJSON(STORAGE_KEYS.PARLIAMENT_VOTES, {});
+
+      function getPartyVote(decree, partyId) {
+        if (parliamentVotesState[decree.id] && parliamentVotesState[decree.id][partyId]) {
+          return parliamentVotesState[decree.id][partyId];
+        }
+        return decree.parliamentVotes[partyId] || 'abstencion';
+      }
+
+      function cycleVote(current) {
+        if (current === 'favor') return 'abstencion';
+        if (current === 'abstencion') return 'contra';
+        return 'favor';
+      }
+
+      function getVoteStyle(vote) {
+        if (vote === 'favor') {
+          return {
+            label: 'A favor',
+            short: '✓ A favor',
+            btn: 'bg-emerald-50 border-emerald-300 text-emerald-800 hover:bg-emerald-100',
+            bar: 'bg-emerald-500'
+          };
+        }
+        if (vote === 'contra') {
+          return {
+            label: 'En contra',
+            short: '✕ En contra',
+            btn: 'bg-red-50 border-red-300 text-red-800 hover:bg-red-100',
+            bar: 'bg-red-500'
+          };
+        }
+        return {
+          label: 'Abstención',
+          short: '• Abstención',
+          btn: 'bg-amber-50 border-amber-300 text-amber-800 hover:bg-amber-100',
+          bar: 'bg-amber-400'
+        };
+      }
+
+      function renderParliament() {
+        document.getElementById('parlTotalCount').textContent = DEFAULT_DECREES.length;
+
+        // 1. Resumen por bancada
+        const summaryEl = document.getElementById('partiesSummary');
+        summaryEl.innerHTML = PARTIES.map((party) => {
+          let favorCount = 0;
+          DEFAULT_DECREES.forEach((d) => {
+            if (getPartyVote(d, party.id) === 'favor') favorCount++;
+          });
+          return `
+            <div class="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${party.badge}">${party.icon} ${party.name}</span>
+                <span class="text-xs font-bold text-emerald-700">${favorCount}/${DEFAULT_DECREES.length} a favor</span>
+              </div>
+              <p class="mt-2 text-xs font-semibold text-slate-600">${party.fullName}</p>
+            </div>
+          `;
+        }).join('');
+
+        // 2. Tablero por decreto
+        const board = document.getElementById('parliamentBoard');
+        board.innerHTML = DEFAULT_DECREES.map((dec) => {
+          let favor = 0, contra = 0, abstencion = 0;
+          PARTIES.forEach((p) => {
+            const v = getPartyVote(dec, p.id);
+            if (v === 'favor') favor++;
+            else if (v === 'contra') contra++;
+            else abstencion++;
+          });
+
+          let resultBadge = '';
+          if (favor >= 3) {
+            resultBadge = '<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">✓ APROBADO (' + favor + '/5)</span>';
+          } else if (contra >= 3) {
+            resultBadge = '<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-red-100 text-red-800">✕ RECHAZADO (' + contra + '/5)</span>';
+          } else {
+            resultBadge = '<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800">⏳ SIN QUÓRUM (' + favor + '/5)</span>';
+          }
+
+          const partyButtons = PARTIES.map((p) => {
+            const v = getPartyVote(dec, p.id);
+            const st = getVoteStyle(v);
+            return `
+              <button type="button" data-dec-id="${dec.id}" data-party-id="${p.id}"
+                class="parl-vote-btn flex flex-col items-start justify-between p-3 rounded-xl border text-left transition ${st.btn}"
+                title="Haz clic para cambiar el voto de ${p.name}">
+                <div class="flex items-center justify-between w-full gap-1">
+                  <span class="text-xs font-extrabold">${p.icon} ${p.name}</span>
+                </div>
+                <span class="mt-1.5 text-[11px] font-bold">${st.short}</span>
+              </button>
+            `;
+          }).join('');
+
+          return `
+            <article class="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5 sm:p-6 shadow-sm">
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+                <div>
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-navy-700">${dec.code}</span>
+                  <h5 class="text-base sm:text-lg font-extrabold text-navy-900 mt-0.5">${dec.title}</h5>
+                </div>
+                <div class="flex items-center gap-2 self-start md:self-auto">
+                  ${resultBadge}
+                </div>
+              </div>
+
+              <!-- Barra proporcional de votación -->
+              <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden flex mb-4">
+                <div class="bg-emerald-500 h-full transition-all duration-300" style="width: ${(favor / 5) * 100}%"></div>
+                <div class="bg-amber-400 h-full transition-all duration-300" style="width: ${(abstencion / 5) * 100}%"></div>
+                <div class="bg-red-500 h-full transition-all duration-300" style="width: ${(contra / 5) * 100}%"></div>
+              </div>
+
+              <!-- Botones de los 5 partidos -->
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                ${partyButtons}
+              </div>
+
+              <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                <span>Conteo nominal: <strong class="text-emerald-700">${favor} a favor</strong> · <strong class="text-amber-700">${abstencion} abstención</strong> · <strong class="text-red-700">${contra} en contra</strong></span>
+                <button type="button" data-open-modal="${dec.id}" class="open-modal-btn font-bold text-navy-700 hover:text-navy-900 underline">
+                  Ver acta y firmantes →
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        // Eventos para cambiar votos parlamentarios
+        document.querySelectorAll('.parl-vote-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const decId = btn.getAttribute('data-dec-id');
+            const partyId = btn.getAttribute('data-party-id');
+            const dec = DEFAULT_DECREES.find((d) => d.id === decId);
+            if (!dec) return;
+
+            const current = getPartyVote(dec, partyId);
+            const next = cycleVote(current);
+
+            if (!parliamentVotesState[decId]) parliamentVotesState[decId] = {};
+            parliamentVotesState[decId][partyId] = next;
+            saveJSON(STORAGE_KEYS.PARLIAMENT_VOTES, parliamentVotesState);
+
+            renderParliament();
+            showToast(`Voto de ${partyId} actualizado a: ${getVoteStyle(next).label}`);
+          });
+        });
+
+        bindModalButtons();
+      }
+
+      document.getElementById('resetParliamentBtn').addEventListener('click', () => {
+        parliamentVotesState = {};
+        saveJSON(STORAGE_KEYS.PARLIAMENT_VOTES, parliamentVotesState);
+        renderParliament();
+        showToast('Votaciones parlamentarias restauradas a su estado base');
+      });
+
+      // ==========================================
+      // RENDER: REGISTRO DE DECRETOS Y FIRMANTES
+      // ==========================================
+      let decreeVotes = loadJSON(STORAGE_KEYS.DECREE_VOTES, {});
+      let decreeUserVoted = loadJSON(STORAGE_KEYS.DECREE_USER_VOTED, {});
+
+      function getDecreeVoteCount(decree) {
+        return typeof decreeVotes[decree.id] === 'number' ? decreeVotes[decree.id] : decree.votes;
+      }
+
+      function getStatusBadge(status) {
+        if (status === 'Promulgado') return 'bg-emerald-100 text-emerald-800';
+        if (status === 'En votación parlamentaria') return 'bg-blue-100 text-blue-800';
+        return 'bg-amber-100 text-amber-800';
+      }
+
+      function renderDecrees() {
+        const grid = document.getElementById('decreesGrid');
+        const statusFilter = document.getElementById('decreeStatusFilter').value;
+        const searchTerm = document.getElementById('decreeSearchInput').value.trim().toLowerCase();
+
+        const filtered = DEFAULT_DECREES.filter((dec) => {
+          const matchesStatus = statusFilter === 'ALL' || dec.status === statusFilter;
+          const signersText = dec.signers.map((s) => `${s.name} ${s.role} ${s.party}`).join(' ').toLowerCase();
+          const haystack = `${dec.code} ${dec.title} ${dec.ministry} ${dec.description} ${signersText}`.toLowerCase();
+          const matchesSearch = !searchTerm || haystack.includes(searchTerm);
+          return matchesStatus && matchesSearch;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="md:col-span-2 text-center py-12 bg-white rounded-2xl border border-slate-200 text-slate-500 text-sm">
+              No se encontraron decretos con ese filtro o búsqueda.
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = filtered.map((dec) => {
+          const count = getDecreeVoteCount(dec);
+          const voted = Boolean(decreeUserVoted[dec.id]);
+
+          const signersHTML = dec.signers.map((s) => `
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs">
+              <span class="font-bold text-navy-900">${escapeHTML(s.name)}</span>
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${getPartyBadgeColor(s.party)}">${escapeHTML(s.party)}</span>
+            </div>
+          `).join('');
+
+          return `
+            <article class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between shadow-sm hover:border-navy-700/40 transition">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-navy-700">${dec.code}</span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold ${getStatusBadge(dec.status)}">
+                    ${dec.status}
+                  </span>
+                </div>
+
+                <h4 class="text-lg font-extrabold text-navy-900">${dec.title}</h4>
+                <p class="text-xs font-medium text-slate-400 mt-0.5">${dec.ministry} · ${dec.date}</p>
+                <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">${dec.description}</p>
+
+                <!-- Bloque de firmantes -->
+                <div class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">
+                    ✍️ Firmado y refrendado por:
+                  </div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${signersHTML}
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                <button type="button" data-open-modal="${dec.id}"
+                  class="open-modal-btn text-xs sm:text-sm font-bold text-navy-700 hover:text-navy-900 underline">
+                  Ver texto y acta de firmas
+                </button>
+
+                <button type="button" data-decree-id="${dec.id}"
+                  class="decree-vote-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+                    voted
+                      ? 'bg-emerald-600 text-white shadow-sm'
+                      : 'bg-slate-100 text-navy-900 hover:bg-navy-900 hover:text-white'
+                  }">
+                  <span>${voted ? '✓ Apoyado' : '👍 Apoyar'}</span>
+                  <span class="px-2 py-0.5 rounded-md ${voted ? 'bg-white/20 text-white' : 'bg-white text-navy-900'}">${count}</span>
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.decree-vote-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-decree-id');
+            const decree = DEFAULT_DECREES.find((d) => d.id === id);
+            if (!decree) return;
+
+            const current = getDecreeVoteCount(decree);
+            if (decreeUserVoted[id]) {
+              decreeVotes[id] = Math.max(0, current - 1);
+              delete decreeUserVoted[id];
+              showToast('Apoyo retirado del decreto');
+            } else {
+              decreeVotes[id] = current + 1;
+              decreeUserVoted[id] = true;
+              showToast('¡Gracias! Tu apoyo al decreto fue registrado');
+            }
+
+            saveJSON(STORAGE_KEYS.DECREE_VOTES, decreeVotes);
+            saveJSON(STORAGE_KEYS.DECREE_USER_VOTED, decreeUserVoted);
+            renderDecrees();
+          });
+        });
+
+        bindModalButtons();
+      }
+
+      document.getElementById('decreeStatusFilter').addEventListener('change', renderDecrees);
+      document.getElementById('decreeSearchInput').addEventListener('input', renderDecrees);
+
+      // ==========================================
+      // MODAL: ACTA DE DECRETO Y FIRMANTES
+      // ==========================================
+      const modal = document.getElementById('decreeModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+
+      function openDecreeModal(decreeId) {
+        const dec = DEFAULT_DECREES.find((d) => d.id === decreeId);
+        if (!dec) return;
+
+        document.getElementById('modalCode').textContent = `${dec.code} · ${dec.date}`;
+        document.getElementById('modalTitle').textContent = dec.title;
+
+        const votesSummary = PARTIES.map((p) => {
+          const v = getPartyVote(dec, p.id);
+          const st = getVoteStyle(v);
+          return `
+            <div class="flex items-center justify-between px-3 py-2 rounded-xl border ${st.btn}">
+              <span class="text-xs font-extrabold">${p.icon} ${p.name}</span>
+              <span class="text-xs font-bold">${st.short}</span>
+            </div>
+          `;
+        }).join('');
+
+        const signersRows = dec.signers.map((s) => `
+          <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div>
+              <div class="text-sm font-bold text-navy-900">${escapeHTML(s.name)}</div>
+              <div class="text-xs text-slate-500">${escapeHTML(s.role)}</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${getPartyBadgeColor(s.party)}">${escapeHTML(s.party)}</span>
+          </div>
+        `).join('');
+
+        document.getElementById('modalBody').innerHTML = `
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-bold ${getStatusBadge(dec.status)}">${dec.status}</span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">${dec.ministry}</span>
+          </div>
+
+          <div>
+            <h5 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Texto Dispositivo del Decreto</h5>
+            <p class="text-sm text-slate-700 leading-relaxed bg-slate-50 p-4 rounded-2xl border border-slate-200">
+              ${escapeHTML(dec.fullText)}
+            </p>
+          </div>
+
+          <div>
+            <h5 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Registro de Firmantes</h5>
+            <div class="space-y-2">${signersRows}</div>
+          </div>
+
+          <div>
+            <h5 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Votación en el Parlamento de los 5 Partidos</h5>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${votesSummary}</div>
+          </div>
+        `;
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeDecreeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function bindModalButtons() {
+        document.querySelectorAll('.open-modal-btn').forEach((btn) => {
+          btn.onclick = () => openDecreeModal(btn.getAttribute('data-open-modal'));
+        });
+      }
+
+      closeModalBtn.addEventListener('click', closeDecreeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeDecreeModal();
+      });
+
+      // ==========================================
+      // RENDER: BUZÓN DE PROPUESTAS CIUDADANAS
+      // ==========================================
+      let proposals = loadJSON(STORAGE_KEYS.PROPOSALS, DEFAULT_PROPOSALS);
+      let proposalUserVoted = loadJSON(STORAGE_KEYS.PROPOSAL_USER_VOTED, {});
+
+      function renderProposals() {
+        const list = document.getElementById('proposalsList');
+        const countEl = document.getElementById('proposalCount');
+        countEl.textContent = proposals.length;
+
+        const sorted = [...proposals].sort((a, b) => b.votes - a.votes);
+
+        list.innerHTML = sorted.map((p) => {
+          const voted = Boolean(proposalUserVoted[p.id]);
+          return `
+            <article class="bg-[#F8FAFC] rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-slate-300 transition">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-bold text-sm text-navy-900">${escapeHTML(p.name)}</span>
+                  <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold ${getPartyBadgeColor(p.party)}">${escapeHTML(p.party)}</span>
+                  <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-white text-slate-600 border border-slate-200">${escapeHTML(p.area)}</span>
+                </div>
+                <span class="text-xs text-slate-400">${escapeHTML(p.createdAt || 'Recién publicada')}</span>
+              </div>
+              <p class="text-sm text-slate-700 leading-relaxed">${escapeHTML(p.text)}</p>
+              <div class="mt-4 flex justify-end">
+                <button type="button" data-prop-id="${p.id}"
+                  class="prop-vote-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
+                    voted
+                      ? 'bg-navy-900 text-white'
+                      : 'bg-white border border-slate-200 text-slate-700 hover:bg-navy-900 hover:text-white'
+                  }">
+                  <span>${voted ? '✓ Apoyada' : '▲ Apoyar propuesta'}</span>
+                  <span class="ml-1 px-1.5 py-0.5 rounded ${voted ? 'bg-white/20' : 'bg-slate-100 text-navy-900'}">${p.votes}</span>
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.prop-vote-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-prop-id');
+            const idx = proposals.findIndex((item) => item.id === id);
+            if (idx === -1) return;
+
+            if (proposalUserVoted[id]) {
+              proposals[idx].votes = Math.max(0, proposals[idx].votes - 1);
+              delete proposalUserVoted[id];
+            } else {
+              proposals[idx].votes += 1;
+              proposalUserVoted[id] = true;
+              showToast('Apoyo sumado a la propuesta ciudadana');
+            }
+
+            saveJSON(STORAGE_KEYS.PROPOSALS, proposals);
+            saveJSON(STORAGE_KEYS.PROPOSAL_USER_VOTED, proposalUserVoted);
+            renderProposals();
+          });
+        });
+      }
+
+      document.getElementById('proposalForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById('propName');
+        const partyInput = document.getElementById('propParty');
+        const areaInput = document.getElementById('propArea');
+        const textInput = document.getElementById('propText');
+
+        const name = nameInput.value.trim();
+        const text = textInput.value.trim();
+        if (!name || !text) return;
+
+        const newProposal = {
+          id: 'prop-' + Date.now(),
+          name,
+          party: partyInput.value,
+          area: areaInput.value,
+          text,
+          votes: 1,
+          createdAt: 'Ahora mismo'
+        };
+
+        proposals.unshift(newProposal);
+        proposalUserVoted[newProposal.id] = true;
+
+        saveJSON(STORAGE_KEYS.PROPOSALS, proposals);
+        saveJSON(STORAGE_KEYS.PROPOSAL_USER_VOTED, proposalUserVoted);
+
+        nameInput.value = '';
+        textInput.value = '';
+        renderProposals();
+        showToast('¡Propuesta publicada en el Buzón Abierto!');
+      });
+
+      // Menú móvil
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Inicialización
+      renderKPIs();
+      renderParliament();
+      renderDecrees();
+      renderProposals();
+    })();
+  </script>
+</body>
+</html>
