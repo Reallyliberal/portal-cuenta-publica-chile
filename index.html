@@ -49,9 +49,11 @@
         <span id="topSessionText" class="text-slate-200">Sesión Parlamentaria: <strong class="text-white">ACTIVA</strong></span>
       </div>
       <div class="text-slate-300 flex items-center gap-3">
-        <span>🗳️ Cuenta Pública vía Google Forms</span>
+        <span id="liveSyncBadge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white/10 text-[11px] font-bold text-amber-300">
+          ● Conectando...
+        </span>
         <span class="hidden sm:inline text-white/30">|</span>
-        <span class="hidden sm:inline text-amber-300 font-semibold">Actualización diaria</span>
+        <span class="hidden sm:inline">🗳️ Cuenta Pública vía Google Forms</span>
       </div>
     </div>
   </div>
@@ -501,7 +503,24 @@
     </div>
   </div>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAymGJ5KvVNaJcbCxiKPcievfQwQ_r1q-E",
+      authDomain: "parlamento-chile.firebaseapp.com",
+      databaseURL: "https://parlamento-chile-default-rtdb.firebaseio.com",
+      projectId: "parlamento-chile",
+      storageBucket: "parlamento-chile.firebasestorage.app",
+      messagingSenderId: "1005504184867",
+      appId: "1:1005504184867:web:3a4f653d403ec7c34b2796",
+      measurementId: "G-VCS460T6RG"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
     (function () {
       'use strict';
 
@@ -680,13 +699,52 @@
         }, 2600);
       }
 
-      // Estado
+      // Estado local + sincronización en vivo con Firebase
       let currentUser = loadJSON(STORAGE_KEYS.USER, null);
-      let sessionOpen = loadJSON(STORAGE_KEYS.SESSION_OPEN, true);
-      let meetings = loadJSON(STORAGE_KEYS.MEETINGS, DEFAULT_MEETINGS);
-      let attendance = loadJSON(STORAGE_KEYS.ATTENDANCE, [{ name: 'El Cóndor', role: 'PRESIDENTE', time: 'Inicio' }]);
-      let parliamentVotesState = loadJSON(STORAGE_KEYS.PARLIAMENT_VOTES, {});
-      let gFormConfig = loadJSON(STORAGE_KEYS.GFORM, { url: 'https://docs.google.com/forms/', approval: 78, votes: 64 });
+      let sessionOpen = true;
+      let meetings = DEFAULT_MEETINGS;
+      let attendance = [{ name: 'El Cóndor', role: 'PRESIDENTE', time: 'Inicio' }];
+      let parliamentVotesState = {};
+      let gFormConfig = { url: 'https://docs.google.com/forms/', approval: 78, votes: 64 };
+
+      function syncToFirebase(path, value) {
+        set(ref(db, `portal/${path}`), value).catch((err) => {
+          console.error('Error sincronizando con Firebase:', err);
+          showToast('Error al guardar en vivo (revisa reglas de Firebase)');
+        });
+      }
+
+      // Escuchar cambios en vivo desde Firebase
+      const liveSyncBadge = document.getElementById('liveSyncBadge');
+      onValue(ref(db, 'portal'), (snapshot) => {
+        const data = snapshot.val();
+        liveSyncBadge.textContent = '🟢 En vivo';
+        liveSyncBadge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/20 text-[11px] font-bold text-emerald-300';
+
+        if (!data) {
+          // Inicializar la base de datos la primera vez
+          syncToFirebase('sessionOpen', sessionOpen);
+          syncToFirebase('meetings', meetings);
+          syncToFirebase('attendance', attendance);
+          syncToFirebase('parliamentVotes', parliamentVotesState);
+          syncToFirebase('gFormConfig', gFormConfig);
+          return;
+        }
+
+        if (typeof data.sessionOpen === 'boolean') sessionOpen = data.sessionOpen;
+        if (Array.isArray(data.meetings)) meetings = data.meetings;
+        if (Array.isArray(data.attendance)) attendance = data.attendance;
+        if (data.parliamentVotes && typeof data.parliamentVotes === 'object') parliamentVotesState = data.parliamentVotes;
+        if (data.gFormConfig && typeof data.gFormConfig === 'object') gFormConfig = data.gFormConfig;
+
+        renderMeetings();
+        renderGoogleFormBox();
+        updateAuthUI();
+      }, (error) => {
+        console.error('Error de lectura Firebase:', error);
+        liveSyncBadge.textContent = '🔴 Sin conexión';
+        liveSyncBadge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-red-500/20 text-[11px] font-bold text-red-300';
+      });
 
       // ==========================================================
       // SISTEMA DE PESTAÑAS (UX LIMPIA)
@@ -824,7 +882,7 @@
         const now = new Date().toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
         attendance.unshift({ name, role, time: `Hoy ${now}` });
         attendance = attendance.slice(0, 15);
-        saveJSON(STORAGE_KEYS.ATTENDANCE, attendance);
+        syncToFirebase('attendance', attendance);
 
         document.getElementById('authPass').value = '';
         authModal.classList.add('hidden');
@@ -843,7 +901,7 @@
       document.getElementById('toggleSessionBtn').addEventListener('click', () => {
         if (!currentUser || currentUser.role !== 'PRESIDENTE') return;
         sessionOpen = !sessionOpen;
-        saveJSON(STORAGE_KEYS.SESSION_OPEN, sessionOpen);
+        syncToFirebase('sessionOpen', sessionOpen);
         updateAuthUI();
         showToast(sessionOpen ? 'Sesión Parlamentaria ABIERTA' : 'Sesión Parlamentaria CERRADA');
       });
@@ -945,7 +1003,7 @@
             const next = cycleVote(getPartyVote(dec, partyId));
             if (!parliamentVotesState[decId]) parliamentVotesState[decId] = {};
             parliamentVotesState[decId][partyId] = next;
-            saveJSON(STORAGE_KEYS.PARLIAMENT_VOTES, parliamentVotesState);
+            syncToFirebase('parliamentVotes', parliamentVotesState);
             renderParliament();
             showToast(`Voto de ${partyId}: ${getVoteStyle(next).label}`);
           });
@@ -1008,9 +1066,9 @@
           host: `${currentUser.name} (Presidente)`,
           active: true
         });
-        saveJSON(STORAGE_KEYS.MEETINGS, meetings);
+        syncToFirebase('meetings', meetings);
         sessionOpen = true;
-        saveJSON(STORAGE_KEYS.SESSION_OPEN, true);
+        syncToFirebase('sessionOpen', true);
         e.target.reset();
         renderMeetings();
         updateAuthUI();
@@ -1038,7 +1096,7 @@
           approval: Number(document.getElementById('gFormApprovalInput').value) || 0,
           votes: Number(document.getElementById('gFormVotesInput').value) || 0
         };
-        saveJSON(STORAGE_KEYS.GFORM, gFormConfig);
+        syncToFirebase('gFormConfig', gFormConfig);
         renderGoogleFormBox();
         showToast('Cómputo diario de Google Forms actualizado');
       });
