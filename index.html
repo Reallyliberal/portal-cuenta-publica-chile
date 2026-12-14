@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portal de Cuenta Pública y Parlamento · Gran Coalición por Chile</title>
-  <meta name="description" content="Tablero integral de Cuenta Pública, Gasto Total, Riesgos País, Decretos con firmantes y Parlamento de los 5 partidos con acceso criptográfico." />
+  <meta name="description" content="Tablero integral de Cuenta Pública, Gasto Total, Riesgos País, Decretos con firmantes y Parlamento de los 7 partidos con acceso criptográfico." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -179,13 +179,13 @@
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
         <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Estado de Sesión</div>
         <div id="kpiSessionVal" class="mt-1 text-base sm:text-lg font-extrabold text-emerald-700">● Abierta</div>
-        <div class="text-[11px] text-slate-500 mt-0.5">Quórum: 3 de 5 partidos</div>
+        <div class="text-[11px] text-slate-500 mt-0.5">Quórum: 4 de 7 partidos</div>
       </div>
 
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
         <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Decretos Aprobados</div>
         <div id="kpiApprovedVal" class="mt-1 text-base sm:text-lg font-extrabold text-navy-900">4 de 4</div>
-        <div class="text-[11px] text-slate-500 mt-0.5">En Parlamento de 5 partidos</div>
+        <div class="text-[11px] text-slate-500 mt-0.5">En Parlamento de 7 partidos</div>
       </div>
 
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
@@ -213,7 +213,7 @@
       <!-- Aviso de estado de votación -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
         <div>
-          <h2 class="text-lg sm:text-xl font-extrabold text-navy-900">Tablero Integral del Parlamento (5 Partidos)</h2>
+          <h2 class="text-lg sm:text-xl font-extrabold text-navy-900">Tablero Integral del Parlamento (7 Partidos)</h2>
           <p class="text-xs sm:text-sm text-slate-500">
             Vista completa de todos los decretos, votos por bancada, firmantes, impacto fiscal y riesgos.
           </p>
@@ -223,8 +223,8 @@
         </div>
       </div>
 
-      <!-- Resumen rápido de los 5 partidos -->
-      <div id="partiesSummary" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
+      <!-- Resumen rápido de los 7 partidos -->
+      <div id="partiesSummary" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3"></div>
 
       <!-- MATRIZ CONSOLIDADA DEL PARLAMENTO (Tabla clara para ver TODO de un vistazo) -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
@@ -233,19 +233,21 @@
             <h3 class="text-sm font-extrabold text-navy-900 uppercase tracking-wider">📊 Matriz de Votación Nominal y Estado</h3>
             <p class="text-xs text-slate-500">Haz clic en el botón de tu partido para cambiar tu voto (A favor → Abstención → En contra).</p>
           </div>
-          <span class="text-xs font-semibold text-slate-500">Quórum: 3/5</span>
+          <span class="text-xs font-semibold text-slate-500">Quórum: 4/7</span>
         </div>
 
         <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse min-w-[760px]">
+          <table class="w-full text-left border-collapse min-w-[920px]">
             <thead>
               <tr class="border-b border-slate-200 bg-slate-50 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-                <th class="py-3 px-4 w-[30%]">Decreto / Impacto</th>
+                <th class="py-3 px-4 w-[26%]">Decreto / Impacto</th>
                 <th class="py-3 px-2 text-center">🦅 FPCH</th>
                 <th class="py-3 px-2 text-center">🛡️ PP</th>
                 <th class="py-3 px-2 text-center">⚖️ PLC</th>
                 <th class="py-3 px-2 text-center">🤝 USAL</th>
                 <th class="py-3 px-2 text-center">⭐ CA</th>
+                <th class="py-3 px-2 text-center">🏛️ PNC</th>
+                <th class="py-3 px-2 text-center">🦅 REP</th>
                 <th class="py-3 px-4 text-right">Resultado</th>
               </tr>
             </thead>
@@ -462,6 +464,8 @@
             <option value="PLC">⚖️ Representante PLC</option>
             <option value="USAL">🤝 Representante USAL</option>
             <option value="CA">⭐ Representante CA</option>
+            <option value="PNC">🏛️ Representante PNC</option>
+            <option value="REP">🦅 Representante REP (Republicanos)</option>
           </select>
         </div>
 
@@ -552,6 +556,14 @@
         "CA": {
           "salt": "047209d72789a68c23189558",
           "hash": "40548f46e0a7eebb7be6054e583c53091617233a5678acffbda17b80299e660b"
+        },
+        "PNC": {
+          "salt": "b33e570b588f6603fc508ff0",
+          "hash": "4eb2e3f72a903ccc67d8ca4da051d961ccf246a4b11df0e8e7be9a60b806b36f"
+        },
+        "REP": {
+          "salt": "cc908c82a30cb0abb3290c43",
+          "hash": "6e0a26be65d2642406fe5a3aac18df1d72f960c3cfcd77c339b58e62142f2a52"
         }
       };
 
@@ -571,7 +583,9 @@
         { id: 'PP', name: 'PP', fullName: 'Partido Popular', icon: '🛡️', badge: 'bg-blue-100 text-blue-800' },
         { id: 'PLC', name: 'PLC', fullName: 'Partido Liberal Conservador', icon: '⚖️', badge: 'bg-amber-100 text-amber-800' },
         { id: 'USAL', name: 'USAL', fullName: 'Unión Social y Libertad', icon: '🤝', badge: 'bg-emerald-100 text-emerald-800' },
-        { id: 'CA', name: 'CA', fullName: 'Chile Avanza', icon: '⭐', badge: 'bg-yellow-100 text-yellow-900' }
+        { id: 'CA', name: 'CA', fullName: 'Chile Avanza', icon: '⭐', badge: 'bg-yellow-100 text-yellow-900' },
+        { id: 'PNC', name: 'PNC', fullName: 'Partido Nacional Ciudadano', icon: '🏛️', badge: 'bg-indigo-100 text-indigo-800' },
+        { id: 'REP', name: 'REP', fullName: 'Partido Republicano', icon: '🦅', badge: 'bg-red-100 text-red-800' }
       ];
 
       const KPI_DATA = [
@@ -599,7 +613,7 @@
             { name: 'Equipo Hacienda', role: 'Hacienda', party: 'PP' },
             { name: 'Mesa de Acuerdos', role: 'Refrendación', party: 'PLC' }
           ],
-          parliamentVotes: { FPCH: 'favor', PP: 'favor', PLC: 'favor', USAL: 'favor', CA: 'abstencion' }
+          parliamentVotes: { FPCH: 'favor', PP: 'favor', PLC: 'favor', USAL: 'favor', CA: 'abstencion', PNC: 'abstencion', REP: 'favor' }
         },
         {
           id: 'dec-2',
@@ -616,7 +630,7 @@
             { name: 'Fomez', role: 'Economía', party: 'PLC' },
             { name: 'Raúl Ugarte', role: 'Desarrollo Social', party: 'USAL' }
           ],
-          parliamentVotes: { FPCH: 'favor', PP: 'favor', PLC: 'favor', USAL: 'favor', CA: 'favor' }
+          parliamentVotes: { FPCH: 'favor', PP: 'favor', PLC: 'favor', USAL: 'favor', CA: 'favor', PNC: 'favor', REP: 'favor' }
         },
         {
           id: 'dec-3',
@@ -632,7 +646,7 @@
             { name: 'El Cóndor', role: 'Presidente', party: 'FPCH' },
             { name: 'Víctor Manuel', role: 'Seguridad', party: 'PP' }
           ],
-          parliamentVotes: { FPCH: 'favor', PP: 'favor', PLC: 'favor', USAL: 'favor', CA: 'favor' }
+          parliamentVotes: { FPCH: 'favor', PP: 'favor', PLC: 'favor', USAL: 'favor', CA: 'favor', PNC: 'favor', REP: 'favor' }
         },
         {
           id: 'dec-4',
@@ -641,8 +655,8 @@
           date: '15 Dic 2026',
           title: 'Estatuto del Parlamento de los 5 Partidos',
           impact: 'Voto nominal + Google Forms diario',
-          description: 'Votación nominal pública de los 5 partidos y Cuenta Pública auditada vía Google Forms.',
-          fullText: 'Artículo 1°: Todo decreto mayor será votado nominalmente por los 5 partidos. Artículo 2°: La Cuenta Pública se someterá a aprobación ciudadana vía Google Forms con actualización diaria.',
+          description: 'Votación nominal pública de los 7 partidos y Cuenta Pública auditada vía Google Forms.',
+          fullText: 'Artículo 1°: Todo decreto mayor será votado nominalmente por los 7 partidos. Artículo 2°: La Cuenta Pública se someterá a aprobación ciudadana vía Google Forms con actualización diaria.',
           status: 'Promulgado',
           signers: [
             { name: 'El Cóndor', role: 'Presidente', party: 'FPCH' },
@@ -650,14 +664,14 @@
             { name: 'Costero 81', role: 'Parlamentario', party: 'PLC' },
             { name: 'Raúl Ugarte', role: 'Parlamentario', party: 'USAL' }
           ],
-          parliamentVotes: { FPCH: 'favor', PP: 'favor', PLC: 'favor', USAL: 'favor', CA: 'abstencion' }
+          parliamentVotes: { FPCH: 'favor', PP: 'favor', PLC: 'favor', USAL: 'favor', CA: 'abstencion', PNC: 'abstencion', REP: 'favor' }
         }
       ];
 
       const DEFAULT_MEETINGS = [
         {
           id: 'meet-1',
-          title: 'Sesión Inaugural · Instalación del Parlamento de 5 Partidos',
+          title: 'Sesión Inaugural · Instalación del Parlamento de 7 Partidos',
           date: 'Lunes 14 Dic · 20:00 hrs',
           agenda: 'Aprobación de Decretos 001 y 002, revisión de gasto total y apertura de Google Forms.',
           host: 'El Cóndor (Presidente)',
@@ -683,7 +697,9 @@
         PP: 'bg-blue-100 text-blue-800',
         PLC: 'bg-amber-100 text-amber-800',
         USAL: 'bg-emerald-100 text-emerald-800',
-        CA: 'bg-yellow-100 text-yellow-900'
+        CA: 'bg-yellow-100 text-yellow-900',
+        PNC: 'bg-indigo-100 text-indigo-800',
+        REP: 'bg-red-100 text-red-800'
       }[p] || 'bg-slate-200 text-slate-800');
 
       let toastTimer = null;
@@ -953,13 +969,13 @@
             if (v === 'favor') favor++;
             else if (v === 'contra') contra++;
           });
-          if (favor >= 3) totalApproved++;
+          if (favor >= 4) totalApproved++;
 
-          const resBadge = favor >= 3
-            ? `<span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800">✓ Aprobado (${favor}/5)</span>`
-            : contra >= 3
+          const resBadge = favor >= 4
+            ? `<span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800">✓ Aprobado (${favor}/7)</span>`
+            : contra >= 4
               ? `<span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-red-100 text-red-800">✕ Rechazado</span>`
-              : `<span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800">⏳ Pendiente (${favor}/5)</span>`;
+              : `<span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800">⏳ Pendiente (${favor}/7)</span>`;
 
           const cells = PARTIES.map((p) => {
             const v = getPartyVote(dec, p.id);
