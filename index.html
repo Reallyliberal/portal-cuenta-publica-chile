@@ -2825,14 +2825,15 @@
           return;
         }
 
+        renderMinisterPrivateInbox();
+
         listContainer.innerHTML = listToRender.map((d) => {
           const costBadge = Number(d.gdpCost) === 0
             ? `<span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[10px] font-extrabold">Costo $0 · Reasignación</span>`
             : `<span class="px-2 py-0.5 rounded bg-navy-900 text-amber-300 text-[10px] font-extrabold">${Number(d.gdpCost).toFixed(2).replace('.', ',')}% PIB</span>`;
 
-          const statusBanner = d.isPromulgated
-            ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">👑 Decreto Ejecutivo Vigente</span>`
-            : `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">⏳ En Trámite Ejecutivo</span>`;
+          const statusBanner = getResolutionBadgeHTML(d.presResolution, d.isPromulgated);
+          const isOwnerMinister = !eff?.isPreview && eff?.role === 'MINISTRO' && canAccessPrivateItem(d);
 
           const myCurrentVote = myMins.length ? (d.votes[myMins[0].id] || '') : '';
 
