@@ -312,8 +312,9 @@
         <span id="myPortfoliosBadge" class="hidden px-3 py-1 rounded-xl bg-teal-50 border border-teal-200 text-xs font-extrabold text-teal-800"></span>
       </div>
 
-      <!-- SUB-VISTA A: DECRETOS EJECUTIVOS (4 PASOS + ESTRUCTURA OBLIGATORIA DE 3 PUNTOS) -->
+      <!-- SUB-VISTA A: DECRETOS EJECUTIVOS (4 PASOS) -->
       <div id="min-sub-firmados" class="min-sub-panel space-y-4">
+        <!-- Guía visual de las 4 etapas -->
         <div class="bg-white border border-emerald-200 rounded-2xl p-4 shadow-sm space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
@@ -329,7 +330,7 @@
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
             <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
               <div class="font-extrabold text-navy-900">1. Ingreso Ministerial</div>
-              <div class="text-slate-500 mt-0.5">Medida + Beneficiarios + Fuentes/País.</div>
+              <div class="text-slate-500 mt-0.5">El Ministro o Presidencia redacta el decreto.</div>
             </div>
             <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
               <div class="font-extrabold text-navy-900">2. Votación Gabinete</div>
@@ -346,12 +347,12 @@
           </div>
         </div>
 
-        <!-- Formulario para redactar nuevo decreto con los 3 apartados obligatorios -->
+        <!-- Formulario para redactar nuevo decreto con los 3 requisitos obligatorios -->
         <div id="signDirectDecreeBox" class="hidden bg-white rounded-2xl border-2 border-emerald-600/30 p-5 shadow-sm space-y-4">
           <div>
             <span class="px-2 py-0.5 rounded bg-emerald-700 text-white text-[10px] font-extrabold uppercase">Iniciativa Ministerial / Ejecutiva</span>
             <h3 class="text-base font-extrabold text-navy-900 mt-1">✍️ Redactar Nuevo Decreto Ejecutivo</h3>
-            <p class="text-xs text-slate-500">Completa los 3 fundamentos obligatorios. Se somete a votación de los Ministros, firma de Hacienda y firma final del Presidente.</p>
+            <p class="text-xs text-slate-500">Se somete a votación de los Ministros, firma de Hacienda y firma final del Presidente (1 decreto cada 7 días por cartera · Tope 0,50% PIB).</p>
           </div>
 
           <form id="signDirectDecreeForm" class="space-y-3">
@@ -372,18 +373,19 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <label class="block text-[11px] font-extrabold text-navy-900 mb-1">1. 📌 Explicar medida</label>
-                <textarea id="directDecMedida" rows="3" required placeholder="¿En qué consiste exactamente la medida y cómo se implementa?" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea>
+            <!-- 3 CAMPOS OBLIGATORIOS DE CONTENIDO DEL DECRETO -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+              <div>
+                <label class="block text-[11px] font-extrabold text-navy-900 mb-1">1. 📋 Explicar medida *</label>
+                <textarea id="directDecDesc" rows="3" required placeholder="Qué hace exactamente este decreto y cómo se ejecuta operativamente..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea>
               </div>
-              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <label class="block text-[11px] font-extrabold text-navy-900 mb-1">2. 🎯 A quién llega y qué esperas que cambie</label>
-                <textarea id="directDecImpacto" rows="3" required placeholder="Población o sector beneficiado y cambio concreto esperado..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea>
+              <div>
+                <label class="block text-[11px] font-extrabold text-navy-900 mb-1">2. 🎯 A quién llega y qué esperas que cambie *</label>
+                <textarea id="directDecTarget" rows="3" required placeholder="Beneficiarios directos (familias, pymes, regiones) y el cambio concreto esperado..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea>
               </div>
-              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <label class="block text-[11px] font-extrabold text-navy-900 mb-1">3. 🌍 Fuentes o ejemplo de otro país</label>
-                <textarea id="directDecFuentes" rows="3" required placeholder="Datos DIPRES/INE/OCDE o experiencia exitosa en otro país..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea>
+              <div>
+                <label class="block text-[11px] font-extrabold text-navy-900 mb-1">3. 🌐 Fuentes o ejemplo de otro país *</label>
+                <textarea id="directDecSources" rows="3" required placeholder="Datos DIPRES / INE / OCDE o experiencia exitosa aplicada en otro país..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea>
               </div>
             </div>
 
@@ -471,10 +473,21 @@
               <input id="propGdpSlider" type="range" min="0" max="0.50" step="0.01" value="0.00" class="w-full accent-navy-900" />
             </div>
 
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Articulado Base y Fuente Técnica</label>
-              <textarea id="propJustifInput" rows="2" required placeholder="Fundamento técnico, fuente DIPRES/OCDE y efecto esperado..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"></textarea>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+              <div>
+                <label class="block text-[11px] font-extrabold text-navy-900 mb-1">1. 📋 Explicar medida *</label>
+                <textarea id="propJustifInput" rows="2" required placeholder="En qué consiste la ley o propuesta..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea>
+              </div>
+              <div>
+                <label class="block text-[11px] font-extrabold text-navy-900 mb-1">2. 🎯 A quién llega y qué esperas que cambie *</label>
+                <textarea id="propTargetInput" rows="2" required placeholder="Población objetivo y cambio concreto..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea>
+              </div>
+              <div>
+                <label class="block text-[11px] font-extrabold text-navy-900 mb-1">3. 🌐 Fuentes o ejemplo de otro país *</label>
+                <textarea id="propSourcesInput" rows="2" required placeholder="Fuente DIPRES/OCDE o referencia internacional..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea>
+              </div>
             </div>
+
             <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold transition">+ Enviar a Revisión Presidencial</button>
           </form>
         </div>
@@ -528,10 +541,13 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <input id="decTitleInput" type="text" required placeholder="Título del proyecto de ley" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-              <input id="decImpactInput" type="text" required placeholder="Impacto fiscal / Meta Año 1" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+              <input id="decImpactInput" type="text" required placeholder="A quién llega y qué esperas que cambie (Meta Año 1)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
             </div>
 
-            <textarea id="decFullTextInput" rows="2" required placeholder="Articulado y fundamentos..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"></textarea>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <textarea id="decFullTextInput" rows="2" required placeholder="Explicar medida y articulado..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"></textarea>
+              <textarea id="decSourcesInput" rows="2" required placeholder="Fuentes o ejemplo de otro país..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"></textarea>
+            </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <input id="decDocUrlInput" type="url" placeholder="Adjuntar enlace (Google Docs/Drive/PDF opcional)" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-xs" />
@@ -607,7 +623,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">📜 Decretos Ejecutivos Promulgados (Firmados por Hacienda y Presidencia)</h3>
-            <p class="text-[11px] text-slate-500">Vigentes de inmediato con medida, beneficiarios y respaldo técnico.</p>
+            <p class="text-[11px] text-slate-500">Vigentes de inmediato con detalle de medida, beneficiarios y fuentes comparadas.</p>
           </div>
           <button type="button" data-jump="ministerios" class="jump-btn text-xs font-bold text-navy-700 hover:underline">Ver deliberación y firmas →</button>
         </div>
@@ -645,7 +661,7 @@
           </div>
           <div class="space-y-1.5 text-xs">
             <div class="flex justify-between px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200"><span class="font-semibold">PGU (Pensión Garantizada)</span><span class="font-extrabold text-emerald-700">100% Blindada</span></div>
-            <div class="flex justify-between px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200"><span class="font-semibold">Gatillo Deuda / Antievasión</span><span class="font-extrabold text-navy-900">< 48,5% (UAF-SII-Aduanas)</span></div>
+            <div class="flex justify-between px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200"><span class="font-semibold">Gatillo Deuda / Antievasión</span><span class="font-extrabold text-navy-900">&lt; 48,5% (UAF-SII-Aduanas)</span></div>
           </div>
         </div>
 
@@ -854,10 +870,10 @@
         </div>
         <div>
           <label for="authPass" class="block text-xs font-bold uppercase text-slate-700 mb-1">Contraseña</label>
-          <input id="authPass" type="password" required autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="current-password" placeholder="Ingresa tu clave" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
-          <label class="inline-flex items-center gap-2 mt-2 text-xs font-semibold text-slate-600 cursor-pointer select-none">
-            <input id="showPassCheckbox" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-navy-900 focus:ring-navy-900" />
-            <span>Mostrar contraseña</span>
+          <input id="authPass" type="password" required autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Ingresa tu clave" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          <label class="mt-2 inline-flex items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer select-none">
+            <input id="toggleAuthPass" type="checkbox" class="w-4 h-4 rounded border-slate-300 accent-navy-900 cursor-pointer" />
+            <span>👁️ Mostrar contraseña (evita errores de mayúsculas)</span>
           </label>
         </div>
         <p id="authError" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 px-3 py-2 rounded-xl"></p>
@@ -978,7 +994,7 @@
         </div>
         <button id="closeModalBtn" type="button" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100">✕</button>
       </div>
-      <div id="modalBody" class="p-6 space-y-4"></div>
+      <div id="modalBody" class="p-6 space-y-3"></div>
     </div>
   </div>
 
@@ -1017,18 +1033,20 @@
       const COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000;
       const PIB_1_PERCENT_BILLIONS = 3000;
 
-      const ROLE_TO_EMAIL = {
-        PRESIDENTE: 'presidente@parlamento.cl',
-        MINISTRO: 'ministro@parlamento.cl',
-        FPCH: 'fpch@parlamento.cl', PP: 'pp@parlamento.cl', PLC: 'plc@parlamento.cl',
-        USAL: 'usal@parlamento.cl', CA: 'ca@parlamento.cl', PNC: 'pnc@parlamento.cl', REP: 'rep@parlamento.cl'
+      // Soporta respaldo automático para ministros si se crean ministro2 / ministro3 en Firebase
+      const ROLE_EMAILS = {
+        PRESIDENTE: ['presidente@parlamento.cl'],
+        MINISTRO: ['ministro@parlamento.cl', 'ministro2@parlamento.cl', 'ministro3@parlamento.cl'],
+        FPCH: ['fpch@parlamento.cl'],
+        PP: ['pp@parlamento.cl'],
+        PLC: ['plc@parlamento.cl'],
+        USAL: ['usal@parlamento.cl'],
+        CA: ['ca@parlamento.cl'],
+        PNC: ['pnc@parlamento.cl'],
+        REP: ['rep@parlamento.cl']
       };
-      const MINISTER_BACKUP_EMAILS = ['ministro@parlamento.cl', 'ministro2@parlamento.cl', 'ministro3@parlamento.cl'];
-      const EMAIL_TO_ROLE = {
-        ...Object.fromEntries(Object.entries(ROLE_TO_EMAIL).map(([r, e]) => [e, r])),
-        'ministro2@parlamento.cl': 'MINISTRO',
-        'ministro3@parlamento.cl': 'MINISTRO'
-      };
+      const EMAIL_TO_ROLE = {};
+      Object.entries(ROLE_EMAILS).forEach(([role, list]) => list.forEach((em) => { EMAIL_TO_ROLE[em] = role; }));
 
       const DEFAULT_PARTIES = [
         { id: 'FPCH', name: 'FPCH', fullName: 'Futuro por Chile', icon: '🦅', badge: 'bg-navy-900 text-white', active: true },
@@ -1040,7 +1058,7 @@
         { id: 'REP', name: 'REP', fullName: 'Partido Republicano', icon: '🔴', badge: 'bg-red-100 text-red-800', active: true }
       ];
 
-      // PAQUETE OFICIAL DÍA 1 CON LOS 3 PUNTOS OBLIGATORIOS
+      // PAQUETE OFICIAL DÍA 1 CON LOS 3 BLOQUES OBLIGATORIOS
       const INITIAL_CABINET_DECREES = [
         {
           id: 'mdec-day1-vivienda',
@@ -1055,10 +1073,9 @@
           presidentSignedBy: 'El Cóndor (Presidente)',
           status: 'Promulgado (Vigente)',
           cabinetVotes: { 15: 'favor', 1: 'favor', 5: 'favor', 6: 'favor', 8: 'favor', 16: 'favor' },
-          medida: 'Reasignación interna de saldos presupuestarios MINVU para destrabar estados de pago pendientes y actualizar polinomios de costos en obras paralizadas.',
-          impactoBeneficiarios: 'Llega a familias del Plan de Emergencia Habitacional y trabajadores de la construcción; reactiva faenas detenidas y protege empleos directos.',
-          fuentesEjemplo: 'Informe de Ejecución Presupuestaria DIPRES / CChC y mecanismo de actualización polinómica aplicado en Perú y Colombia.',
-          desc: 'Reasignación interna de saldos presupuestarios MINVU para destrabar estados de pago pendientes y reactivar obras paralizadas.',
+          desc: 'Agilización administrativa de estados de pago y reajuste polinómico mediante reasignación interna del presupuesto MINVU.',
+          targetImpact: 'Llega a familias beneficiarias de vivienda social con obras detenidas y PyMEs constructoras; espera reactivar faenas y recuperar empleo formal en construcción.',
+          sourcesExample: 'Catastro MINVU / Cámara Chilena de la Construcción y modelo de pago oportuno aplicado en obra pública de España y Corea del Sur.',
           signedBy: 'Vivienda y Urbanismo',
           timestamp: Date.now() - 3600000,
           dateStr: 'Año 1 · Semana 1 (Día 1)'
@@ -1076,10 +1093,9 @@
           presidentSignedBy: 'El Cóndor (Presidente)',
           status: 'Promulgado (Vigente)',
           cabinetVotes: { 14: 'favor', 1: 'favor', 5: 'favor', 6: 'favor', 10: 'favor', 11: 'favor' },
-          medida: 'Apertura de pabellones quirúrgicos públicos en bloque vespertino (17:00 a 21:00) y sábados utilizando capacidad instalada hospitalaria.',
-          impactoBeneficiarios: 'Llega a pacientes FONASA en listas de espera quirúrgica no GES; aumenta la productividad de pabellones y reduce tiempos de espera sin construir nueva infraestructura.',
-          fuentesEjemplo: 'DEIS MINSAL / Modelo de reducción de listas de espera NHS (Reino Unido) y Servicio Andaluz de Salud (España).',
-          desc: 'Apertura de pabellones quirúrgicos públicos en horario vespertino y sábados utilizando capacidad instalada.',
+          desc: 'Uso intensivo de pabellones públicos subutilizados en bloque vespertino (17:00 a 21:00) y días sábados reorganizando turnos clínicos existentes.',
+          targetImpact: 'Llega a pacientes FONASA en lista de espera quirúrgica no GES; espera aumentar en +25% las cirugías resueltas sin construir infraestructura nueva.',
+          sourcesExample: 'Informe productividad pabellones CNEP / MINSAL y plan de choque quirúrgico vespertino aplicado por el NHS (Reino Unido) y Servicio Andaluz de Salud.',
           signedBy: 'Salud',
           timestamp: Date.now() - 3500000,
           dateStr: 'Año 1 · Semana 1 (Día 1)'
@@ -1097,10 +1113,9 @@
           presidentSignedBy: 'El Cóndor (Presidente)',
           status: 'Promulgado (Vigente)',
           cabinetVotes: { 1: 'favor', 4: 'favor', 5: 'favor', 3: 'favor', 8: 'favor', 17: 'favor' },
-          medida: 'Despliegue operativo conjunto entre Carabineros, PDI y Fuerzas Armadas en rutas logísticas críticas y pasos fronterizos no habilitados.',
-          impactoBeneficiarios: 'Llega a transportistas, productores agrícolas/mineros y comunidades fronterizas; disminuye robos en ruta, contrabando e ingresos irregulares.',
-          fuentesEjemplo: 'Estadísticas CEAD / Sistema Integrado de Vigilancia Fronteriza (SIVE) de España y corredores seguros de carga en OCDE.',
-          desc: 'Despliegue operativo conjunto entre Interior y Defensa en rutas logísticas críticas y pasos fronterizos.',
+          desc: 'Despliegue coordinado entre Carabineros, PDI y Fuerzas Armadas con pórticos lectores de patentes y vigilancia aérea en rutas troncales y pasos no habilitados.',
+          targetImpact: 'Llega a transportistas, cadenas de suministro agrícola/minero y comunas fronterizas del norte; espera reducir encerronas en ruta e ingresos clandestinos.',
+          sourcesExample: 'Estadísticas CEAD / Subsecretaría del Interior y sistema integrado de control fronterizo y corredores seguros de Polonia y Canadá.',
           signedBy: 'Interior y Defensa',
           timestamp: Date.now() - 3400000,
           dateStr: 'Año 1 · Semana 1 (Día 1)'
@@ -1115,8 +1130,9 @@
           fiscalBadge: 'Certificado Hacienda / DIPRES',
           date: 'Año 1 · Sem. 1',
           title: 'Ley Corta de Ordenamiento Fiscal, Regla Dual (<48,5%) y Blindaje Gratuidad',
-          impact: 'Convergencia déficit fiscal, Base Cero Focalizado y blindaje 100% Gratuidad sin límite de edad + PGU.',
+          impact: 'Llega a todos los estudiantes con Gratuidad y pensionados PGU; blinda el 100% de sus beneficios y frena la deuda pública bajo 48,5% del PIB.',
           fullText: 'Artículo 1°: Establécese la Regla Dual con alerta preventiva en 48,5% de deuda bruta sobre el PIB.\nArtículo 2°: Blíndase el 100% de la Gratuidad vigente en educación superior, sin límite de edad, manteniendo los estándares habituales de acreditación y calidad.\nArtículo 3°: Blíndase íntegramente la Pensión Garantizada Universal (PGU).',
+          sourcesExample: 'Consejo Fiscal Autónomo (CFA), DIPRES y regla de freno de deuda aplicada en Suiza y Alemania.',
           status: 'En Sala Previa (Debate Bancadas)',
           author: 'El Cóndor (Presidencia)',
           sponsors: ['FPCH', 'PP', 'PLC', 'USAL']
@@ -1128,8 +1144,9 @@
           fiscalBadge: 'Inversión Privada / APP',
           date: 'Año 1 · Sem. 1',
           title: 'Plan de Descongestión Carcelaria (APP) y Reinserción Laboral (+R)',
-          impact: 'Reduce hacinamiento carcelario (147%) mediante concesiones APP y programa +R (D.L. 409).',
+          impact: 'Llega al sistema penitenciario (147% hacinamiento) y población penal primeriza; busca bajar el hacinamiento bajo 115% y reducir la reincidencia delictual.',
           fullText: 'Artículo 1°: Autorízase la licitación acelerada de recintos penitenciarios mediante Asociación Público-Privada bajo dirección operativa de Gendarmería.\nArtículo 2°: Amplíase el Programa +R con capacitación certificada para reducir reincidencia.',
+          sourcesExample: 'Estadísticas Gendarmería de Chile y modelo de concesiones penitenciarias y reinserción laboral de Países Bajos y Reino Unido.',
           status: 'En Sala Previa (Debate Bancadas)',
           author: 'El Cóndor (Presidencia)',
           sponsors: ['FPCH', 'PP', 'PLC']
@@ -1141,8 +1158,9 @@
           fiscalBadge: 'Mayor Recaudación Antievasión',
           date: 'Año 1 · Sem. 1',
           title: 'Bloque Antievasión y Persecución Financiera (UAF - SII - Aduanas)',
-          impact: 'Blinda la regla fiscal combatiendo evasión, contrabando y lavado sin subir impuestos.',
+          impact: 'Llega a redes de crimen organizado, contrabando y evasores tributarios; recupera recursos fiscales sin subir impuestos a familias ni PyMEs.',
           fullText: 'Artículo 1°: Créase el Comité Operativo Integrado UAF-SII-Aduanas con trazabilidad financiera en tiempo real para desarticular redes de contrabando y evasión tributaria.',
+          sourcesExample: 'Informes de brecha tributaria SII / OCDE y unidades integradas antimafia financiera (DIA / Guardia di Finanza) de Italia.',
           status: 'En Sala Previa (Debate Bancadas)',
           author: 'El Cóndor (Presidencia)',
           sponsors: ['FPCH', 'PP', 'USAL']
@@ -1154,8 +1172,9 @@
           fiscalBadge: 'Costo Cero / Reasignación',
           date: 'Año 1 · Sem. 1',
           title: 'Ley de Destrabe de Inversión Productiva y Ventanilla Única Digital',
-          impact: 'Reactivación económica (-0,7% → +1,8% PIB) y creación de empleo formal (<8,5% desempleo).',
+          impact: 'Llega a emprendedores, PyMEs y proyectos de inversión paralizados; busca revertir la caída del PIB (-0,7% → +1,8%) y bajar el desempleo bajo 8,5%.',
           fullText: 'Artículo 1°: Establécese silencio administrativo positivo y Ventanilla Única Digital para proyectos productivos y PyMEs, con certeza jurídica en permisos.',
+          sourcesExample: 'Comisión Nacional de Evaluación y Productividad (CNEP) y reforma de simplificación regulatoria y silencio positivo de Estonia y Portugal.',
           status: 'En Sala Previa (Debate Bancadas)',
           author: 'El Cóndor (Presidencia)',
           sponsors: ['FPCH', 'PLC', 'PP']
@@ -1167,8 +1186,9 @@
           fiscalBadge: 'Costo Cero / Reasignación',
           date: 'Año 1 · Sem. 1',
           title: 'Prevención Inmunológica Costo Cero y Visa Agrícola Temporal',
-          impact: 'Refuerzo preventivo sanitario sin gasto extra y mano de obra temporal agrícola sin presionar inflación.',
+          impact: 'Llega a pacientes crónicos/adultos mayores y productores agrícolas en cosecha; previene colapso invernal y evita pérdida de cosechas y alzas de alimentos.',
           fullText: 'Artículo 1°: Reasígnanse recursos de gestión interna para cobertura inmunológica preventiva oportuna.\nArtículo 2°: Créase la Visa Agrícola Temporal trazable por temporada de cosecha con retorno garantizado.',
+          sourcesExample: 'INE / ODEPA / MINSAL y programa de trabajadores agrícolas temporales (SAWP) de Canadá y Nueva Zelanda.',
           status: 'En Sala Previa (Debate Bancadas)',
           author: 'El Cóndor (Presidencia)',
           sponsors: ['FPCH', 'USAL', 'PP']
@@ -1241,7 +1261,7 @@
         { label: 'Gratuidad y Pobreza', icon: '🎓', current: '100% Blindada (17,1% pob.)', goal: '0 pérdida beneficio · <15% pob.', gap: 'Sin límite de edad', history: 'Compromiso Día 1', progress: 75, status: 'Blindado 100%', badge: 'bg-emerald-100 text-emerald-800', barCls: 'bg-emerald-600', source: 'Mineduc / CASEN' }
       ];
 
-      const STORAGE_KEYS = { PROFILE: 'gc_auth_profile_v10' };
+      const STORAGE_KEYS = { PROFILE: 'gc_auth_profile_v11' };
       const loadJSON = (k, fb) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch { return fb; } };
       const saveJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
       const escapeHTML = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -1283,9 +1303,6 @@
         });
         return {
           ...d,
-          medida: d.medida || d.desc || '',
-          impactoBeneficiarios: d.impactoBeneficiarios || '',
-          fuentesEjemplo: d.fuentesEjemplo || '',
           haciendaSigned: isHaciendaDone,
           presidentSigned: isPresDone,
           isPromulgated: isPresDone,
@@ -1294,6 +1311,33 @@
           contra,
           abst
         };
+      }
+
+      // Helper visual para mostrar siempre los 3 bloques exigidos en Decretos / Propuestas / Leyes
+      function renderThreeBlocksHTML(item) {
+        const medida = item.desc || item.fullText || item.justification || 'Sin detalle registrado.';
+        const impacto = item.targetImpact || item.impact || '';
+        const fuentes = item.sourcesExample || '';
+        return `
+          <div class="mt-2.5 space-y-1.5 text-xs">
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-navy-900">📋 Explicación de la medida</div>
+              <p class="text-slate-700 mt-0.5 leading-relaxed whitespace-pre-wrap">${escapeHTML(medida)}</p>
+            </div>
+            ${impacto ? `
+              <div class="p-2.5 rounded-xl bg-blue-50/70 border border-blue-200/80">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-blue-900">🎯 A quién llega y qué se espera que cambie</div>
+                <p class="text-slate-700 mt-0.5 leading-relaxed">${escapeHTML(impacto)}</p>
+              </div>
+            ` : ''}
+            ${fuentes ? `
+              <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-900">🌐 Fuentes o ejemplo de otro país</div>
+                <p class="text-slate-700 mt-0.5 leading-relaxed">${escapeHTML(fuentes)}</p>
+              </div>
+            ` : ''}
+          </div>
+        `;
       }
 
       // Toast
@@ -1591,33 +1635,30 @@
         previewMode = 'ADMIN'; document.getElementById('previewModeSelect').value = 'ADMIN'; renderAll(); switchTab('presidencia');
       });
 
-      // Auth, casilla Mostrar Contraseña y Presencia
+      // Auth y Casilla Mostrar Contraseña
       const authModal = document.getElementById('authModal');
       const authError = document.getElementById('authError');
       const authPassInput = document.getElementById('authPass');
-      const showPassCheckbox = document.getElementById('showPassCheckbox');
+      const toggleAuthPassCb = document.getElementById('toggleAuthPass');
 
-      showPassCheckbox.addEventListener('change', () => {
-        authPassInput.type = showPassCheckbox.checked ? 'text' : 'password';
+      toggleAuthPassCb.addEventListener('change', () => {
+        authPassInput.type = toggleAuthPassCb.checked ? 'text' : 'password';
       });
-
-      const resetPassVisibility = () => {
-        showPassCheckbox.checked = false;
-        authPassInput.type = 'password';
-      };
 
       const openAuthModal = () => {
         authError.classList.add('hidden');
-        resetPassVisibility();
+        toggleAuthPassCb.checked = false;
+        authPassInput.type = 'password';
         authModal.classList.remove('hidden');
         authModal.classList.add('flex');
       };
       document.getElementById('openAuthBtn').addEventListener('click', openAuthModal);
       document.getElementById('chatOpenAuthBtn').addEventListener('click', openAuthModal);
       document.getElementById('closeAuthBtn').addEventListener('click', () => {
-        resetPassVisibility();
         authModal.classList.add('hidden');
         authModal.classList.remove('flex');
+        toggleAuthPassCb.checked = false;
+        authPassInput.type = 'password';
       });
 
       function getUniqueAttendance() {
@@ -1736,52 +1777,53 @@
         renderCriticalPending();
       }
 
-      async function signInWithMinisterFallback(pass) {
-        let lastErr = null;
-        for (const candidateEmail of MINISTER_BACKUP_EMAILS) {
-          try {
-            return await signInWithEmailAndPassword(auth, candidateEmail, pass);
-          } catch (err) {
-            lastErr = err;
-            if (err.code !== 'auth/too-many-requests') throw err;
-          }
-        }
-        throw lastErr;
-      }
-
       document.getElementById('authForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const name = formatDisplayName(document.getElementById('authName').value);
         const role = document.getElementById('authRole').value;
         const pass = authPassInput.value.trim();
-        const email = ROLE_TO_EMAIL[role];
-        if (!email || !name) return;
+        const emails = ROLE_EMAILS[role] || [];
+        if (!emails.length || !name || !pass) return;
 
         authError.classList.add('hidden');
         const btn = document.getElementById('authSubmitBtn');
         btn.disabled = true; btn.textContent = 'Verificando...';
+
         try {
           saveJSON(STORAGE_KEYS.PROFILE, { name, role });
-          if (role === 'MINISTRO') {
-            await signInWithMinisterFallback(pass);
-          } else {
-            await signInWithEmailAndPassword(auth, email, pass);
+          let signedIn = false;
+          let lastErr = null;
+
+          for (const em of emails) {
+            try {
+              await signInWithEmailAndPassword(auth, em, pass);
+              signedIn = true;
+              break;
+            } catch (err) {
+              lastErr = err;
+              if (err.code === 'auth/too-many-requests' || err.code === 'auth/user-not-found') {
+                continue;
+              }
+              throw err;
+            }
           }
+
+          if (!signedIn) throw lastErr || new Error('auth/too-many-requests');
+
           const now = new Date().toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
           const nName = normName(name);
           const nextAtt = attendance.filter((a) => normName(a.name) !== nName && (role === 'MINISTRO' || a.role !== role));
           nextAtt.unshift({ name, role, time: `Hoy ${now}` });
           await syncToFirebase('attendance', nextAtt.slice(0, 25));
           authPassInput.value = '';
-          resetPassVisibility();
+          toggleAuthPassCb.checked = false;
+          authPassInput.type = 'password';
           authModal.classList.add('hidden'); authModal.classList.remove('flex');
           showToast(`Bienvenido, ${name}`);
         } catch (err) {
-          if (err.code === 'auth/too-many-requests') {
-            authError.textContent = 'Firebase bloqueó temporalmente esta cuenta por varios intentos seguidos. Espera 15 minutos sin intentar (o cambia a datos móviles / modo avión) y marca "Mostrar contraseña" antes de entrar.';
-          } else {
-            authError.textContent = `Contraseña incorrecta para ${role}. Marca "Mostrar contraseña" para revisar mayúsculas o espacios.`;
-          }
+          authError.textContent = err.code === 'auth/too-many-requests'
+            ? 'Cuenta bloqueada temporalmente por demasiados intentos. Espera 15 minutos sin apretar el botón y verifica la clave con "Mostrar contraseña".'
+            : `Contraseña incorrecta para ${role}. Marca "Mostrar contraseña" para revisar mayúsculas o espacios.`;
           authError.classList.remove('hidden');
         } finally { btn.disabled = false; btn.textContent = 'Validar y Entrar'; }
       });
@@ -1970,7 +2012,7 @@
                 <div class="flex flex-wrap items-center gap-1.5">
                   <span class="text-[10px] font-extrabold bg-slate-100 text-navy-700 px-1.5 py-0.5 rounded">${escapeHTML(dec.code)}</span>
                   <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${getFiscalBadgeCls(dec.fiscalBadge)}">${escapeHTML(dec.fiscalBadge || 'DIPRES')}</span>
-                  <button type="button" data-open-modal="${dec.id}" class="open-modal-btn text-[11px] font-bold text-chileRed hover:underline">Ver texto →</button>
+                  <button type="button" data-open-modal="${dec.id}" class="open-modal-btn text-[11px] font-bold text-chileRed hover:underline">Ver detalle →</button>
                 </div>
                 <div class="font-bold text-navy-900 mt-1 text-xs sm:text-sm">${escapeHTML(dec.title)}</div>
                 <div class="text-[11px] text-slate-500 mt-0.5">${escapeHTML(dec.ministry)}</div>
@@ -1990,7 +2032,11 @@
           return `
             <div class="p-4 space-y-2.5">
               <div class="flex justify-between items-start gap-2">
-                <div><span class="text-[10px] font-extrabold bg-slate-100 px-1.5 py-0.5 rounded">${escapeHTML(dec.code)}</span> <strong class="text-sm text-navy-900 ml-1">${escapeHTML(dec.title)}</strong></div>
+                <div>
+                  <span class="text-[10px] font-extrabold bg-slate-100 px-1.5 py-0.5 rounded">${escapeHTML(dec.code)}</span>
+                  <strong class="text-sm text-navy-900 ml-1">${escapeHTML(dec.title)}</strong>
+                  <button type="button" data-open-modal="${dec.id}" class="open-modal-btn ml-1.5 text-[11px] font-bold text-chileRed underline">Ver detalle</button>
+                </div>
                 <div class="flex items-center gap-1.5 shrink-0">
                   <span class="text-[11px] font-extrabold text-navy-700">${favor}/${total}</span>
                   ${adminActive ? `<button type="button" data-del-law="${dec.id}" class="del-law-btn px-2 py-0.5 rounded bg-red-50 text-red-700 border border-red-200 text-[10px] font-bold">🗑️</button>` : ''}
@@ -2128,7 +2174,7 @@
       });
 
       // ==========================================================
-      // DECRETOS EJECUTIVOS (3 PUNTOS OBLIGATORIOS + VOTO + FIRMAS)
+      // DECRETOS EJECUTIVOS (3 BLOQUES + VOTO MINISTROS -> HACIENDA -> PRESIDENTE)
       // ==========================================================
       document.querySelectorAll('.dec-filter-btn').forEach((b) => b.addEventListener('click', () => {
         execDecFilter = b.dataset.decFilter;
@@ -2199,10 +2245,6 @@
         const gdp = Number(document.getElementById('directDecGdp').value);
         if (isNaN(gdp) || gdp < 0 || gdp > 0.5) { showToast('El costo debe estar entre 0% y 0,50% del PIB'); return; }
 
-        const medidaTxt = document.getElementById('directDecMedida').value.trim();
-        const impactoTxt = document.getElementById('directDecImpacto').value.trim();
-        const fuentesTxt = document.getElementById('directDecFuentes').value.trim();
-
         const isHaciendaUser = isHaciendaMinister(eff) && eff.role === 'MINISTRO';
         const newDec = {
           id: 'mdec-' + Date.now(),
@@ -2217,10 +2259,9 @@
           presidentSignedBy: '',
           status: 'En votación de Gabinete y Firmas',
           cabinetVotes: { [minId]: 'favor' },
-          medida: medidaTxt,
-          impactoBeneficiarios: impactoTxt,
-          fuentesEjemplo: fuentesTxt,
-          desc: medidaTxt,
+          desc: document.getElementById('directDecDesc').value.trim(),
+          targetImpact: document.getElementById('directDecTarget').value.trim(),
+          sourcesExample: document.getElementById('directDecSources').value.trim(),
           docUrl: document.getElementById('directDecDocUrl').value.trim(),
           docTag: document.getElementById('directDecDocTag').value,
           signedBy: eff.name,
@@ -2274,15 +2315,13 @@
             : `<span class="px-2 py-0.5 rounded bg-navy-900 text-amber-300 text-[10px] font-extrabold">${Number(d.gdpCost).toFixed(2).replace('.', ',')}% PIB</span>`;
           return `
             <div class="p-3.5 rounded-xl bg-slate-50 border border-emerald-200/80 flex flex-col justify-between gap-2">
-              <div class="space-y-1.5">
-                <div class="flex flex-wrap items-center justify-between gap-1">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
                   <span class="text-[10px] font-extrabold text-navy-700">${escapeHTML(d.ministryName)}</span>
                   <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">👑 Promulgado</span>
                 </div>
                 <div class="text-xs font-extrabold text-navy-900">${escapeHTML(d.title)}</div>
-                <p class="text-[11px] text-slate-700"><strong class="text-navy-900">📌 Medida:</strong> ${escapeHTML(d.medida)}</p>
-                ${d.impactoBeneficiarios ? `<p class="text-[11px] text-slate-600"><strong class="text-navy-900">🎯 Beneficiarios y cambio:</strong> ${escapeHTML(d.impactoBeneficiarios)}</p>` : ''}
-                ${d.fuentesEjemplo ? `<p class="text-[10px] text-slate-500"><strong class="text-slate-700">🌍 Fuentes / País:</strong> ${escapeHTML(d.fuentesEjemplo)}</p>` : ''}
+                ${renderThreeBlocksHTML(d)}
               </div>
               <div class="flex items-center justify-between pt-2 border-t border-slate-200/70 text-[10px]">
                 ${costBadge}
@@ -2312,27 +2351,6 @@
             : `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">⏳ En Trámite Ejecutivo</span>`;
 
           const myCurrentVote = myMins.length ? (d.votes[myMins[0].id] || '') : '';
-
-          const detailsHTML = `
-            <div class="mt-2.5 space-y-2 text-xs bg-slate-50/90 border border-slate-200/80 rounded-xl p-3">
-              <div>
-                <span class="font-extrabold text-navy-900">📌 Explicación de la medida:</span>
-                <p class="text-slate-700 mt-0.5 leading-relaxed">${escapeHTML(d.medida)}</p>
-              </div>
-              ${d.impactoBeneficiarios ? `
-                <div class="pt-1.5 border-t border-slate-200/70">
-                  <span class="font-extrabold text-navy-900">🎯 A quién llega y qué se espera que cambie:</span>
-                  <p class="text-slate-700 mt-0.5 leading-relaxed">${escapeHTML(d.impactoBeneficiarios)}</p>
-                </div>
-              ` : ''}
-              ${d.fuentesEjemplo ? `
-                <div class="pt-1.5 border-t border-slate-200/70">
-                  <span class="font-extrabold text-navy-900">🌍 Fuentes o ejemplo de otro país:</span>
-                  <p class="text-slate-600 mt-0.5 leading-relaxed">${escapeHTML(d.fuentesEjemplo)}</p>
-                </div>
-              ` : ''}
-            </div>
-          `;
 
           const stepperHTML = `
             <div class="grid grid-cols-4 gap-1.5 my-3 text-[10px]">
@@ -2388,7 +2406,7 @@
                   <div class="flex items-center gap-1.5">${statusBanner}${costBadge}</div>
                 </div>
                 <h4 class="text-sm sm:text-base font-extrabold text-navy-900">${escapeHTML(d.title)}</h4>
-                ${detailsHTML}
+                ${renderThreeBlocksHTML(d)}
                 ${stepperHTML}
                 ${cabinetVoteControls}
               </div>
@@ -2486,6 +2504,8 @@
           status: document.getElementById('propStatusInput').value,
           gdp: Number(document.getElementById('propGdpSlider').value) || 0,
           justification: document.getElementById('propJustifInput').value.trim(),
+          targetImpact: document.getElementById('propTargetInput').value.trim(),
+          sourcesExample: document.getElementById('propSourcesInput').value.trim(),
           author: eff.name,
           date: new Date().toLocaleDateString('es-CL', { day: '2-digit', month: 'short' })
         };
@@ -2510,7 +2530,7 @@
                     <span class="text-[10px] font-extrabold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">${escapeHTML(p.status)}</span>
                   </div>
                   <h4 class="text-sm font-extrabold text-navy-900">${escapeHTML(p.title)}</h4>
-                  <p class="text-xs text-slate-600 mt-1">${escapeHTML(p.justification)}</p>
+                  ${renderThreeBlocksHTML(p)}
                 </div>
                 <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap justify-between items-center gap-2 text-[11px] text-slate-500">
                   <span>Por <strong>${escapeHTML(p.author)}</strong> · ${escapeHTML(p.date)}</span>
@@ -2536,8 +2556,9 @@
             fiscalBadge: Number(prop.gdp) === 0 ? 'Costo Cero / Reasignación' : 'Certificado Hacienda / DIPRES',
             date: 'Año 1 · Sem. 1',
             title: prop.title,
-            impact: `Iniciativa ministerial (${prop.ministry}) · Costo est. ${Number(prop.gdp).toFixed(2).replace('.', ',')}% PIB`,
+            impact: prop.targetImpact || `Iniciativa ministerial (${prop.ministry}) · Costo est. ${Number(prop.gdp).toFixed(2).replace('.', ',')}% PIB`,
             fullText: prop.justification,
+            sourcesExample: prop.sourcesExample || '',
             status: 'En Sala Previa (Debate Bancadas)',
             author: `${realUser.name} (Presidencia)`,
             sponsors: ['FPCH']
@@ -2555,7 +2576,7 @@
         }));
       }
 
-      // Render 25 Ministerios
+      // Render 25 Ministerios (sin tocar tus datos manuales)
       function renderMinistries() {
         const filter = document.getElementById('minFilterSelect').value;
         const areaFilter = document.getElementById('minAreaFilter').value;
@@ -2645,4 +2666,360 @@
           document.getElementById('editMinMinister').value = m.minister || '';
           document.getElementById('editMinParty').value = m.party || 'IND';
           document.getElementById('editMinObligation').value = m.obligation || '';
-          document.getElementById('editMinProgress').value = m.progress
+          document.getElementById('editMinProgress').value = m.progress || 'En ejecución';
+          document.getElementById('editMinDocUrl').value = m.docUrl || '';
+          document.getElementById('editMinAdminFields').classList.toggle('hidden', !isRealAdmin());
+          const modal = document.getElementById('editMinModal');
+          modal.classList.remove('hidden'); modal.classList.add('flex');
+        }));
+
+        document.querySelectorAll('.go-sign-btn').forEach((b) => b.addEventListener('click', () => {
+          switchMinSub('firmados');
+          document.getElementById('directMinSelect').value = b.dataset.goSign;
+          updateDirectCooldownHint();
+        }));
+        bindDocButtons();
+      }
+
+      document.getElementById('closeEditMinBtn').addEventListener('click', () => {
+        document.getElementById('editMinModal').classList.add('hidden');
+        document.getElementById('editMinModal').classList.remove('flex');
+      });
+
+      document.getElementById('editMinForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = Number(document.getElementById('editMinId').value);
+        const updated = ministries.map((m) => {
+          if (Number(m.id) !== id) return m;
+          const next = {
+            ...m,
+            obligation: document.getElementById('editMinObligation').value.trim(),
+            progress: document.getElementById('editMinProgress').value,
+            docUrl: document.getElementById('editMinDocUrl').value.trim()
+          };
+          if (isRealAdmin()) {
+            next.minister = formatDisplayName(document.getElementById('editMinMinister').value);
+            next.party = document.getElementById('editMinParty').value;
+          }
+          return next;
+        });
+        syncToFirebase('ministries', updated);
+        addAuditEntry(`Actualizó Ministerio #${id}`);
+        document.getElementById('editMinModal').classList.add('hidden');
+        document.getElementById('editMinModal').classList.remove('flex');
+        showToast('Ministerio actualizado');
+      });
+
+      ['minFilterSelect', 'minAreaFilter'].forEach((id) => document.getElementById(id).addEventListener('change', renderMinistries));
+      document.getElementById('minSearchInput').addEventListener('input', renderMinistries);
+
+      // Envío de Proyectos de Ley al Parlamento (EXCLUSIVO PRESIDENTE)
+      document.getElementById('publishDecreeForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!isRealAdmin()) {
+          showToast('Solo el Presidente puede enviar Proyectos de Ley al Parlamento');
+          return;
+        }
+        const sponsors = Array.from(document.querySelectorAll('input[name="decSponsor"]:checked')).map((el) => el.value);
+        const newDec = {
+          id: 'dec-' + Date.now(),
+          code: document.getElementById('decCodeInput').value.trim(),
+          ministry: document.getElementById('decMinSelect').value,
+          fiscalBadge: document.getElementById('decFiscalBadgeInput').value,
+          date: 'Año 1 · Sem. 1',
+          title: document.getElementById('decTitleInput').value.trim(),
+          impact: document.getElementById('decImpactInput').value.trim(),
+          fullText: document.getElementById('decFullTextInput').value.trim(),
+          sourcesExample: document.getElementById('decSourcesInput').value.trim(),
+          docUrl: document.getElementById('decDocUrlInput').value.trim(),
+          docTag: document.getElementById('decDocTagInput').value,
+          status: document.getElementById('decStatusInput').value,
+          author: `${realUser.name} (Presidencia)`,
+          sponsors: sponsors.length ? sponsors : ['FPCH']
+        };
+        syncToFirebase('decrees', [newDec, ...decrees]);
+        addAuditEntry(`Envió Proyecto de Ley al Parlamento: ${newDec.code}`);
+        e.target.reset(); showToast(`Proyecto ${newDec.code} enviado al Parlamento`);
+      });
+
+      function renderDecrees() {
+        const q = (document.getElementById('decreeSearchInput').value || '').toLowerCase();
+        const filtered = decrees.filter((d) => !q || `${d.code} ${d.title} ${d.ministry}`.toLowerCase().includes(q));
+        const adminActive = isRealAdmin();
+        const grid = document.getElementById('decreesGrid');
+        grid.innerHTML = !filtered.length
+          ? `<div class="md:col-span-2 bg-white rounded-2xl border border-dashed border-slate-300 p-6 text-center text-xs text-slate-500">Sin proyectos en esta vista.</div>`
+          : filtered.map((d) => `
+            <article class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex justify-between gap-2 mb-1">
+                  <span class="text-[11px] font-extrabold text-navy-700">${escapeHTML(d.code)} · ${escapeHTML(d.ministry)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${getFiscalBadgeCls(d.fiscalBadge)}">${escapeHTML(d.fiscalBadge || 'DIPRES')}</span>
+                </div>
+                <h4 class="text-sm font-extrabold text-navy-900">${escapeHTML(d.title)}</h4>
+                ${renderThreeBlocksHTML(d)}
+              </div>
+              <div class="mt-3 pt-2 border-t border-slate-100 flex justify-between items-center text-xs">
+                <span class="text-slate-400">Enviado por ${escapeHTML(d.author)}</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-open-modal="${d.id}" class="open-modal-btn font-bold text-navy-700 hover:underline">Ver ficha →</button>
+                  ${adminActive ? `<button type="button" data-del-law-sub="${d.id}" class="del-law-sub-btn px-2 py-0.5 rounded bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-[10px] font-bold">🗑️ Eliminar</button>` : ''}
+                </div>
+              </div>
+            </article>
+          `).join('');
+
+        document.querySelectorAll('.del-law-sub-btn').forEach((b) => b.addEventListener('click', () => deleteParliamentLaw(b.dataset.delLawSub)));
+        bindModalButtons();
+      }
+      document.getElementById('decreeSearchInput').addEventListener('input', renderDecrees);
+
+      const decreeModal = document.getElementById('decreeModal');
+      function bindModalButtons() {
+        document.querySelectorAll('.open-modal-btn').forEach((btn) => {
+          btn.onclick = () => {
+            const dec = decrees.find((d) => d.id === btn.dataset.openModal);
+            if (!dec) return;
+            document.getElementById('modalCode').textContent = `${dec.code} · ${dec.ministry}`;
+            document.getElementById('modalTitle').textContent = dec.title;
+            document.getElementById('modalBody').innerHTML = renderThreeBlocksHTML(dec);
+            decreeModal.classList.remove('hidden'); decreeModal.classList.add('flex');
+          };
+        });
+      }
+      document.getElementById('closeModalBtn').addEventListener('click', () => { decreeModal.classList.add('hidden'); decreeModal.classList.remove('flex'); });
+
+      // Cuenta Pública KPIs
+      function renderKPIs() {
+        const adminActive = isRealAdmin();
+        document.getElementById('kpiGrid').innerHTML = kpis.map((item, idx) => `
+          <article class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[11px] font-extrabold uppercase text-slate-500">${item.icon} ${escapeHTML(item.label)}</span>
+                <div class="flex items-center gap-1">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${item.badge}">${escapeHTML(item.status)}</span>
+                  ${adminActive ? `<button type="button" data-edit-kpi="${idx}" class="edit-kpi-btn px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-bold">✏️</button>` : ''}
+                </div>
+              </div>
+              <div class="flex items-baseline justify-between gap-2">
+                <span class="text-lg font-extrabold text-navy-900">${escapeHTML(item.current)}</span>
+                <span class="text-[11px] font-bold text-emerald-700 text-right">Meta: ${escapeHTML(item.goal)}</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden mt-2"><div class="h-full ${item.barCls}" style="width:${item.progress}%"></div></div>
+              <div class="flex justify-between text-[10px] mt-1.5"><span class="text-slate-600">${escapeHTML(item.history)}</span><span class="font-bold text-navy-700">${escapeHTML(item.gap)}</span></div>
+            </div>
+            <div class="mt-2 pt-2 border-t border-slate-100 text-[10px] text-slate-400">Fuente: ${escapeHTML(item.source)}</div>
+          </article>
+        `).join('');
+
+        document.querySelectorAll('.edit-kpi-btn').forEach((b) => b.addEventListener('click', () => {
+          const idx = Number(b.dataset.editKpi);
+          const k = kpis[idx];
+          document.getElementById('editKpiIndex').value = idx;
+          document.getElementById('editKpiTitle').textContent = `Editar: ${k.label}`;
+          document.getElementById('editKpiCurrent').value = k.current;
+          document.getElementById('editKpiGoal').value = k.goal;
+          document.getElementById('editKpiGap').value = k.gap;
+          document.getElementById('editKpiProgress').value = k.progress;
+          document.getElementById('editKpiModal').classList.remove('hidden'); document.getElementById('editKpiModal').classList.add('flex');
+        }));
+      }
+
+      document.getElementById('closeEditKpiBtn').addEventListener('click', () => { document.getElementById('editKpiModal').classList.add('hidden'); document.getElementById('editKpiModal').classList.remove('flex'); });
+      document.getElementById('editKpiForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!isRealAdmin()) return;
+        const idx = Number(document.getElementById('editKpiIndex').value);
+        const next = kpis.map((k, i) => i === idx ? {
+          ...k, current: document.getElementById('editKpiCurrent').value.trim(),
+          goal: document.getElementById('editKpiGoal').value.trim(), gap: document.getElementById('editKpiGap').value.trim(),
+          progress: Number(document.getElementById('editKpiProgress').value) || 0
+        } : k);
+        syncToFirebase('kpis', next);
+        document.getElementById('editKpiModal').classList.add('hidden'); document.getElementById('editKpiModal').classList.remove('flex');
+        showToast('Indicador actualizado');
+      });
+
+      const isValidGoogleFormUrl = (u) => typeof u === 'string' && /^https:\/\/(docs\.google\.com\/forms\/d\/(e\/)?[a-zA-Z0-9_-]+|forms\.gle\/[a-zA-Z0-9_-]+)/.test(u.trim());
+      function renderGoogleFormBox() {
+        const valid = isValidGoogleFormUrl(gFormConfig.url);
+        const hasData = valid && gFormConfig.votes > 0;
+        document.getElementById('gFormApprovalDisplay').textContent = hasData ? `${gFormConfig.approval}%` : 'Sin datos';
+        document.getElementById('gFormVotesDisplay').textContent = hasData ? `${gFormConfig.votes} votos` : '0 votos';
+        document.getElementById('gFormBar').style.width = `${hasData ? Math.min(100, gFormConfig.approval) : 0}%`;
+
+        const cta = document.getElementById('googleFormCta'), qBtn = document.getElementById('presQuickSurveyBtn');
+        if (valid) {
+          cta.href = gFormConfig.url; cta.target = '_blank'; cta.textContent = 'Abrir Encuesta Google Forms ↗';
+          cta.className = 'w-full inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-chileRed hover:bg-red-700 text-white text-xs font-bold';
+          qBtn.classList.add('hidden');
+        } else {
+          cta.href = '#cuenta'; cta.removeAttribute('target'); cta.textContent = 'Encuesta aún no habilitada';
+          cta.className = 'w-full inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-slate-700 text-slate-300 text-xs font-bold opacity-75';
+          qBtn.classList.toggle('hidden', !isRealAdmin());
+        }
+        document.getElementById('gFormUrlInput').value = valid ? gFormConfig.url : '';
+        document.getElementById('gFormApprovalInput').value = hasData ? gFormConfig.approval : 0;
+        document.getElementById('gFormVotesInput').value = hasData ? gFormConfig.votes : 0;
+      }
+      document.getElementById('presQuickSurveyBtn').addEventListener('click', () => { switchTab('presidencia'); setTimeout(() => document.getElementById('gFormUrlInput')?.focus(), 100); });
+      document.getElementById('googleFormConfig').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!isRealAdmin()) return;
+        const url = document.getElementById('gFormUrlInput').value.trim();
+        if (!isValidGoogleFormUrl(url)) { showToast('Enlace de Google Forms no válido'); return; }
+        syncToFirebase('gFormConfig', { url, approval: Number(document.getElementById('gFormApprovalInput').value) || 0, votes: Number(document.getElementById('gFormVotesInput').value) || 0 });
+        showToast('Google Forms actualizado');
+      });
+
+      // Sesiones
+      const setMeetDateShortcut = (daysOffset, timeStr) => {
+        const d = new Date(); d.setDate(d.getDate() + daysOffset);
+        document.getElementById('meetDateInput').value = d.toISOString().slice(0, 10);
+        document.getElementById('meetTimeInput').value = timeStr;
+      };
+      document.getElementById('quickToday20Btn').addEventListener('click', () => setMeetDateShortcut(0, '20:00'));
+      document.getElementById('quickTomorrow21Btn').addEventListener('click', () => setMeetDateShortcut(1, '21:00'));
+      setMeetDateShortcut(0, '20:00');
+
+      document.getElementById('newMeetingForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!isRealAdmin()) return;
+        const dVal = document.getElementById('meetDateInput').value, tVal = document.getElementById('meetTimeInput').value;
+        const dateFormatted = new Date(`${dVal}T${tVal}`).toLocaleString('es-CL', { weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' hrs';
+        const m = {
+          id: 'meet-' + Date.now(), title: document.getElementById('meetTitle').value.trim(), date: dateFormatted,
+          agenda: document.getElementById('meetAgenda').value.trim(), docUrl: document.getElementById('meetDocUrl').value.trim(),
+          docTag: document.getElementById('meetDocTag').value, host: `${realUser.name} (Presidente)`
+        };
+        syncToFirebase('meetings', [m, ...meetings]);
+        syncToFirebase('sessionOpen', true);
+        syncToFirebase('sessionOpenedAt', Date.now());
+        e.target.reset(); setMeetDateShortcut(0, '20:00'); showToast('Sesión convocada y ABIERTA');
+      });
+
+      function renderMeetings() {
+        const latestBox = document.getElementById('parlLatestMeeting');
+        const activeCard = document.getElementById('activeSessionCard');
+        const listBox = document.getElementById('meetingsList');
+
+        if (!meetings.length) {
+          latestBox.innerHTML = `<div class="font-bold text-navy-900">Sesión Inaugural · Año 1</div><p class="text-slate-500 mt-1">Tabla activa: LEY-01 a LEY-05 (Sala Previa antes de Urnas).</p>`;
+          activeCard.innerHTML = `<h3 class="text-base font-extrabold text-navy-900">Jornada Inaugural · Año 1 / Semana 1</h3><p class="text-xs text-slate-600 mt-1">Deliberación de Agenda Legislativa Prioritaria (LEY-01 a LEY-05) antes de Votación Oficial Ciudadana.</p>`;
+          listBox.innerHTML = `<div class="bg-white rounded-2xl border border-dashed border-slate-300 p-5 text-center text-xs text-slate-400">Primera semana de gestión en curso.</div>`;
+          return;
+        }
+        const [latest, ...rest] = meetings;
+        const docBtn = latest.docUrl ? `<button type="button" data-doc-url="${escapeHTML(latest.docUrl)}" data-doc-title="${escapeHTML(latest.title)}" data-doc-tag="${escapeHTML(latest.docTag || '📝 Acta')}" class="open-doc-btn mt-2 px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-bold">${escapeHTML(latest.docTag || '📝 Ver Acta')}</button>` : '';
+        latestBox.innerHTML = `<div class="font-extrabold text-navy-900">${escapeHTML(latest.title)}</div><div class="text-[11px] text-navy-700 font-semibold">${escapeHTML(latest.date)}</div><p class="text-slate-600 mt-1">${escapeHTML(latest.agenda)}</p>`;
+        activeCard.innerHTML = `
+          <div class="flex justify-between mb-1"><span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${sessionOpen ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${sessionOpen ? '● EN CURSO' : '📅 CONVOCADA'}</span><span class="text-xs font-bold text-navy-700">${escapeHTML(latest.date)}</span></div>
+          <h3 class="text-base font-extrabold text-navy-900">${escapeHTML(latest.title)}</h3>
+          <p class="text-xs text-slate-600 mt-1"><strong>Tabla:</strong> ${escapeHTML(latest.agenda)}</p>
+          ${docBtn}
+        `;
+        listBox.innerHTML = !rest.length ? `<div class="bg-white rounded-2xl border border-dashed border-slate-300 p-4 text-center text-xs text-slate-400">Sin sesiones anteriores.</div>`
+          : rest.map((m) => `<article class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm"><div class="flex justify-between text-xs mb-1"><span class="font-bold text-slate-500">Historial</span><span class="text-slate-400">${escapeHTML(m.date)}</span></div><h4 class="text-sm font-extrabold text-navy-900">${escapeHTML(m.title)}</h4></article>`).join('');
+        bindDocButtons();
+      }
+
+      document.getElementById('downloadMinutesBtn').addEventListener('click', () => {
+        const promulgated = ministerialDecrees.map(normalizeExecDecree).filter((d) => d.isPromulgated);
+        const lines = [
+          'ACTA OFICIAL · GOBIERNO DE CHILE · AÑO 1 / SEMANA 1',
+          `Portal: https://portal-cuenta-publica-chile.vercel.app/`,
+          `Fecha: ${new Date().toLocaleString('es-CL')}`,
+          '',
+          'DECRETOS EJECUTIVOS PROMULGADOS (FIRMA HACIENDA + FIRMA PRESIDENCIA):',
+          ...promulgated.map((d) => `- ${d.ministryName}: ${d.title}\n  Medida: ${d.desc}\n  Impacto: ${d.targetImpact || ''}\n  Fuentes: ${d.sourcesExample || ''}`),
+          '',
+          'AGENDA LEGISLATIVA EN PARLAMENTO:',
+          ...decrees.map((d) => `- [${d.code}] ${d.title} (${d.status})`)
+        ];
+        const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `acta-gobierno-ano1-${new Date().toISOString().slice(0, 10)}.txt`; a.click();
+      });
+
+      function renderAttendanceAndReps() {
+        const actParties = getActiveParties(), onlineParties = getOnlinePartiesSet(), uniq = getUniqueAttendance();
+        document.getElementById('sessionsQuorumBadge').textContent = `${onlineParties.size}/${actParties.length}`;
+        document.getElementById('sessionsQuorumBar').style.width = `${Math.round((onlineParties.size / Math.max(1, actParties.length)) * 100)}%`;
+        document.getElementById('attendanceListTitle').textContent = `📋 Acreditados en Línea (${uniq.length})`;
+        document.getElementById('parlMiniAttTitle').textContent = `Acreditados en línea (${uniq.length}):`;
+
+        document.getElementById('repsList').innerHTML = actParties.map((p) => {
+          const rep = representatives[p.id] || 'Por acreditar';
+          return `<div class="flex justify-between p-2 rounded-xl bg-slate-50 border ${onlineParties.has(p.id) ? 'border-emerald-200' : 'border-slate-200'}"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${p.badge}">${p.icon} ${p.name}</span><span class="font-bold text-navy-900">${escapeHTML(rep)}</span></div>`;
+        }).join('');
+
+        document.getElementById('attendanceList').innerHTML = !uniq.length ? `<p class="text-slate-400">Sin ingresos registrados.</p>`
+          : uniq.map((a) => `<div class="flex justify-between p-2 rounded-xl bg-slate-50 border border-slate-200"><span><strong>${escapeHTML(a.name)}</strong> (${escapeHTML(a.role)})</span><span class="text-[10px] text-slate-400">${escapeHTML(a.time)}</span></div>`).join('');
+        document.getElementById('parlMiniAttendance').innerHTML = !uniq.length ? `<span class="text-[11px] text-slate-400">Puertas abiertas...</span>`
+          : uniq.slice(0, 8).map((a) => `<span class="px-2 py-0.5 rounded-lg bg-slate-100 border border-slate-200 text-[10px] font-semibold text-navy-900">${escapeHTML(a.name)}</span>`).join('');
+      }
+
+      function renderPartiesManager() {
+        document.getElementById('partiesManagerGrid').innerHTML = parties.map((p, idx) => `
+          <div class="p-3 rounded-xl border ${p.active !== false ? 'border-slate-200 bg-slate-50/60' : 'border-dashed border-slate-300 opacity-60'} space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded text-[10px] font-extrabold ${p.badge}">${p.icon} ${escapeHTML(p.name)}</span>
+              <label class="inline-flex items-center gap-1 text-[11px] font-bold cursor-pointer">
+                <input type="checkbox" data-party-toggle="${idx}" class="party-toggle-cb" ${p.active !== false ? 'checked' : ''} /> Activo
+              </label>
+            </div>
+            <input type="text" data-party-rep="${p.id}" value="${escapeHTML(representatives[p.id] || 'Por acreditar')}" placeholder="Jefe de bancada"
+              class="party-rep-input w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" />
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.party-toggle-cb').forEach((cb) => cb.addEventListener('change', () => {
+          if (!isRealAdmin()) return;
+          const idx = Number(cb.dataset.partyToggle);
+          syncToFirebase('parties', parties.map((p, i) => i === idx ? { ...p, active: cb.checked } : p));
+        }));
+
+        document.querySelectorAll('.party-rep-input').forEach((inp) => inp.addEventListener('change', () => {
+          if (!isRealAdmin()) return;
+          const pid = inp.dataset.partyRep;
+          syncToFirebase('representatives', { ...representatives, [pid]: formatDisplayName(inp.value) || 'Por acreditar' });
+          showToast(`Bancada ${pid} actualizada`);
+        }));
+      }
+
+      function renderCriticalPending() {
+        const pendingExec = ministerialDecrees.map(normalizeExecDecree).filter((d) => !d.isPromulgated).length;
+        const surveyOk = isValidGoogleFormUrl(gFormConfig.url);
+        const cards = [
+          { ok: sessionOpen, title: sessionOpen ? 'Sesión Abierta' : 'Sesión en Espera', btn: sessionOpen ? 'Cerrar' : 'Abrir ahora', act: 'SESSION' },
+          { ok: pendingExec === 0, title: pendingExec === 0 ? 'Decretos al Día' : `${pendingExec} Decreto(s) por Firmar`, btn: 'Ir a Firmas', act: 'EXEC' },
+          { ok: proposedDecrees.length === 0, title: `${proposedDecrees.length} Anteproyecto(s) en Revisión`, btn: 'Revisar Leyes', act: 'PROPS' },
+          { ok: surveyOk, title: surveyOk ? 'Encuesta Activa' : 'Encuesta Pendiente', btn: 'Configurar', act: 'SURVEY' }
+        ];
+        document.getElementById('criticalPendingGrid').innerHTML = cards.map((c) => `
+          <div class="p-3 rounded-xl border ${c.ok ? 'border-emerald-200 bg-emerald-50/40' : 'border-amber-300 bg-amber-50/50'} flex flex-col justify-between gap-2">
+            <div class="text-xs font-extrabold ${c.ok ? 'text-emerald-900' : 'text-amber-950'}">${c.ok ? '✓' : '⚠️'} ${c.title}</div>
+            <button type="button" data-pa="${c.act}" class="pa-btn w-full py-1.5 rounded-lg text-[11px] font-bold bg-navy-900 text-white">${c.btn}</button>
+          </div>
+        `).join('');
+        document.querySelectorAll('.pa-btn').forEach((b) => b.addEventListener('click', () => {
+          const a = b.dataset.pa;
+          if (a === 'SESSION') document.getElementById('toggleSessionBtn').click();
+          else if (a === 'SURVEY') document.getElementById('gFormUrlInput').focus();
+          else if (a === 'EXEC') { switchMinSub('firmados'); switchTab('ministerios'); }
+          else if (a === 'PROPS') { switchMinSub('propuestas'); switchTab('ministerios'); }
+        }));
+      }
+
+      function renderAuditLog() {
+        const box = document.getElementById('auditLogList');
+        box.innerHTML = !auditLog.length ? `<p class="text-slate-400">Sin cambios registrados.</p>`
+          : auditLog.map((i) => `<div class="flex justify-between p-2 rounded-xl bg-slate-50 border border-slate-200"><span><strong>${escapeHTML(i.actor)}</strong> ${escapeHTML(i.action)}</span><span class="text-[10px] text-slate-400">${escapeHTML(i.time)}</span></div>`).join('');
+      }
+
+      populateSelects();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
