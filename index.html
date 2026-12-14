@@ -3031,27 +3031,42 @@
         box.innerHTML = !proposedDecrees.length
           ? `<div class="md:col-span-2 bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center text-xs text-slate-500">Aún no hay anteproyectos de ley enviados por los Ministerios.</div>`
           : proposedDecrees.map((p) => {
-            const canDel = adminActive || (eff && !eff.isPreview && normName(eff.name) === normName(p.author));
+            const isOwner = !eff?.isPreview && eff?.role === 'MINISTRO' && canAccessPrivateItem(p);
+            const canDel = adminActive || isOwner;
+            const resBadge = p.presResolution ? getResolutionBadgeHTML(p.presResolution, false) : `<span class="text-[10px] font-extrabold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">${escapeHTML(p.status)}</span>`;
             return `
-              <article class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm flex flex-col justify-between">
+              <article id="card-PROP-${p.id}" class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm flex flex-col justify-between">
                 <div>
-                  <div class="flex justify-between items-center gap-2 mb-1.5">
+                  <div class="flex flex-wrap justify-between items-center gap-2 mb-1.5">
                     <span class="text-[10px] font-extrabold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">${escapeHTML(p.ministry)}</span>
-                    <span class="text-[10px] font-extrabold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">${escapeHTML(p.status)}</span>
+                    ${resBadge}
                   </div>
                   <h4 class="text-sm font-extrabold text-navy-900">${escapeHTML(p.title)}</h4>
                   ${renderThreeBlocksHTML(p)}
+                  ${renderPrivateThreadHTML(p, 'PROP')}
                 </div>
                 <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap justify-between items-center gap-2 text-[11px] text-slate-500">
                   <span>Por <strong>${escapeHTML(p.author)}</strong> · ${escapeHTML(p.date)}</span>
-                  <div class="flex items-center gap-1.5">
-                    ${adminActive ? `<button type="button" data-promote-prop="${p.id}" class="promote-prop-btn px-2.5 py-1 rounded-lg bg-navy-900 hover:bg-navy-800 text-amber-300 text-[10px] font-extrabold transition">📜 Elevar a Ley en Parlamento</button>` : ''}
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    ${(isOwner && p.presResolution !== 'DESCARTADO') ? `<button type="button" data-edit-exec-type="PROP" data-edit-exec-id="${p.id}" class="open-edit-exec-btn px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-navy-950 text-[10px] font-extrabold transition">✏️ Corregir</button>` : ''}
+                    ${adminActive ? `<button type="button" data-res-type="PROP" data-res-id="${p.id}" class="open-res-btn px-2.5 py-1 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-[10px] font-extrabold transition">📩 Resolver / Mensaje</button>` : ''}
+                    ${adminActive ? `<button type="button" data-promote-prop="${p.id}" class="promote-prop-btn px-2.5 py-1 rounded-lg bg-navy-900 hover:bg-navy-800 text-amber-300 text-[10px] font-extrabold transition">📜 Elevar a Ley</button>` : ''}
                     ${canDel ? `<button type="button" data-del-prop="${p.id}" class="del-prop-btn px-2 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-[10px] font-bold">🗑️</button>` : ''}
                   </div>
                 </div>
               </article>
             `;
           }).join('');
+
+        box.querySelectorAll('.open-res-btn').forEach((b) => b.addEventListener('click', () => {
+          openPresResolutionModal(b.dataset.resType, b.dataset.resId);
+        }));
+
+        box.querySelectorAll('.open-edit-exec-btn').forEach((b) => b.addEventListener('click', () => {
+          openEditExecModal(b.dataset.editExecType, b.dataset.editExecId);
+        }));
+
+        bindPrivateReplyForms();
 
         document.querySelectorAll('.promote-prop-btn').forEach((b) => b.addEventListener('click', () => {
           if (!isRealAdmin()) return;
