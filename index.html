@@ -192,7 +192,7 @@
           </div>
         </div>
 
-        <!-- Vista Escritorio (Tabla Compacta) -->
+        <!-- Vista Escritorio -->
         <div class="hidden md:block overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
@@ -508,7 +508,7 @@
           <span class="px-2.5 py-1 rounded-lg bg-navy-900 text-amber-300 text-xs font-extrabold uppercase">👑 Presidencia</span>
           <div>
             <h2 class="text-base sm:text-lg font-extrabold text-navy-900">Centro de Mando · Sesiones, Gabinete y Acreditación</h2>
-            <p class="text-xs text-slate-600">Panel exclusivo de administración en tiempo real.</p>
+            <p class="text-xs text-slate-600">Panel exclusivo validado por Firebase Authentication.</p>
           </div>
         </div>
         <button id="toggleSessionBtn" type="button"
@@ -613,37 +613,17 @@
         </form>
       </div>
 
-      <!-- Configuración Avanzada: Gestión de Claves y Reinicio de Base de Datos -->
+      <!-- Configuración Avanzada -->
       <details class="bg-white rounded-2xl border border-red-200 p-5 shadow-sm space-y-4">
         <summary class="text-xs font-extrabold text-red-800 cursor-pointer select-none">
-          ⚙️ Configuración Avanzada · Revocar Claves y Reinicio de Base de Datos
+          ⚙️ Configuración Avanzada · Seguridad y Reinicio de Base de Datos
         </summary>
 
-        <!-- Revocar / Regenerar Contraseña -->
-        <form id="rotateKeyForm" class="mt-4 pt-4 border-t border-slate-200 space-y-2.5">
-          <h4 class="text-xs font-extrabold text-navy-900 uppercase">🔐 Revocar / Regenerar Contraseña de Acceso</h4>
-          <p class="text-[11px] text-slate-500">Al cambiar a un representante o ministro, genera una nueva clave aquí. La clave anterior deja de funcionar en vivo de inmediato.</p>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <select id="rotateKeyRole" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
-              <option value="FPCH">🦅 FPCH</option>
-              <option value="PP">🛡️ PP</option>
-              <option value="PLC">⚖️ PLC</option>
-              <option value="USAL">🤝 USAL</option>
-              <option value="CA">⭐ CA</option>
-              <option value="PNC">🏛️ PNC</option>
-              <option value="REP">🔴 REP</option>
-              <option value="MINISTRO">🏛️ MINISTRO</option>
-              <option value="PRESIDENTE">👑 PRESIDENTE</option>
-            </select>
-            <input id="rotateKeyNewPass" type="text" required minlength="6" placeholder="Nueva contraseña (mín. 6 caracteres)"
-              class="px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-navy-900" />
-            <button type="submit" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition">
-              Revocar y Guardar Nueva Clave
-            </button>
-          </div>
-        </form>
+        <div class="mt-4 pt-4 border-t border-slate-200 text-xs text-slate-600">
+          <strong class="text-navy-900">🔐 Revocar o cambiar contraseñas:</strong>
+          Al cambiar a un representante o ministro, actualiza su contraseña directamente en <strong>Firebase Console → Authentication → Users</strong>. El cambio aplica de inmediato en el servidor.
+        </div>
 
-        <!-- Reinicio destructivo -->
         <div class="pt-4 border-t border-red-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h4 class="text-xs font-extrabold text-red-800 uppercase">🧹 Limpiar Base para Inicio Oficial</h4>
@@ -664,7 +644,7 @@
   <footer class="mt-10 bg-navy-950 text-slate-400 text-xs py-6 px-4 border-t border-white/10">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
       <span class="text-white font-semibold">Gran Coalición por Chile · Portal Oficial del Parlamento (7 Partidos) y 25 Ministerios 🦅🇨🇱</span>
-      <span>Verificación SHA-256 · Sincronización en tiempo real</span>
+      <span>Autenticación en servidor (Firebase Auth) · Tiempo real</span>
     </div>
   </footer>
 
@@ -673,7 +653,7 @@
     <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
       <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
         <div>
-          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Acceso Acreditado</span>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Firebase Authentication</span>
           <h4 class="text-base font-extrabold">Ingreso Oficial</h4>
         </div>
         <button id="closeAuthBtn" type="button" class="p-2 rounded-xl text-slate-300 hover:bg-white/10">✕</button>
@@ -715,7 +695,7 @@
 
         <p id="authError" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 px-3 py-2 rounded-xl"></p>
 
-        <button type="submit"
+        <button id="authSubmitBtn" type="submit"
           class="w-full py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow-md transition">
           Validar y Entrar
         </button>
@@ -748,6 +728,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAymGJ5KvVNaJcbCxiKPcievfQwQ_r1q-E",
@@ -762,39 +743,24 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
+    const auth = getAuth(app);
 
     (function () {
       'use strict';
 
-      // ==========================================================
-      // VERIFICACIÓN SHA-256 CON SALT (ACTUALIZABLE EN VIVO)
-      // ==========================================================
-      const DEFAULT_ACCESS_HASHES = {
-        "PRESIDENTE": { "salt": "860c00350a77680ad552f48d", "hash": "70440e6c835cf504a5249e20f7013ebb545fb00cfc2ed79ec2c84616b10e69de" },
-        "FPCH":       { "salt": "ae6a380ef84f2f2f38792a9e", "hash": "7381b22d7e103b119c08a8695e8adeee44419a2ded351f2f8c74241b3d420848" },
-        "PP":         { "salt": "dfba5ca91613cc0a1b580bc0", "hash": "993c84454cb85755569aa5140a08d79dcaf8e63799bc2d19c3f3f0597e1ee518" },
-        "PLC":        { "salt": "6d6ceb2e91fa1e5667d8096a", "hash": "61e37e429ba606c51afd51316a826c7ed6d97331bb56e8030cfa43ff3d7880f1" },
-        "USAL":       { "salt": "614391c0e4c5084bfc7215a3", "hash": "f811e65fc48e9e8fc66e7f4844b16789341ccf2614756281ec3f1d2076604a0e" },
-        "CA":         { "salt": "047209d72789a68c23189558", "hash": "40548f46e0a7eebb7be6054e583c53091617233a5678acffbda17b80299e660b" },
-        "PNC":        { "salt": "b33e570b588f6603fc508ff0", "hash": "4eb2e3f72a903ccc67d8ca4da051d961ccf246a4b11df0e8e7be9a60b806b36f" },
-        "REP":        { "salt": "cc908c82a30cb0abb3290c43", "hash": "6e0a26be65d2642406fe5a3aac18df1d72f960c3cfcd77c339b58e62142f2a52" },
-        "MINISTRO":   { "salt": "9cc26727c532c4aae1b8df41", "hash": "2b7287954baefdb8946c57f5c2c788855a44f95db9535d9c6440b9a0a1646a67" }
+      const ROLE_TO_EMAIL = {
+        PRESIDENTE: 'presidente@parlamento.cl',
+        MINISTRO: 'ministro@parlamento.cl',
+        FPCH: 'fpch@parlamento.cl',
+        PP: 'pp@parlamento.cl',
+        PLC: 'plc@parlamento.cl',
+        USAL: 'usal@parlamento.cl',
+        CA: 'ca@parlamento.cl',
+        PNC: 'pnc@parlamento.cl',
+        REP: 'rep@parlamento.cl'
       };
 
-      let accessHashes = { ...DEFAULT_ACCESS_HASHES };
-
-      async function sha256Hex(str) {
-        const data = new TextEncoder().encode(str);
-        const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-        return Array.from(new Uint8Array(hashBuffer)).map((b) => b.toString(16).padStart(2, '0')).join('');
-      }
-
-      async function verifyPassword(role, plainPassword) {
-        const entry = accessHashes[role];
-        if (!entry) return false;
-        const hashHex = await sha256Hex(`${entry.salt}:${role}:${plainPassword}`);
-        return hashHex === entry.hash;
-      }
+      const EMAIL_TO_ROLE = Object.fromEntries(Object.entries(ROLE_TO_EMAIL).map(([r, e]) => [e, r]));
 
       const PARTIES = [
         { id: 'FPCH', name: 'FPCH', fullName: 'Futuro por Chile', icon: '🦅', badge: 'bg-navy-900 text-white' },
@@ -848,7 +814,7 @@
         { label: 'Homicidios / Pobreza', valueY2: '5,1 / 17,1%', statusY2: 'Base oficial', badgeY2: 'bg-emerald-100 text-emerald-800', goalY3: 'Consolidar Seguridad', descY2: 'Base entregada al cierre del Año 2.', descY3: 'Mesa Operativa Semanal y Corredores Productivos.', icon: '📊' }
       ];
 
-      const STORAGE_KEYS = { USER: 'gc_auth_user_v5' };
+      const STORAGE_KEYS = { PROFILE: 'gc_auth_profile_v6' };
       const loadJSON = (k, fb) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch { return fb; } };
       const saveJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
       const escapeHTML = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -880,8 +846,8 @@
         }, 2800);
       }
 
-      // Estado inicial limpio
-      let currentUser = loadJSON(STORAGE_KEYS.USER, null);
+      // Estado sincronizado con Firebase Auth + Realtime Database
+      let currentUser = null;
       let sessionOpen = false;
       let decrees = [];
       let ministries = JSON.parse(JSON.stringify(DEFAULT_MINISTRIES));
@@ -893,35 +859,35 @@
       let gFormConfig = { url: '', approval: 0, votes: 0 };
 
       function syncToFirebase(path, value) {
-        set(ref(db, `portal/${path}`), value).catch((err) => {
+        return set(ref(db, `portal/${path}`), value).catch((err) => {
           console.error('Error sincronizando con Firebase:', err);
-          showToast('Error al guardar en vivo (revisa reglas de Firebase)');
+          showToast('Permiso denegado o error al guardar en Firebase');
         });
       }
 
-      // Escuchar cambios en vivo desde Firebase
+      // Escuchar sesión real de Firebase Auth
+      onAuthStateChanged(auth, (fbUser) => {
+        if (fbUser && fbUser.email && EMAIL_TO_ROLE[fbUser.email]) {
+          const role = EMAIL_TO_ROLE[fbUser.email];
+          const savedProfile = loadJSON(STORAGE_KEYS.PROFILE, null);
+          const name = (savedProfile && savedProfile.role === role && savedProfile.name) ? savedProfile.name : role;
+          const ministry = (role === 'MINISTRO' && savedProfile && savedProfile.ministry) ? savedProfile.ministry : null;
+          currentUser = { name, role, ministry, email: fbUser.email };
+        } else {
+          currentUser = null;
+        }
+        updateAuthUI();
+      });
+
+      // Escuchar cambios en vivo desde Firebase Realtime Database
       const liveSyncBadge = document.getElementById('liveSyncBadge');
       onValue(ref(db, 'portal'), (snapshot) => {
         const data = snapshot.val();
         liveSyncBadge.textContent = '🟢 En vivo';
         liveSyncBadge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/20 text-[11px] font-bold text-emerald-300';
 
-        if (!data) {
-          syncToFirebase('sessionOpen', false);
-          syncToFirebase('decrees', []);
-          syncToFirebase('ministries', ministries);
-          syncToFirebase('representatives', representatives);
-          syncToFirebase('meetings', []);
-          syncToFirebase('attendance', []);
-          syncToFirebase('parliamentVotes', {});
-          syncToFirebase('chat', []);
-          syncToFirebase('gFormConfig', gFormConfig);
-          return;
-        }
+        if (!data) return;
 
-        if (data.accessHashes && typeof data.accessHashes === 'object') {
-          accessHashes = { ...DEFAULT_ACCESS_HASHES, ...data.accessHashes };
-        }
         sessionOpen = typeof data.sessionOpen === 'boolean' ? data.sessionOpen : false;
         decrees = Array.isArray(data.decrees) ? data.decrees : [];
         ministries = Array.isArray(data.ministries) && data.ministries.length === 25 ? data.ministries : JSON.parse(JSON.stringify(DEFAULT_MINISTRIES));
@@ -977,6 +943,7 @@
       const authError = document.getElementById('authError');
       const authRoleSelect = document.getElementById('authRole');
       const authMinistryWrap = document.getElementById('authMinistryWrap');
+      const authSubmitBtn = document.getElementById('authSubmitBtn');
 
       authRoleSelect.addEventListener('change', () => {
         authMinistryWrap.classList.toggle('hidden', authRoleSelect.value !== 'MINISTRO');
@@ -1075,60 +1042,49 @@
         renderAttendanceAndReps();
       }
 
-      let failedAttempts = 0;
-      let lockoutUntil = 0;
-
       document.getElementById('authForm').addEventListener('submit', async (e) => {
         e.preventDefault();
-        if (Date.now() < lockoutUntil) {
-          authError.textContent = `Bloqueado. Espera ${Math.ceil((lockoutUntil - Date.now()) / 1000)} segundos.`;
-          authError.classList.remove('hidden');
-          return;
-        }
         const name = document.getElementById('authName').value.trim();
         const role = authRoleSelect.value;
         const pass = document.getElementById('authPass').value.trim();
         const ministry = role === 'MINISTRO' ? document.getElementById('authMinistry').value : null;
+        const email = ROLE_TO_EMAIL[role];
 
-        const isValid = await verifyPassword(role, pass);
-        if (!isValid) {
-          failedAttempts += 1;
-          if (failedAttempts >= 5) {
-            lockoutUntil = Date.now() + 30000;
-            failedAttempts = 0;
-            authError.textContent = 'Demasiados intentos fallidos. Bloqueado 30 segundos.';
-          } else {
-            authError.textContent = `Contraseña incorrecta para ${role} (intento ${failedAttempts}/5).`;
-          }
-          authError.classList.remove('hidden');
-          return;
-        }
-
-        failedAttempts = 0;
+        if (!email) return;
         authError.classList.add('hidden');
-        currentUser = { name, role, ministry };
-        saveJSON(STORAGE_KEYS.USER, currentUser);
+        authSubmitBtn.disabled = true;
+        authSubmitBtn.textContent = 'Verificando en servidor...';
 
-        const now = new Date().toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
-        const roleTag = ministry ? `${role} · ${ministry}` : role;
-        const nName = normName(name);
-        // Evitar sesiones duplicadas por nombre normalizado o mismo rol exclusivo
-        attendance = attendance.filter((a) => normName(a.name) !== nName && (role === 'MINISTRO' || a.role !== roleTag));
-        attendance.unshift({ name, role: roleTag, time: `Hoy ${now}` });
-        attendance = attendance.slice(0, 20);
-        syncToFirebase('attendance', attendance);
+        try {
+          saveJSON(STORAGE_KEYS.PROFILE, { name, role, ministry });
+          await signInWithEmailAndPassword(auth, email, pass);
 
-        document.getElementById('authPass').value = '';
-        authModal.classList.add('hidden');
-        authModal.classList.remove('flex');
-        updateAuthUI();
-        showToast(`Bienvenido, ${name} (${role})`);
+          const now = new Date().toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
+          const roleTag = ministry ? `${role} · ${ministry}` : role;
+          const nName = normName(name);
+          const nextAtt = attendance.filter((a) => normName(a.name) !== nName && (role === 'MINISTRO' || a.role !== roleTag));
+          nextAtt.unshift({ name, role: roleTag, time: `Hoy ${now}` });
+          await syncToFirebase('attendance', nextAtt.slice(0, 20));
+
+          document.getElementById('authPass').value = '';
+          authModal.classList.add('hidden');
+          authModal.classList.remove('flex');
+          showToast(`Bienvenido, ${name} (${role})`);
+        } catch (err) {
+          console.error('Auth error:', err);
+          authError.textContent = err.code === 'auth/too-many-requests'
+            ? 'Demasiados intentos fallidos. Espera unos minutos antes de reintentar.'
+            : `Contraseña incorrecta para ${role}.`;
+          authError.classList.remove('hidden');
+        } finally {
+          authSubmitBtn.disabled = false;
+          authSubmitBtn.textContent = 'Validar y Entrar';
+        }
       });
 
-      document.getElementById('logoutBtn').addEventListener('click', () => {
-        currentUser = null;
-        saveJSON(STORAGE_KEYS.USER, null);
-        updateAuthUI();
+      document.getElementById('logoutBtn').addEventListener('click', async () => {
+        await signOut(auth);
+        saveJSON(STORAGE_KEYS.PROFILE, null);
         showToast('Sesión cerrada');
       });
 
@@ -1137,24 +1093,6 @@
         sessionOpen = !sessionOpen;
         syncToFirebase('sessionOpen', sessionOpen);
         showToast(sessionOpen ? 'Sesión Parlamentaria ABIERTA' : 'Sesión Parlamentaria CERRADA');
-      });
-
-      document.getElementById('rotateKeyForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (!currentUser || currentUser.role !== 'PRESIDENTE') return;
-        const role = document.getElementById('rotateKeyRole').value;
-        const newPass = document.getElementById('rotateKeyNewPass').value.trim();
-        if (newPass.length < 6) return;
-
-        const saltBytes = new Uint8Array(12);
-        crypto.getRandomValues(saltBytes);
-        const salt = Array.from(saltBytes).map((b) => b.toString(16).padStart(2, '0')).join('');
-        const hash = await sha256Hex(`${salt}:${role}:${newPass}`);
-
-        const nextHashes = { ...accessHashes, [role]: { salt, hash } };
-        syncToFirebase('accessHashes', nextHashes);
-        document.getElementById('rotateKeyNewPass').value = '';
-        showToast(`Clave de ${role} revocada y actualizada en vivo`);
       });
 
       document.getElementById('resetPortalBtn').addEventListener('click', () => {
@@ -1327,9 +1265,8 @@
             if (!sessionOpen) { showToast('La sesión aún no ha sido abierta por Presidencia'); return; }
             if (!canVoteForParty(partyId)) { showToast(`Solo el representante de ${partyId} puede votar en esta columna`); return; }
             const next = cycleVote(getPartyVote(decId, partyId));
-            if (!parliamentVotesState[decId]) parliamentVotesState[decId] = {};
-            parliamentVotesState[decId][partyId] = next;
-            syncToFirebase('parliamentVotes', parliamentVotesState);
+            // Escritura atómica por partido para cumplir reglas estrictas de Firebase
+            syncToFirebase(`parliamentVotes/${decId}/${partyId}`, next);
             showToast(`Voto de ${partyId}: ${getVoteStyle(next).label}`);
           });
         });
@@ -1695,7 +1632,6 @@
           `;
         }).join('');
 
-        // Deduplicar visualmente usuarios normalizados (ej: El condor y El Cóndor)
         const seen = new Set();
         const uniqueAttendance = [];
         attendance.forEach((a) => {
@@ -1772,7 +1708,6 @@
         applyGFormButtonState(document.getElementById('googleFormCta'), validUrl, 'Abrir Encuesta Google Forms ↗', 'Encuesta aún no habilitada');
         applyGFormButtonState(document.getElementById('kpiGformLink'), validUrl, '🗳️ Google Forms', '⏳ Encuesta pendiente');
 
-        // Si no hay encuesta activa válida, mostrar siempre Sin datos / 0%
         const hasValidData = validUrl && gFormConfig.votes > 0;
         document.getElementById('kpiGformVal').textContent = hasValidData ? `${gFormConfig.approval}%` : 'Sin datos';
         document.getElementById('gFormApprovalDisplay').textContent = hasValidData ? `${gFormConfig.approval}%` : 'Sin datos';
