@@ -748,18 +748,11 @@
             <option value="MINISTER_TEST">👁️ Ver como Ministro</option>
             <option value="PARL_PP">👁️ Ver como Bancada (PP)</option>
           </select>
-          <button id="seedDay1Btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-900 hover:bg-navy-800 text-amber-300 shadow-sm transition">
-            🚀 Cargar Paquete Oficial Día 1
-          </button>
-          <button id="cleanTestBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white shadow-sm transition">
-            🧹 Limpiar pruebas
-          </button>
-          <button id="toggleSessionBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
-            Abrir Sesión
+          <button id="toggleSessionBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-navy-900 hover:bg-navy-800 text-amber-300 shadow-sm transition">
+            📅 Convocar Sesión
           </button>
         </div>
       </div>
-
       <!-- Estado Operativo -->
       <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm">
         <h3 class="text-xs font-extrabold uppercase tracking-wider text-navy-900 mb-3">🚨 Estado Operativo y Firmas Pendientes</h3>
@@ -794,7 +787,7 @@
               <option value="📎 Anexo">📎 Anexo</option>
             </select>
           </div>
-          <button type="submit" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition">+ Publicar y Abrir Sesión</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition">+ Guardar Convocatoria</button>
         </form>
 
         <form id="googleFormConfig" class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-2.5">
@@ -814,18 +807,53 @@
         </form>
       </div>
 
-      <!-- Historial de Auditoría -->
-      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
-        <h3 class="text-xs font-extrabold uppercase tracking-wider text-navy-900 mb-3">🧾 Historial de Auditoría</h3>
-        <div id="auditLogList" class="space-y-1.5 text-xs max-h-52 overflow-y-auto"></div>
+      <!-- Historial de Auditoría con Filtros -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-navy-900">🧾 Historial de Auditoría</h3>
+          <div class="inline-flex flex-wrap p-1 rounded-xl bg-slate-100 gap-1">
+            <button type="button" data-audit-filter="ALL" class="audit-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-navy-900 text-white transition">Todos</button>
+            <button type="button" data-audit-filter="SESIONES" class="audit-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-navy-900 transition">Sesiones</button>
+            <button type="button" data-audit-filter="NORMATIVA" class="audit-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-navy-900 transition">Decretos y Leyes</button>
+            <button type="button" data-audit-filter="GABINETE" class="audit-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-navy-900 transition">Gabinete</button>
+          </div>
+        </div>
+        <div id="auditLogList" class="space-y-1.5 text-xs"></div>
       </div>
 
       <!-- Configuración Avanzada -->
       <details class="bg-white rounded-2xl border border-red-200 p-5 shadow-sm">
-        <summary class="text-xs font-extrabold text-red-800 cursor-pointer select-none">⚙️ Configuración Avanzada · Reinicio Total</summary>
-        <div class="mt-4 pt-4 border-t border-red-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <p class="text-[11px] text-slate-600">Borra decretos, votos, chat, sesiones y asistencia (mantiene tus ministerios). Exige escribir <strong>CONFIRMAR</strong>.</p>
-          <button id="resetPortalBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-700 text-white transition shrink-0">Reinicio total</button>
+        <summary class="text-xs font-extrabold text-red-800 cursor-pointer select-none">⚙️ Configuración Avanzada</summary>
+        <div class="mt-4 pt-4 border-t border-red-100 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div>
+              <div class="text-xs font-extrabold text-navy-900">🚀 Paquete Oficial Día 1</div>
+              <p class="text-[11px] text-slate-600">Carga los 3 decretos iniciales y 5 leyes prioritarias (conserva tus ministerios).</p>
+            </div>
+            <button id="seedDay1Btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-900 hover:bg-navy-800 text-amber-300 shadow-sm transition shrink-0">
+              🚀 Cargar Paquete Oficial Día 1
+            </button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl bg-amber-50/60 border border-amber-200">
+            <div>
+              <div class="text-xs font-extrabold text-amber-950">🧹 Limpiar Datos de Prueba</div>
+              <p class="text-[11px] text-slate-600">Elimina mensajes, asistencias y nombres etiquetados como prueba.</p>
+            </div>
+            <button id="cleanTestBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white shadow-sm transition shrink-0">
+              🧹 Limpiar pruebas
+            </button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl bg-red-50/60 border border-red-200">
+            <div>
+              <div class="text-xs font-extrabold text-red-900">⚠️ Reinicio Total del Portal</div>
+              <p class="text-[11px] text-slate-600">Borra decretos, votos, chat, sesiones y asistencia (mantiene tus ministerios). Exige escribir <strong>CONFIRMAR</strong>.</p>
+            </div>
+            <button id="resetPortalBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-700 text-white transition shrink-0">
+              Reinicio total
+            </button>
+          </div>
         </div>
       </details>
     </section>
@@ -1763,12 +1791,19 @@
           hsb.textContent = '● Sesión Abierta'; hsb.className = 'hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-[10px] font-extrabold text-emerald-800';
           ksv.textContent = '● Abierta'; ksv.className = 'mt-1 text-sm sm:text-base font-extrabold text-emerald-700';
           pill.textContent = '● Sesión Abierta'; pill.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-100 text-emerald-800';
-          tBtn.textContent = 'Cerrar Sesión'; tBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-700 text-white shadow-sm transition';
+          tBtn.textContent = '🔴 Cerrar Sesión'; tBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-700 text-white shadow-sm transition';
         } else {
           hsb.textContent = '⏳ Sesión en espera'; hsb.className = 'hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 text-[10px] font-extrabold text-amber-800';
           ksv.textContent = '⏳ En espera'; ksv.className = 'mt-1 text-sm sm:text-base font-extrabold text-amber-700';
           pill.textContent = '⏳ En espera'; pill.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-800';
-          tBtn.textContent = 'Abrir Sesión'; tBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition';
+          if (meetings.length > 0) {
+            const timeMatch = String(meetings[0].date || '').match(/(\d{1,2}:\d{2})/);
+            tBtn.textContent = timeMatch ? `▶️ Iniciar Sesión Programada (${timeMatch[1]})` : '▶️ Iniciar Sesión Programada';
+            tBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition';
+          } else {
+            tBtn.textContent = '📅 Convocar Sesión';
+            tBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-navy-900 hover:bg-navy-800 text-amber-300 shadow-sm transition';
+          }
         }
 
         populateDirectMinSelect();
@@ -1832,10 +1867,17 @@
 
       document.getElementById('toggleSessionBtn').addEventListener('click', () => {
         if (!isRealAdmin()) return;
+        if (!sessionOpen && meetings.length === 0) {
+          const inp = document.getElementById('meetTitle');
+          inp?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          inp?.focus();
+          showToast('Completa el formulario para convocar una sesión');
+          return;
+        }
         const nextOpen = !sessionOpen;
         syncToFirebase('sessionOpen', nextOpen);
         syncToFirebase('sessionOpenedAt', nextOpen ? Date.now() : null);
-        addAuditEntry(nextOpen ? 'Abrió Sesión Parlamentaria Año 1' : 'Cerró Sesión Parlamentaria');
+        addAuditEntry(nextOpen ? 'Inició Sesión Parlamentaria Programada' : 'Cerró Sesión Parlamentaria');
         showToast(nextOpen ? 'Sesión ABIERTA' : 'Sesión CERRADA');
       });
 
@@ -2894,9 +2936,8 @@
           docTag: document.getElementById('meetDocTag').value, host: `${realUser.name} (Presidente)`
         };
         syncToFirebase('meetings', [m, ...meetings]);
-        syncToFirebase('sessionOpen', true);
-        syncToFirebase('sessionOpenedAt', Date.now());
-        e.target.reset(); setMeetDateShortcut(0, '20:00'); showToast('Sesión convocada y ABIERTA');
+        addAuditEntry(`Convocó sesión: ${m.title} (${m.date})`);
+        e.target.reset(); setMeetDateShortcut(0, '20:00'); showToast('Sesión programada · Lista para iniciar en cabecera');
       });
 
       function renderMeetings() {
@@ -2960,18 +3001,29 @@
       }
 
       function renderPartiesManager() {
-        document.getElementById('partiesManagerGrid').innerHTML = parties.map((p, idx) => `
-          <div class="p-3 rounded-xl border ${p.active !== false ? 'border-slate-200 bg-slate-50/60' : 'border-dashed border-slate-300 opacity-60'} space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2 py-0.5 rounded text-[10px] font-extrabold ${p.badge}">${p.icon} ${escapeHTML(p.name)}</span>
-              <label class="inline-flex items-center gap-1 text-[11px] font-bold cursor-pointer">
-                <input type="checkbox" data-party-toggle="${idx}" class="party-toggle-cb" ${p.active !== false ? 'checked' : ''} /> Activo
+        const grid = document.getElementById('partiesManagerGrid');
+        grid.className = 'grid grid-cols-1 lg:grid-cols-2 gap-2';
+        grid.innerHTML = parties.map((p, idx) => {
+          const repVal = representatives[p.id] || 'Por acreditar';
+          const isAccredited = repVal.trim() !== '' && repVal.toLowerCase() !== 'por acreditar';
+          return `
+            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ${p.active !== false ? 'border-slate-200 bg-slate-50/70' : 'border-dashed border-slate-300 opacity-60'}">
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0 ${isAccredited ? 'bg-emerald-500' : 'bg-slate-300'}" title="${isAccredited ? 'Acreditado' : 'Por acreditar'}"></span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-extrabold ${p.badge}">${p.icon} ${escapeHTML(p.name)}</span>
+              </div>
+              <input type="text" data-party-rep="${p.id}" value="${escapeHTML(repVal)}" placeholder="Jefe de bancada"
+                class="party-rep-input flex-1 min-w-0 px-2.5 py-1 rounded-lg border border-slate-300 text-xs bg-white" />
+              <label class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-700 cursor-pointer shrink-0" title="Activar/Desactivar bancada">
+                <input type="checkbox" data-party-toggle="${idx}" class="party-toggle-cb accent-navy-900" ${p.active !== false ? 'checked' : ''} />
+                <span class="hidden sm:inline">Activo</span>
               </label>
+              <button type="button" data-copy-party="${p.id}" class="copy-party-link-btn px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-navy-900 text-[10px] font-bold shrink-0 transition" title="Copiar link de acreditación">
+                🔗 Copiar link
+              </button>
             </div>
-            <input type="text" data-party-rep="${p.id}" value="${escapeHTML(representatives[p.id] || 'Por acreditar')}" placeholder="Jefe de bancada"
-              class="party-rep-input w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" />
-          </div>
-        `).join('');
+          `;
+        }).join('');
 
         document.querySelectorAll('.party-toggle-cb').forEach((cb) => cb.addEventListener('change', () => {
           if (!isRealAdmin()) return;
@@ -2983,7 +3035,17 @@
           if (!isRealAdmin()) return;
           const pid = inp.dataset.partyRep;
           syncToFirebase('representatives', { ...representatives, [pid]: formatDisplayName(inp.value) || 'Por acreditar' });
+          addAuditEntry(`Actualizó jefe de bancada ${pid}`);
           showToast(`Bancada ${pid} actualizada`);
+        }));
+
+        document.querySelectorAll('.copy-party-link-btn').forEach((btn) => btn.addEventListener('click', () => {
+          const pid = btn.dataset.copyParty;
+          const baseUrl = window.location.origin && window.location.origin !== 'null'
+            ? window.location.origin
+            : 'https://portal-cuenta-publica-chile.vercel.app';
+          navigator.clipboard?.writeText(`${baseUrl}/?bancada=${pid}`);
+          showToast(`Link de acreditación ${pid} copiado`);
         }));
       }
 
@@ -2991,7 +3053,7 @@
         const pendingExec = ministerialDecrees.map(normalizeExecDecree).filter((d) => !d.isPromulgated).length;
         const surveyOk = isValidGoogleFormUrl(gFormConfig.url);
         const cards = [
-          { ok: sessionOpen, title: sessionOpen ? 'Sesión Abierta' : 'Sesión en Espera', btn: sessionOpen ? 'Cerrar' : 'Abrir ahora', act: 'SESSION' },
+          { ok: sessionOpen, title: sessionOpen ? 'Sesión en Curso' : (meetings.length ? 'Sesión Programada' : 'Sin Sesión Convocada'), btn: 'Ver Sesiones', act: 'SESSION' },
           { ok: pendingExec === 0, title: pendingExec === 0 ? 'Decretos al Día' : `${pendingExec} Decreto(s) por Firmar`, btn: 'Ir a Firmas', act: 'EXEC' },
           { ok: proposedDecrees.length === 0, title: `${proposedDecrees.length} Anteproyecto(s) en Revisión`, btn: 'Revisar Leyes', act: 'PROPS' },
           { ok: surveyOk, title: surveyOk ? 'Encuesta Activa' : 'Encuesta Pendiente', btn: 'Configurar', act: 'SURVEY' }
@@ -3004,17 +3066,61 @@
         `).join('');
         document.querySelectorAll('.pa-btn').forEach((b) => b.addEventListener('click', () => {
           const a = b.dataset.pa;
-          if (a === 'SESSION') document.getElementById('toggleSessionBtn').click();
+          if (a === 'SESSION') switchTab('sesiones');
           else if (a === 'SURVEY') document.getElementById('gFormUrlInput').focus();
           else if (a === 'EXEC') { switchMinSub('firmados'); switchTab('ministerios'); }
           else if (a === 'PROPS') { switchMinSub('propuestas'); switchTab('ministerios'); }
         }));
       }
 
+      let auditFilterCategory = 'ALL';
+      let auditShowAll = false;
+
+      document.querySelectorAll('.audit-filter-btn').forEach((btn) => btn.addEventListener('click', () => {
+        auditFilterCategory = btn.dataset.auditFilter;
+        auditShowAll = false;
+        document.querySelectorAll('.audit-filter-btn').forEach((b) => {
+          b.className = b.dataset.auditFilter === auditFilterCategory
+            ? 'audit-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-navy-900 text-white transition'
+            : 'audit-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-navy-900 transition';
+        });
+        renderAuditLog();
+      }));
+
       function renderAuditLog() {
         const box = document.getElementById('auditLogList');
-        box.innerHTML = !auditLog.length ? `<p class="text-slate-400">Sin cambios registrados.</p>`
-          : auditLog.map((i) => `<div class="flex justify-between p-2 rounded-xl bg-slate-50 border border-slate-200"><span><strong>${escapeHTML(i.actor)}</strong> ${escapeHTML(i.action)}</span><span class="text-[10px] text-slate-400">${escapeHTML(i.time)}</span></div>`).join('');
+        const filtered = auditLog.filter((item) => {
+          const txt = String(item.action || '');
+          if (auditFilterCategory === 'SESIONES') return /sesi[oó]n|convoc|sala/i.test(txt);
+          if (auditFilterCategory === 'NORMATIVA') return /decreto|ley|anteproyecto|parlamento|hacienda|urnas|paquete/i.test(txt);
+          if (auditFilterCategory === 'GABINETE') return /ministerio|bancada|partido|ministro/i.test(txt);
+          return true;
+        });
+
+        if (!filtered.length) {
+          box.innerHTML = `<p class="text-slate-400 py-2">Sin registros en esta categoría.</p>`;
+          return;
+        }
+
+        const visible = auditShowAll ? filtered : filtered.slice(0, 6);
+        const rowsHTML = visible.map((i) => `
+          <div class="flex justify-between items-center gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200">
+            <span><strong>${escapeHTML(i.actor)}</strong> ${escapeHTML(i.action)}</span>
+            <span class="text-[10px] text-slate-400 shrink-0">${escapeHTML(i.time)}</span>
+          </div>
+        `).join('');
+
+        const toggleBtnHTML = filtered.length > 6
+          ? `<button type="button" id="toggleAuditExpandBtn" class="mt-2 w-full py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 text-[11px] font-bold transition">
+              ${auditShowAll ? 'Mostrar últimos 6 registros ↑' : `Ver historial completo (${filtered.length} registros) ↓`}
+            </button>`
+          : '';
+
+        box.innerHTML = rowsHTML + toggleBtnHTML;
+        document.getElementById('toggleAuditExpandBtn')?.addEventListener('click', () => {
+          auditShowAll = !auditShowAll;
+          renderAuditLog();
+        });
       }
 
       populateSelects();
