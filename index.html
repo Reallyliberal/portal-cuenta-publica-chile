@@ -302,6 +302,9 @@
          PESTAÑA 3: GABINETE Y DECRETOS (VOTO MINISTROS -> HACIENDA -> PRESIDENCIA)
          ========================================================== -->
     <section id="tab-ministerios" class="tab-panel hidden space-y-5">
+      <!-- Bandeja Privada visible SOLO para el Ministro destinatario -->
+      <div id="ministerPrivateInbox" class="hidden space-y-2.5"></div>
+
       <div class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl border border-slate-200/90 p-3.5 shadow-sm">
         <div class="inline-flex flex-wrap p-1 rounded-xl bg-slate-100 gap-1">
           <button type="button" data-min-sub="firmados" class="min-sub-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-navy-900 text-white transition">✍️ Decretos Ejecutivos (<span id="signedDecreesCount">0</span>)</button>
@@ -1026,6 +1029,95 @@
     </div>
   </div>
 
+  <!-- MODAL RESOLUCIÓN PRESIDENCIAL Y MENSAJE PRIVADO AL MINISTRO -->
+  <div id="presResolutionModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/75 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">👑 Jefatura de Gabinete · Canal Privado</span>
+          <h4 id="resModalHeaderTitle" class="text-base font-extrabold">Resolución y Mensaje al Ministro</h4>
+        </div>
+        <button id="closeResModalBtn" type="button" class="p-2 rounded-xl text-slate-300 hover:bg-white/10">✕</button>
+      </div>
+      <form id="presResolutionForm" class="p-6 space-y-3.5">
+        <input id="resTargetType" type="hidden" />
+        <input id="resTargetId" type="hidden" />
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+          <div class="text-[10px] font-extrabold uppercase text-slate-500">Destinatario exclusivo (solo él/ella y Presidencia lo verán):</div>
+          <div id="resRecipientInfo" class="font-extrabold text-navy-900 mt-0.5">Ministerio</div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Resolución Oficial</label>
+            <select id="resStatusSelect" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+              <option value="APROBADO">✅ Aprobado (Pase a Hacienda / Firma)</option>
+              <option value="CORRECCION">🛠️ Mandado a Corregir (Observaciones)</option>
+              <option value="DESCARTADO">🚫 Descartado</option>
+              <option value="NOTA">💬 Solo Mensaje Privado (Mantener estado)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Asunto del Oficio / Mensaje</label>
+            <input id="resSubjectInput" type="text" required placeholder="Ej: Resolución Jefatura de Gabinete | Observaciones..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">Mensaje Privado para el Ministro *</label>
+          <textarea id="resBodyInput" rows="7" required placeholder="Estimado Ministro:&#10;Junto con saludar, informo..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs leading-relaxed"></textarea>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-amber-300 font-extrabold text-xs shadow-sm transition">
+          📩 Guardar Resolución y Enviar Mensaje Privado
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL SUBSANAR / EDITAR DECRETO O PROPUESTA (MINISTRO) -->
+  <div id="editExecDecreeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/75 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">🛠️ Subsanación Técnica</span>
+          <h4 id="editExecModalTitle" class="text-base font-extrabold">Corregir Expediente</h4>
+        </div>
+        <button id="closeEditExecBtn" type="button" class="p-2 rounded-xl text-slate-300 hover:bg-white/10">✕</button>
+      </div>
+      <form id="editExecDecreeForm" class="p-6 space-y-3">
+        <input id="editExecType" type="hidden" />
+        <input id="editExecId" type="hidden" />
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Título</label>
+            <input id="editExecTitle" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Costo Fiscal (% PIB)</label>
+            <input id="editExecGdp" type="number" step="0.01" min="0" max="0.50" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-extrabold text-navy-900 mb-1">1. 📋 Explicar medida *</label>
+          <textarea id="editExecDesc" rows="3" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"></textarea>
+        </div>
+        <div>
+          <label class="block text-[11px] font-extrabold text-navy-900 mb-1">2. 🎯 A quién llega y qué esperas que cambie *</label>
+          <textarea id="editExecTarget" rows="2" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"></textarea>
+        </div>
+        <div>
+          <label class="block text-[11px] font-extrabold text-navy-900 mb-1">3. 🌐 Fuentes o ejemplo de otro país *</label>
+          <textarea id="editExecSources" rows="2" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"></textarea>
+        </div>
+        <div id="editExecDocRow">
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">Enlace documento / anexo (opcional)</label>
+          <input id="editExecDocUrl" type="url" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs shadow-sm transition">
+          ✅ Guardar Correcciones y Reenviar a Revisión
+        </button>
+      </form>
+    </div>
+  </div>
+
   <!-- TOAST -->
   <div id="toast" class="fixed top-20 right-4 z-50 transform -translate-y-4 opacity-0 pointer-events-none transition-all duration-300">
     <div class="bg-navy-900 text-white px-4 py-2.5 rounded-2xl shadow-xl border border-white/15 flex items-center gap-2.5 text-xs font-semibold">
@@ -1334,11 +1426,361 @@
           haciendaSigned: isHaciendaDone,
           presidentSigned: isPresDone,
           isPromulgated: isPresDone,
+          presResolution: d.presResolution || '',
+          privateMessages: Array.isArray(d.privateMessages) ? d.privateMessages : [],
           votes,
           favor,
           contra,
           abst
         };
+      }
+
+      // Verifica si el usuario actual puede leer/responder el canal privado de este decreto o propuesta
+      function canAccessPrivateItem(item) {
+        const eff = getEffectiveUser();
+        if (!eff || eff.isPreview) return false;
+        if (isRealAdmin()) return true;
+        if (eff.role !== 'MINISTRO') return false;
+        const myMins = getUserMinistries(eff);
+        const matchesId = item.ministryId && myMins.some((m) => Number(m.id) === Number(item.ministryId));
+        const itemMinName = normName(item.ministryName || item.ministry || '');
+        const matchesMinName = itemMinName && myMins.some((m) => normName(m.name) === itemMinName);
+        const matchesAuthor = normName(eff.name) === normName(item.signedBy || item.author || '');
+        return Boolean(matchesId || matchesMinName || matchesAuthor);
+      }
+
+      function getResolutionBadgeHTML(res, isPromulgated) {
+        if (isPromulgated) {
+          return `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">👑 Decreto Ejecutivo Vigente</span>`;
+        }
+        if (res === 'APROBADO') {
+          return `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">✅ Aprobado por Jefatura</span>`;
+        }
+        if (res === 'CORRECCION') {
+          return `<span class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-950 text-[10px] font-extrabold">🛠️ Mandado a Corregir</span>`;
+        }
+        if (res === 'DESCARTADO') {
+          return `<span class="px-2.5 py-0.5 rounded-full bg-red-100 text-red-800 text-[10px] font-extrabold">🚫 Descartado</span>`;
+        }
+        return `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">⏳ En Trámite Ejecutivo</span>`;
+      }
+
+      function renderPrivateThreadHTML(item, itemType) {
+        if (!canAccessPrivateItem(item)) return '';
+        const msgs = Array.isArray(item.privateMessages) ? item.privateMessages : [];
+        if (!msgs.length) return '';
+        const minLabel = item.ministryName || item.ministry || 'Ministerio';
+        return `
+          <div class="mt-3 p-3 rounded-2xl bg-indigo-950 text-white border border-indigo-700 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-1 border-b border-white/15 pb-1.5">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">🔒 Canal Privado · Jefatura ↔ ${escapeHTML(minLabel)}</span>
+              <span class="text-[10px] text-indigo-200">Solo visible para ti y Presidencia</span>
+            </div>
+            <div class="space-y-2 max-h-64 overflow-y-auto pr-1">
+              ${msgs.map((m) => {
+                const resTag = m.resolution === 'APROBADO'
+                  ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold">✅ APROBADO</span>`
+                  : m.resolution === 'CORRECCION'
+                    ? `<span class="px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 text-[10px] font-extrabold">🛠️ MANDADO A CORREGIR</span>`
+                    : m.resolution === 'DESCARTADO'
+                      ? `<span class="px-1.5 py-0.5 rounded bg-red-500/20 text-red-300 text-[10px] font-extrabold">🚫 DESCARTADO</span>`
+                      : '';
+                return `
+                  <div class="p-2.5 rounded-xl bg-white/10 border border-white/10 text-xs space-y-1">
+                    <div class="flex flex-wrap items-center justify-between gap-1">
+                      <span class="font-extrabold text-amber-200">${escapeHTML(m.from)}</span>
+                      <div class="flex items-center gap-1.5">${resTag}<span class="text-[10px] text-indigo-200">${escapeHTML(m.time)}</span></div>
+                    </div>
+                    ${m.subject ? `<div class="text-[11px] font-extrabold text-white">Asunto: ${escapeHTML(m.subject)}</div>` : ''}
+                    <p class="text-[11px] text-slate-100 whitespace-pre-wrap leading-relaxed">${escapeHTML(m.body)}</p>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            <form data-priv-type="${itemType}" data-priv-id="${item.id}" class="priv-reply-form flex gap-1.5 pt-1">
+              <input type="text" required maxlength="600" placeholder="Responder en privado a ${isRealAdmin() ? 'este Ministro' : 'Jefatura de Gabinete'}..."
+                class="flex-1 px-2.5 py-1.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-indigo-300 text-[11px] focus:outline-none focus:border-amber-300" />
+              <button type="submit" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy-950 text-[11px] font-extrabold shrink-0 transition">Enviar</button>
+            </form>
+          </div>
+        `;
+      }
+
+      function renderMinisterPrivateInbox() {
+        const box = document.getElementById('ministerPrivateInbox');
+        if (!box) return;
+        const eff = getEffectiveUser();
+        if (!eff || eff.isPreview || eff.role !== 'MINISTRO') {
+          box.classList.add('hidden');
+          box.innerHTML = '';
+          return;
+        }
+
+        const myPrivateDecrees = ministerialDecrees
+          .map(normalizeExecDecree)
+          .filter((d) => canAccessPrivateItem(d) && d.privateMessages.length > 0)
+          .map((d) => ({ ...d, _kind: 'DECREE' }));
+
+        const myPrivateProps = proposedDecrees
+          .filter((p) => canAccessPrivateItem(p) && Array.isArray(p.privateMessages) && p.privateMessages.length > 0)
+          .map((p) => ({ ...p, _kind: 'PROP' }));
+
+        const allInbox = [...myPrivateDecrees, ...myPrivateProps];
+        if (!allInbox.length) {
+          box.classList.add('hidden');
+          box.innerHTML = '';
+          return;
+        }
+
+        box.classList.remove('hidden');
+        box.innerHTML = `
+          <div class="bg-gradient-to-r from-indigo-950 to-navy-900 text-white rounded-2xl border-2 border-amber-400/60 p-4 shadow-md space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-amber-400 text-navy-950 text-[10px] font-extrabold uppercase">📬 Bandeja Privada · Jefatura de Gabinete</span>
+                <span class="text-xs font-extrabold">Tienes ${allInbox.length} resolución(es) o mensaje(s) directo(s)</span>
+              </div>
+              <span class="text-[10px] text-indigo-200">Confidencial · Solo visible para tu cartera</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+              ${allInbox.map((item) => {
+                const lastMsg = item.privateMessages[item.privateMessages.length - 1];
+                return `
+                  <div class="p-3 rounded-xl bg-white/10 border border-white/15 flex flex-col justify-between gap-2 text-xs">
+                    <div>
+                      <div class="flex items-center justify-between gap-1 mb-1">
+                        <span class="text-[10px] font-bold text-amber-300">${escapeHTML(item.ministryName || item.ministry)}</span>
+                        ${getResolutionBadgeHTML(item.presResolution, item.isPromulgated)}
+                      </div>
+                      <div class="font-extrabold text-white">${escapeHTML(item.title)}</div>
+                      <p class="text-[11px] text-indigo-100 mt-1 line-clamp-2">${escapeHTML(lastMsg.subject || lastMsg.body)}</p>
+                    </div>
+                    <button type="button" data-inbox-kind="${item._kind}" data-inbox-id="${item.id}" class="inbox-jump-btn self-start px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-navy-950 text-[11px] font-extrabold transition">
+                      Abrir mensaje y expediente →
+                    </button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+
+        box.querySelectorAll('.inbox-jump-btn').forEach((btn) => btn.addEventListener('click', () => {
+          const kind = btn.dataset.inboxKind;
+          const id = btn.dataset.inboxId;
+          switchMinSub(kind === 'PROP' ? 'propuestas' : 'firmados');
+          setTimeout(() => {
+            const card = document.getElementById(`card-${kind}-${id}`);
+            card?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 80);
+        }));
+      }
+
+      function openPresResolutionModal(type, id) {
+        if (!isRealAdmin()) return;
+        const item = type === 'PROP'
+          ? proposedDecrees.find((x) => x.id === id)
+          : ministerialDecrees.find((x) => x.id === id);
+        if (!item) return;
+
+        const minName = item.ministryName || item.ministry || 'Ministerio';
+        const minObj = ministries.find((m) => Number(m.id) === Number(item.ministryId) || normName(m.name) === normName(minName));
+        const titular = minObj && minObj.minister && minObj.minister.toLowerCase() !== 'sin nombrar'
+          ? minObj.minister
+          : (item.signedBy || item.author || 'Titular');
+
+        document.getElementById('resTargetType').value = type;
+        document.getElementById('resTargetId').value = id;
+        document.getElementById('resRecipientInfo').textContent = `${titular} — Ministro(a) de ${minName} · "${item.title}"`;
+        document.getElementById('resStatusSelect').value = item.presResolution || 'APROBADO';
+        document.getElementById('resSubjectInput').value = `Resolución Jefatura de Gabinete | ${item.title}`;
+        document.getElementById('resBodyInput').value = `Estimado(a) Ministro(a) ${titular}:\n\nJunto con saludar, informo la resolución respecto de "${item.title}":\n\n\nSaludos cordiales,\nJefatura de Gabinete`;
+
+        const modal = document.getElementById('presResolutionModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      document.getElementById('closeResModalBtn').addEventListener('click', () => {
+        document.getElementById('presResolutionModal').classList.add('hidden');
+        document.getElementById('presResolutionModal').classList.remove('flex');
+      });
+
+      document.getElementById('presResolutionForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!isRealAdmin()) return;
+        const type = document.getElementById('resTargetType').value;
+        const id = document.getElementById('resTargetId').value;
+        const statusVal = document.getElementById('resStatusSelect').value;
+        const subject = document.getElementById('resSubjectInput').value.trim();
+        const body = document.getElementById('resBodyInput').value.trim();
+        const now = new Date().toLocaleString('es-CL', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+
+        const msgEntry = {
+          id: 'pmsg-' + Date.now(),
+          from: `${realUser.name} (Jefatura de Gabinete)`,
+          role: 'PRESIDENTE',
+          subject,
+          body,
+          resolution: statusVal === 'NOTA' ? '' : statusVal,
+          time: now
+        };
+
+        if (type === 'PROP') {
+          const updated = proposedDecrees.map((p) => {
+            if (p.id !== id) return p;
+            const nextRes = statusVal === 'NOTA' ? (p.presResolution || '') : statusVal;
+            const nextStatusText = nextRes === 'APROBADO' ? '✅ Aprobado por Jefatura'
+              : nextRes === 'CORRECCION' ? '🛠️ Mandado a Corregir'
+              : nextRes === 'DESCARTADO' ? '🚫 Descartado' : p.status;
+            return {
+              ...p,
+              presResolution: nextRes,
+              status: nextStatusText,
+              privateMessages: [...(p.privateMessages || []), msgEntry]
+            };
+          });
+          syncToFirebase('proposedDecrees', updated);
+        } else {
+          const updated = ministerialDecrees.map((d) => {
+            if (d.id !== id) return d;
+            const nextRes = statusVal === 'NOTA' ? (d.presResolution || '') : statusVal;
+            const nextStatusText = nextRes === 'APROBADO' ? 'Aprobado por Jefatura (Pase a Hacienda/Firma)'
+              : nextRes === 'CORRECCION' ? 'Mandado a Corregir (48h)'
+              : nextRes === 'DESCARTADO' ? 'Descartado por Jefatura' : d.status;
+            return {
+              ...d,
+              presResolution: nextRes,
+              status: nextStatusText,
+              privateMessages: [...(d.privateMessages || []), msgEntry]
+            };
+          });
+          syncToFirebase('ministerialDecrees', updated);
+        }
+
+        addAuditEntry(`Envió resolución privada (${statusVal}) en expediente ${id}`);
+        document.getElementById('presResolutionModal').classList.add('hidden');
+        document.getElementById('presResolutionModal').classList.remove('flex');
+        showToast('📩 Resolución y mensaje privado enviados al Ministro');
+      });
+
+      function openEditExecModal(type, id) {
+        const item = type === 'PROP'
+          ? proposedDecrees.find((x) => x.id === id)
+          : ministerialDecrees.find((x) => x.id === id);
+        if (!item || !canAccessPrivateItem(item)) return;
+
+        document.getElementById('editExecType').value = type;
+        document.getElementById('editExecId').value = id;
+        document.getElementById('editExecModalTitle').textContent = `Subsanar: ${item.title}`;
+        document.getElementById('editExecTitle').value = item.title || '';
+        document.getElementById('editExecGdp').value = Number(item.gdpCost ?? item.gdp ?? 0).toFixed(2);
+        document.getElementById('editExecDesc').value = item.desc || item.justification || '';
+        document.getElementById('editExecTarget').value = item.targetImpact || '';
+        document.getElementById('editExecSources').value = item.sourcesExample || '';
+        document.getElementById('editExecDocUrl').value = item.docUrl || '';
+        document.getElementById('editExecDocRow').classList.toggle('hidden', type === 'PROP');
+
+        const modal = document.getElementById('editExecDecreeModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      document.getElementById('closeEditExecBtn').addEventListener('click', () => {
+        document.getElementById('editExecDecreeModal').classList.add('hidden');
+        document.getElementById('editExecDecreeModal').classList.remove('flex');
+      });
+
+      document.getElementById('editExecDecreeForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const eff = getEffectiveUser();
+        if (!eff || eff.isPreview) return;
+        const type = document.getElementById('editExecType').value;
+        const id = document.getElementById('editExecId').value;
+        const title = document.getElementById('editExecTitle').value.trim();
+        const gdp = Math.min(0.5, Math.max(0, Number(document.getElementById('editExecGdp').value) || 0));
+        const desc = document.getElementById('editExecDesc').value.trim();
+        const targetImpact = document.getElementById('editExecTarget').value.trim();
+        const sourcesExample = document.getElementById('editExecSources').value.trim();
+        const docUrl = document.getElementById('editExecDocUrl').value.trim();
+        const now = new Date().toLocaleString('es-CL', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+
+        const autoNote = {
+          id: 'pmsg-' + Date.now(),
+          from: `${eff.name} (Ministro)`,
+          role: 'MINISTRO',
+          subject: 'Versión corregida ingresada',
+          body: 'Se han incorporado las correcciones solicitadas y reenviado el expediente a revisión de Jefatura.',
+          resolution: '',
+          time: now
+        };
+
+        if (type === 'PROP') {
+          const updated = proposedDecrees.map((p) => p.id === id ? {
+            ...p,
+            title,
+            gdp,
+            justification: desc,
+            targetImpact,
+            sourcesExample,
+            presResolution: p.presResolution === 'CORRECCION' ? '' : p.presResolution,
+            status: 'Corregido · En revisión presidencial',
+            privateMessages: [...(p.privateMessages || []), autoNote]
+          } : p);
+          syncToFirebase('proposedDecrees', updated);
+        } else {
+          const updated = ministerialDecrees.map((d) => d.id === id ? {
+            ...d,
+            title,
+            gdpCost: gdp,
+            fiscalTag: gdp === 0 ? 'Costo $0 · Reasignación Interna' : `${gdp.toFixed(2).replace('.', ',')}% PIB`,
+            desc,
+            targetImpact,
+            sourcesExample,
+            docUrl,
+            presResolution: d.presResolution === 'CORRECCION' ? '' : d.presResolution,
+            status: 'Corregido · En votación y firmas',
+            privateMessages: [...(d.privateMessages || []), autoNote]
+          } : d);
+          syncToFirebase('ministerialDecrees', updated);
+        }
+
+        document.getElementById('editExecDecreeModal').classList.add('hidden');
+        document.getElementById('editExecDecreeModal').classList.remove('flex');
+        showToast('✅ Expediente corregido y reenviado');
+      });
+
+      function bindPrivateReplyForms() {
+        document.querySelectorAll('.priv-reply-form').forEach((form) => {
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const eff = getEffectiveUser();
+            if (!eff || eff.isPreview) return;
+            const input = form.querySelector('input');
+            const text = input.value.trim();
+            if (!text) return;
+            const type = form.dataset.privType;
+            const id = form.dataset.privId;
+            const now = new Date().toLocaleString('es-CL', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+            const replyEntry = {
+              id: 'pmsg-' + Date.now(),
+              from: `${eff.name} (${isRealAdmin() ? 'Jefatura de Gabinete' : 'Ministro'})`,
+              role: eff.role,
+              subject: '',
+              body: text,
+              resolution: '',
+              time: now
+            };
+
+            if (type === 'PROP') {
+              syncToFirebase('proposedDecrees', proposedDecrees.map((p) => p.id === id ? { ...p, privateMessages: [...(p.privateMessages || []), replyEntry] } : p));
+            } else {
+              syncToFirebase('ministerialDecrees', ministerialDecrees.map((d) => d.id === id ? { ...d, privateMessages: [...(d.privateMessages || []), replyEntry] } : d));
+            }
+            input.value = '';
+            showToast('Mensaje privado enviado');
+          });
+        });
       }
 
       // Helper visual para mostrar siempre los 3 bloques exigidos en Decretos / Propuestas / Leyes
