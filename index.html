@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portal Oficial · Gobierno de Chile · Año 1 / Semana 1</title>
-  <meta name="description" content="Herramienta de transparencia en tiempo real: Sala Previa Parlamentaria, Gabinete de 25 Ministerios con certificación Hacienda y Cuenta Pública Auditable." />
+  <meta name="description" content="Herramienta de transparencia en tiempo real: Sala Previa Parlamentaria, Gabinete de 25 Ministerios con Firma de Hacienda y Promulgación Presidencial." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -25,55 +25,55 @@
     }
   </script>
   <style>
-    .tab-active { background-color: #0B1F3A; color: #FFFFFF; box-shadow: 0 2px 6px rgba(11, 31, 58, 0.16); }
+    .tab-active { background-color: #0B1F3A; color: #FFFFFF; box-shadow: 0 3px 10px rgba(11, 31, 58, 0.22); }
     .tab-inactive { color: #475569; }
     .tab-inactive:hover { background-color: #E2E8F0; color: #0B1F3A; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-navy-900 selection:text-white">
+<body class="bg-slate-100/80 text-slate-800 font-sans antialiased selection:bg-navy-900 selection:text-white">
 
   <!-- BANNER MODO VISTA PREVIA -->
   <div id="previewBanner" class="hidden bg-indigo-900 text-white text-xs py-2 px-4 border-b border-indigo-700">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2 font-semibold">
-        <span>👁️ Modo vista previa:</span>
+        <span>👁️ Modo vista previa activo:</span>
         <strong id="previewRoleLabel" class="text-amber-300">Ciudadano</strong>
       </div>
-      <button id="exitPreviewBtn" type="button" class="px-3 py-1 rounded-lg bg-white text-indigo-900 font-extrabold text-[11px] hover:bg-indigo-50">
+      <button id="exitPreviewBtn" type="button" class="px-3 py-1 rounded-lg bg-white text-indigo-900 font-extrabold text-[11px] hover:bg-indigo-50 transition">
         Volver a Presidente
       </button>
     </div>
   </div>
 
-  <!-- HEADER COMPACTO -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
-    <div class="h-1 w-full flex">
+  <!-- HEADER INSTITUCIONAL -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-sm">
+    <div class="h-1.5 w-full flex">
       <div class="w-1/3 bg-navy-900"></div>
       <div class="w-1/3 bg-slate-200"></div>
       <div class="w-1/3 bg-chileRed"></div>
     </div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-navy-900 text-white flex items-center justify-center shadow-sm shrink-0 text-base">🦅</div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-navy-900 to-navy-700 text-white flex items-center justify-center shadow-md shrink-0 text-lg">🦅</div>
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
             <h1 class="text-sm sm:text-base font-extrabold text-navy-900 leading-tight truncate">Portal Oficial · Gobierno de Chile</h1>
-            <span class="px-2 py-0.5 rounded-full bg-navy-900 text-amber-300 text-[10px] font-extrabold">Año 1 · Semana 1</span>
+            <span class="px-2 py-0.5 rounded-full bg-navy-900 text-amber-300 text-[10px] font-extrabold tracking-wide">Año 1 · Semana 1</span>
             <span id="liveSyncBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 text-[10px] font-extrabold text-amber-800">● Conectando...</span>
             <span id="headerSessionBadge" class="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 text-[10px] font-bold text-slate-600">⏳ Sesión en espera</span>
           </div>
-          <p class="text-[11px] font-medium text-slate-500 truncate">Transparencia abierta · Sala Previa de Bancadas, Gabinete de 25 Ministerios y Cuenta Pública Auditable</p>
+          <p class="text-[11px] font-medium text-slate-500 truncate">Poder Ejecutivo (Decretos con Firma Hacienda y Presidencia) · Poder Legislativo (Iniciativa Presidencial)</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <button id="copyPortalLinkBtn" type="button" title="Copiar enlace oficial del portal" class="hidden lg:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 text-xs font-bold transition">
+        <button id="copyPortalLinkBtn" type="button" title="Copiar enlace oficial del portal" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 text-xs font-bold transition">
           🔗 Compartir
         </button>
-        <div id="userBadge" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-navy-900">
+        <div id="userBadge" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-navy-900">
           <span id="userBadgeText">Ciudadano · Auditoría Pública</span>
         </div>
         <button id="openAuthBtn" type="button" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 hover:bg-navy-800 text-white shadow-sm transition">🔐 Ingresar</button>
@@ -81,50 +81,52 @@
       </div>
     </div>
 
-    <!-- PESTAÑAS -->
+    <!-- PESTAÑAS DE NAVEGACIÓN -->
     <div class="border-t border-slate-100 bg-slate-50/90">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex items-center gap-1 overflow-x-auto no-scrollbar">
-        <button type="button" data-tab="parlamento" class="nav-tab tab-active px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">🏛️ Parlamento</button>
-        <button type="button" data-tab="debate" id="navDebateBtn" title="Mensajes en sala" class="nav-tab tab-inactive px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button type="button" data-tab="parlamento" class="nav-tab tab-active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">🏛️ Parlamento</button>
+        <button type="button" data-tab="debate" id="navDebateBtn" title="Mensajes en sala" class="nav-tab tab-inactive px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5">
           💬 Debate <span id="chatCountBadge" class="px-1.5 py-0.5 rounded-full bg-slate-200 text-navy-900 text-[10px] font-extrabold">0 msg</span>
         </button>
-        <button type="button" data-tab="ministerios" class="nav-tab tab-inactive px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">🏢 Ministerios</button>
-        <button type="button" data-tab="cuenta" class="nav-tab tab-inactive px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">💰 Cuenta Pública</button>
-        <button type="button" data-tab="sesiones" class="nav-tab tab-inactive px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">📅 Sesiones</button>
-        <button id="navPresidenciaBtn" type="button" data-tab="presidencia" class="hidden nav-tab tab-inactive px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition border border-amber-300 bg-amber-50 text-amber-900">👑 Presidencia</button>
+        <button type="button" data-tab="ministerios" class="nav-tab tab-inactive px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5">
+          🏢 Gabinete y Decretos <span id="pendingExecBadge" class="hidden px-1.5 py-0.5 rounded-full bg-amber-400 text-navy-950 text-[10px] font-extrabold">0</span>
+        </button>
+        <button type="button" data-tab="cuenta" class="nav-tab tab-inactive px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">💰 Cuenta Pública</button>
+        <button type="button" data-tab="sesiones" class="nav-tab tab-inactive px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">📅 Sesiones</button>
+        <button id="navPresidenciaBtn" type="button" data-tab="presidencia" class="hidden nav-tab tab-inactive px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition border border-amber-300 bg-amber-50 text-amber-900">👑 Presidencia</button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-5">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-5">
 
     <!-- 4 KPIs SUPERIORES INTERACTIVOS -->
-    <section class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
-      <button id="kpiCardSession" type="button" class="text-left bg-white hover:bg-slate-50 hover:border-navy-900/40 rounded-2xl border border-slate-200 px-3.5 py-3 shadow-sm transition group">
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <button id="kpiCardSession" type="button" class="text-left bg-white hover:bg-slate-50 hover:border-navy-900/40 rounded-2xl border border-slate-200/90 px-4 py-3.5 shadow-sm hover:shadow transition-all group">
         <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-500">
-          <span>Sala Previa · Sesión</span><span class="text-slate-400 group-hover:text-navy-900">↗</span>
+          <span>Sala Previa · Sesión</span><span class="text-slate-400 group-hover:text-navy-900 transition">↗</span>
         </div>
-        <div id="kpiSessionVal" class="mt-0.5 text-sm sm:text-base font-extrabold text-amber-700">⏳ En espera</div>
+        <div id="kpiSessionVal" class="mt-1 text-sm sm:text-base font-extrabold text-amber-700">⏳ En espera</div>
         <div id="kpiQuorumSub" class="text-[11px] text-slate-500 mt-0.5">0/7 bancadas · 0 en línea</div>
       </button>
 
-      <button id="kpiCardDecrees" type="button" class="text-left bg-white hover:bg-slate-50 hover:border-navy-900/40 rounded-2xl border border-slate-200 px-3.5 py-3 shadow-sm transition group">
+      <button id="kpiCardDecrees" type="button" class="text-left bg-white hover:bg-slate-50 hover:border-navy-900/40 rounded-2xl border border-slate-200/90 px-4 py-3.5 shadow-sm hover:shadow transition-all group">
         <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-500">
-          <span>Leyes y Decretos Día 1</span><span class="text-slate-400 group-hover:text-navy-900">↗</span>
+          <span>Leyes y Decretos</span><span class="text-slate-400 group-hover:text-navy-900 transition">↗</span>
         </div>
-        <div id="kpiApprovedVal" class="mt-0.5 text-sm sm:text-base font-extrabold text-navy-900">5 leyes en agenda</div>
-        <div id="kpiDecreesSub" class="text-[11px] text-emerald-700 font-semibold mt-0.5">3 decretos de Gabinete ($0)</div>
+        <div id="kpiApprovedVal" class="mt-1 text-sm sm:text-base font-extrabold text-navy-900">5 leyes en tabla</div>
+        <div id="kpiDecreesSub" class="text-[11px] text-emerald-700 font-semibold mt-0.5">3 decretos promulgados</div>
       </button>
 
-      <button id="kpiCardCabinet" type="button" class="text-left bg-white hover:bg-slate-50 hover:border-navy-900/40 rounded-2xl border border-slate-200 px-3.5 py-3 shadow-sm transition group">
+      <button id="kpiCardCabinet" type="button" class="text-left bg-white hover:bg-slate-50 hover:border-navy-900/40 rounded-2xl border border-slate-200/90 px-4 py-3.5 shadow-sm hover:shadow transition-all group">
         <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-500">
-          <span>Gabinete Ministerial</span><span class="text-slate-400 group-hover:text-navy-900">↗</span>
+          <span>Gabinete Ministerial</span><span class="text-slate-400 group-hover:text-navy-900 transition">↗</span>
         </div>
-        <div id="kpiMinistersVal" class="mt-0.5 text-sm sm:text-base font-extrabold text-navy-900">Cargando...</div>
-        <div id="kpiVacantsSub" class="text-[11px] text-amber-700 font-semibold mt-0.5">Ver carteras →</div>
+        <div id="kpiMinistersVal" class="mt-1 text-sm sm:text-base font-extrabold text-navy-900">Cargando...</div>
+        <div id="kpiVacantsSub" class="text-[11px] text-amber-700 font-semibold mt-0.5">Ver 25 carteras →</div>
       </button>
 
-      <button id="kpiCardSurvey" type="button" class="text-left bg-navy-900 hover:bg-navy-800 text-white rounded-2xl px-3.5 py-3 shadow-sm transition flex flex-col justify-between group">
+      <button id="kpiCardSurvey" type="button" class="text-left bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 hover:brightness-110 text-white rounded-2xl px-4 py-3.5 shadow-sm hover:shadow transition-all flex flex-col justify-between group">
         <div class="flex items-center justify-between">
           <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Regla Fiscal · Deuda</span>
           <span id="kpiGdpSpentVal" class="text-sm sm:text-base font-extrabold text-emerald-400">46,70% / 48,5%</span>
@@ -136,42 +138,42 @@
     </section>
 
     <!-- ==========================================================
-         PESTAÑA 1: PARLAMENTO (SALA PREVIA → VOTACIÓN OFICIAL)
+         PESTAÑA 1: PARLAMENTO (SOLO PRESIDENCIA ENVÍA LEYES)
          ========================================================== -->
     <section id="tab-parlamento" class="tab-panel space-y-5">
-      <div class="bg-blue-50/80 border border-blue-200 rounded-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-navy-900">
+      <div class="bg-gradient-to-r from-blue-50 to-indigo-50/70 border border-blue-200 rounded-2xl px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-navy-900 shadow-sm">
         <div>
-          <strong>📜 Regla Institucional (Año 1 · Semana 1):</strong> Este portal no reemplaza las instancias oficiales; abre una <strong>Sala Previa de Deliberación</strong> donde las 7 bancadas debaten con datos antes de someter las leyes estructurales a <strong>Votación Oficial Ciudadana (Urnas)</strong>.
+          <strong>📜 Separación de Poderes:</strong> Solo la <strong>Presidencia de la República</strong> puede ingresar o retirar Proyectos de Ley en el Parlamento. Las 7 bancadas deliberan aquí antes de pasar a <strong>Votación Oficial Ciudadana (Urnas)</strong>.
         </div>
-        <span class="px-2.5 py-1 rounded-lg bg-white border border-blue-200 font-extrabold text-[11px] text-navy-800 shrink-0">Puertas Abiertas · 7 Partidos</span>
+        <span class="px-2.5 py-1 rounded-xl bg-white border border-blue-200 font-extrabold text-[11px] text-navy-800 shrink-0 shadow-2xs">Iniciativa Exclusiva Presidencial</span>
       </div>
 
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-sm space-y-3.5">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <div class="flex items-center gap-2 flex-wrap">
               <h2 class="text-lg font-extrabold text-navy-900">Parlamento · Sala Previa de Bancadas</h2>
               <span id="sessionTimerBadge" class="hidden px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">⏱️ 00:00:00</span>
             </div>
-            <p class="text-xs text-slate-500 mt-0.5">Deliberación y postura nominal de bancadas antes de ir a las urnas oficiales. Los decretos ejecutivos se resuelven en Gabinete (pestaña Ministerios).</p>
+            <p class="text-xs text-slate-500 mt-0.5">Deliberación y postura nominal de bancadas antes de ir a las urnas oficiales.</p>
           </div>
           <div class="flex items-center gap-2 flex-wrap">
             <div id="parlLockNotice" class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900">🔒 Auditoría pública</div>
-            <button id="parlQuickPublishBtn" type="button" class="hidden px-3.5 py-1.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold shadow-sm transition">+ Ingresar ley a tabla</button>
+            <button id="parlQuickPublishBtn" type="button" class="hidden px-3.5 py-1.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-amber-300 text-xs font-extrabold shadow-sm transition">+ Enviar Ley al Parlamento</button>
           </div>
         </div>
 
-        <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 bg-slate-50/80 p-3 rounded-xl">
+        <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-3 rounded-xl">
           <div class="flex items-center gap-3">
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">⏳ Tiempo de Palabra / Debate:</span>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">⏳ Tiempo de Palabra:</span>
             <span id="debateClockDisplay" class="font-mono text-lg font-extrabold px-3 py-0.5 rounded-lg bg-navy-900 text-white">05:00</span>
             <span id="debateClockStatus" class="text-[11px] font-bold text-slate-500">En pausa</span>
           </div>
           <div id="debateClockControls" class="hidden flex flex-wrap items-center gap-1.5">
-            <button type="button" data-preset="120" class="timer-preset-btn px-2 py-1 rounded-lg bg-white border border-slate-300 text-[11px] font-bold hover:bg-slate-100">2 min</button>
-            <button type="button" data-preset="300" class="timer-preset-btn px-2 py-1 rounded-lg bg-white border border-slate-300 text-[11px] font-bold hover:bg-slate-100">5 min</button>
-            <button type="button" data-preset="600" class="timer-preset-btn px-2 py-1 rounded-lg bg-white border border-slate-300 text-[11px] font-bold hover:bg-slate-100">10 min</button>
-            <button type="button" data-preset="900" class="timer-preset-btn px-2 py-1 rounded-lg bg-white border border-slate-300 text-[11px] font-bold hover:bg-slate-100">15 min</button>
+            <button type="button" data-preset="120" class="timer-preset-btn px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-[11px] font-bold hover:bg-slate-100">2m</button>
+            <button type="button" data-preset="300" class="timer-preset-btn px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-[11px] font-bold hover:bg-slate-100">5m</button>
+            <button type="button" data-preset="600" class="timer-preset-btn px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-[11px] font-bold hover:bg-slate-100">10m</button>
+            <button type="button" data-preset="900" class="timer-preset-btn px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-[11px] font-bold hover:bg-slate-100">15m</button>
             <span class="text-slate-300">|</span>
             <button id="timerStartPauseBtn" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">▶ Iniciar</button>
             <button id="timerResetBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-navy-900 text-[11px] font-bold">↺ Reiniciar</button>
@@ -179,17 +181,19 @@
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+      <!-- Bancadas -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-navy-900">Bancadas en Sala Previa (Invitación abierta a los 7 partidos)</span>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-navy-900">Bancadas en Sala Previa (7 Partidos)</span>
           <span id="quorumPillInline" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800">0/7 en línea</span>
         </div>
         <div id="partiesSummary" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2"></div>
       </div>
 
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="px-4 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
-          <div class="inline-flex p-1 rounded-xl bg-slate-200/70">
+      <!-- Tabla de Leyes en Parlamento -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-slate-50/80">
+          <div class="inline-flex p-1 rounded-xl bg-slate-200/80">
             <button id="parlViewActiveBtn" type="button" class="px-3 py-1 rounded-lg text-xs font-bold bg-navy-900 text-white transition">📋 Agenda Legislativa (<span id="activeDecreesCount">0</span>)</button>
             <button id="parlViewArchiveBtn" type="button" class="px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-navy-900 transition">🗳️ Enviadas a Urnas / Cerradas (<span id="closedDecreesCount">0</span>)</button>
           </div>
@@ -206,7 +210,7 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between">
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm flex flex-col justify-between">
           <div class="flex items-center justify-between mb-2.5">
             <h3 class="text-xs font-extrabold uppercase tracking-wider text-navy-900">💬 Últimas Intervenciones en Sala</h3>
             <button type="button" data-jump="debate" class="jump-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-navy-900 text-xs font-bold transition">Ir a Debate →</button>
@@ -214,7 +218,7 @@
           <div id="parlChatPreview" class="space-y-2 text-xs min-h-[90px]"></div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between">
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-2.5">
               <h3 class="text-xs font-extrabold uppercase tracking-wider text-navy-900">📅 Sesión Activa / Próxima</h3>
@@ -234,7 +238,7 @@
          PESTAÑA 2: DEBATE EN VIVO
          ========================================================== -->
     <section id="tab-debate" class="tab-panel hidden space-y-4">
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div>
           <h2 class="text-lg font-extrabold text-navy-900">💬 Sala de Debate con Datos</h2>
           <p class="text-xs text-slate-500">Intervenciones formales, mociones y debate abierto entre bancadas y ministros.</p>
@@ -260,8 +264,8 @@
         <span id="chatSummaryStats" class="text-[11px] text-slate-300">0 mensajes</span>
       </div>
 
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
-        <div id="chatMessagesContainer" class="p-4 space-y-2.5 h-[420px] overflow-y-auto bg-slate-50/60"></div>
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden flex flex-col">
+        <div id="chatMessagesContainer" class="p-4 space-y-2.5 h-[420px] overflow-y-auto bg-slate-50/70"></div>
 
         <div class="p-4 border-t border-slate-200 bg-white">
           <div id="chatLockedBanner" class="flex flex-col sm:flex-row items-center justify-between gap-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
@@ -295,30 +299,60 @@
     </section>
 
     <!-- ==========================================================
-         PESTAÑA 3: MINISTERIOS (DELIBERACIÓN DE GABINETE + HACIENDA)
+         PESTAÑA 3: GABINETE Y DECRETOS (VOTO MINISTROS -> HACIENDA -> PRESIDENCIA)
          ========================================================== -->
     <section id="tab-ministerios" class="tab-panel hidden space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl border border-slate-200 p-3 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl border border-slate-200/90 p-3.5 shadow-sm">
         <div class="inline-flex flex-wrap p-1 rounded-xl bg-slate-100 gap-1">
-          <button type="button" data-min-sub="firmados" class="min-sub-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-navy-900 text-white transition">✍️ Decretos de Gabinete (<span id="signedDecreesCount">0</span>)</button>
-          <button type="button" data-min-sub="gabinete" class="min-sub-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-navy-900 transition">🏢 25 Ministerios y Cooldowns</button>
-          <button type="button" data-min-sub="propuestas" class="min-sub-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-navy-900 transition">💡 Banco de Propuestas (<span id="proposedCount">0</span>)</button>
-          <button type="button" data-min-sub="leyes" class="min-sub-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-navy-900 transition">📜 Proyectos de Ley (<span id="parlLawsCount">0</span>)</button>
+          <button type="button" data-min-sub="firmados" class="min-sub-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-navy-900 text-white transition">✍️ Decretos Ejecutivos (<span id="signedDecreesCount">0</span>)</button>
+          <button type="button" data-min-sub="gabinete" class="min-sub-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-navy-900 transition">🏢 25 Ministerios</button>
+          <button type="button" data-min-sub="propuestas" class="min-sub-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-navy-900 transition">💡 Anteproyectos y Propuestas (<span id="proposedCount">0</span>)</button>
+          <button type="button" data-min-sub="leyes" class="min-sub-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-navy-900 transition">📜 Envío de Leyes al Parlamento (<span id="parlLawsCount">0</span>)</button>
         </div>
         <span id="myPortfoliosBadge" class="hidden px-3 py-1 rounded-xl bg-teal-50 border border-teal-200 text-xs font-extrabold text-teal-800"></span>
       </div>
 
-      <!-- SUB-VISTA A: DECRETOS DE GABINETE -->
+      <!-- SUB-VISTA A: DECRETOS EJECUTIVOS (4 PASOS) -->
       <div id="min-sub-firmados" class="min-sub-panel space-y-4">
-        <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl px-4 py-3 text-xs text-emerald-950">
-          <strong>⚖️ Atribución del Poder Ejecutivo:</strong> Los decretos se deliberan y votan internamente entre los <strong>25 Ministerios</strong>, requieren <strong>Certificación Fiscal de Hacienda</strong> (resguardando la deuda bajo 48,5%) y quedan publicados al instante en la <strong>Cuenta Pública Auditable</strong>.
+        <!-- Guía visual de las 4 etapas -->
+        <div class="bg-white border border-emerald-200 rounded-2xl p-4 shadow-sm space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 text-[10px] font-extrabold uppercase tracking-wider">Carácter Ejecutivo · Sin pasar por Parlamento</span>
+              <h3 class="text-sm sm:text-base font-extrabold text-navy-900 mt-1">Ruta de Aprobación y Promulgación de Decretos</h3>
+            </div>
+            <div class="inline-flex p-1 rounded-xl bg-slate-100 text-xs font-bold self-start">
+              <button type="button" data-dec-filter="ALL" class="dec-filter-btn px-2.5 py-1 rounded-lg bg-navy-900 text-white">Todos</button>
+              <button type="button" data-dec-filter="PENDING" class="dec-filter-btn px-2.5 py-1 rounded-lg text-slate-600 hover:text-navy-900">⏳ En Trámite (<span id="pendingDecCount">0</span>)</button>
+              <button type="button" data-dec-filter="PROMULGATED" class="dec-filter-btn px-2.5 py-1 rounded-lg text-slate-600 hover:text-navy-900">✅ Promulgados (<span id="promulgatedDecCount">0</span>)</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-extrabold text-navy-900">1. Ingreso Ministerial</div>
+              <div class="text-slate-500 mt-0.5">El Ministro o Presidencia redacta el decreto.</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-extrabold text-navy-900">2. Votación Gabinete</div>
+              <div class="text-slate-500 mt-0.5">Los Ministros votan Aprobar / Rechazar.</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-extrabold text-navy-900">3. Firma Hacienda</div>
+              <div class="text-slate-500 mt-0.5">Ministro de Hacienda certifica respaldo fiscal.</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+              <div class="font-extrabold text-emerald-950">4. Firma Presidencial</div>
+              <div class="text-emerald-800 mt-0.5">Presidente firma y promulga como decreto vigente.</div>
+            </div>
+          </div>
         </div>
 
+        <!-- Formulario para redactar nuevo decreto -->
         <div id="signDirectDecreeBox" class="hidden bg-white rounded-2xl border-2 border-emerald-600/30 p-5 shadow-sm space-y-4">
           <div>
-            <span class="px-2 py-0.5 rounded bg-emerald-700 text-white text-[10px] font-extrabold uppercase">Atribución Ejecutiva · Gabinete</span>
-            <h3 class="text-base font-extrabold text-navy-900 mt-1">✍️ Dictar / Someter Decreto a Deliberación de Gabinete</h3>
-            <p class="text-xs text-slate-500">1 decreto cada 7 días por cartera · Tope máximo 0,50% del PIB · Requiere certificación fiscal de Hacienda.</p>
+            <span class="px-2 py-0.5 rounded bg-emerald-700 text-white text-[10px] font-extrabold uppercase">Iniciativa Ministerial / Ejecutiva</span>
+            <h3 class="text-base font-extrabold text-navy-900 mt-1">✍️ Redactar Nuevo Decreto Ejecutivo</h3>
+            <p class="text-xs text-slate-500">Se somete a votación de los Ministros, firma de Hacienda y firma final del Presidente (1 decreto cada 7 días por cartera · Tope 0,50% PIB).</p>
           </div>
 
           <form id="signDirectDecreeForm" class="space-y-3">
@@ -329,8 +363,8 @@
                 <p id="directMinCooldownHint" class="text-[10px] font-bold mt-1 text-emerald-700"></p>
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">Nombre del Decreto</label>
-                <input id="directDecTitle" type="text" required placeholder="Ej: Rescate Operativo de Obras" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Título del Decreto</label>
+                <input id="directDecTitle" type="text" required placeholder="Ej: Plan de Modernización Portuaria" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-slate-600 mb-1">Costo Fiscal (% del PIB · $0 si es reasignación)</label>
@@ -350,18 +384,18 @@
                 <option value="📎 Anexo">📎 Anexo</option>
               </select>
             </div>
-            <button id="signDirectBtn" type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm transition">
-              ✍️ Emitir Decreto y Publicar en Cuenta Pública
+            <button id="signDirectBtn" type="submit" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold shadow-sm transition">
+              📤 Enviar Decreto a Votación de Gabinete y Firmas
             </button>
           </form>
         </div>
 
-        <div id="ministerialDecreesList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        <div id="ministerialDecreesList" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
       </div>
 
       <!-- SUB-VISTA B: 25 MINISTERIOS (TUS DATOS MANUALES INTACTOS) -->
       <div id="min-sub-gabinete" class="min-sub-panel hidden space-y-4">
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm">
           <div class="flex items-center justify-between mb-2">
             <h3 class="text-xs font-extrabold uppercase tracking-wider text-navy-900">📊 Distribución del Gabinete (25 Ministerios)</h3>
             <span id="minResultsCount" class="text-xs font-bold text-navy-700">25 carteras</span>
@@ -369,7 +403,7 @@
           <div id="cabinetPartyChart" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2"></div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-3.5 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-2">
           <input id="minSearchInput" type="search" placeholder="Buscar ministerio, titular o meta..." class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" />
           <select id="minFilterSelect" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold">
             <option value="ALL">Estado: Todos (25)</option>
@@ -390,12 +424,13 @@
         <div id="ministriesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
       </div>
 
-      <!-- SUB-VISTA C: BANCO DE PROPUESTAS -->
+      <!-- SUB-VISTA C: BANCO DE ANTEPROYECTOS Y PROPUESTAS -->
       <div id="min-sub-propuestas" class="min-sub-panel hidden space-y-4">
         <div id="proposeDecreeBox" class="hidden bg-white rounded-2xl border-2 border-indigo-600/25 p-5 shadow-sm space-y-4">
           <div>
-            <span class="px-2 py-0.5 rounded bg-indigo-700 text-white text-[10px] font-extrabold uppercase">Banco Técnico</span>
-            <h3 class="text-base font-extrabold text-navy-900 mt-1">💡 Proponer un Decreto Nuevo</h3>
+            <span class="px-2 py-0.5 rounded bg-indigo-700 text-white text-[10px] font-extrabold uppercase">Iniciativa Ministerial</span>
+            <h3 class="text-base font-extrabold text-navy-900 mt-1">💡 Proponer Anteproyecto de Ley o Medida al Presidente</h3>
+            <p class="text-xs text-slate-500">Los Ministros envían aquí sus anteproyectos; el Presidente decide cuáles elevar oficialmente como Proyecto de Ley al Parlamento.</p>
           </div>
           <form id="proposeDecreeForm" class="space-y-3">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -404,17 +439,15 @@
                 <select id="propMinSelect" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></select>
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">Nombre del Decreto Propuesto</label>
-                <input id="propTitleInput" type="text" required placeholder="Ej: Modernización Aduanera Digital" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Título del Anteproyecto</label>
+                <input id="propTitleInput" type="text" required placeholder="Ej: Ley de Modernización Aduanera Digital" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">Estado / Calidad</label>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Tipo / Prioridad</label>
                 <select id="propStatusInput" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
-                  <option value="En revisión">⏳ En revisión</option>
-                  <option value="Agregada a la lista">✓ Agregada a la lista</option>
-                  <option value="Calidad A">⭐ Calidad A</option>
-                  <option value="Calidad B">🔷 Calidad B</option>
-                  <option value="Calidad C">🔸 Calidad C</option>
+                  <option value="Anteproyecto de Ley (Para Parlamento)">📜 Anteproyecto de Ley (Para Parlamento)</option>
+                  <option value="Propuesta Urgente">⚡ Propuesta Urgente</option>
+                  <option value="En estudio técnico">⏳ En estudio técnico</option>
                 </select>
               </div>
             </div>
@@ -428,28 +461,37 @@
             </div>
 
             <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Justificación y Fuente Técnica</label>
-              <textarea id="propJustifInput" rows="2" required placeholder="Argumento técnico, fuente DIPRES/OCDE y efecto esperado..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"></textarea>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Articulado Base y Fuente Técnica</label>
+              <textarea id="propJustifInput" rows="2" required placeholder="Fundamento técnico, fuente DIPRES/OCDE y efecto esperado..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"></textarea>
             </div>
-            <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold transition">+ Enviar Propuesta</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold transition">+ Enviar a Revisión Presidencial</button>
           </form>
         </div>
 
         <div id="proposedDecreesList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
       </div>
 
-      <!-- SUB-VISTA D: PROYECTOS DE LEY AL PARLAMENTO -->
+      <!-- SUB-VISTA D: ENVÍO DE LEYES AL PARLAMENTO (EXCLUSIVO PRESIDENTE) -->
       <div id="min-sub-leyes" class="min-sub-panel hidden space-y-4">
-        <div id="publishDecreeBox" class="hidden bg-white rounded-2xl border-2 border-navy-900/20 p-5 shadow-sm space-y-4">
+        <!-- Aviso para Ministros cuando entran aquí -->
+        <div id="ministerLawRestrictionNotice" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-amber-950">
           <div>
-            <span class="px-2 py-0.5 rounded bg-navy-900 text-amber-300 text-[10px] font-extrabold uppercase">Agenda Legislativa</span>
-            <h3 class="text-base font-extrabold text-navy-900 mt-1">📜 Ingresar Proyecto de Ley a Sala Previa (Antes de Urnas Oficiales)</h3>
+            <strong>⚖️ Iniciativa Exclusiva del Presidente:</strong> Solo el Presidente de la República envía Proyectos de Ley al Parlamento. Como Ministro, puedes subir tu iniciativa en <strong>Anteproyectos y Propuestas</strong> para que Presidencia la eleve a tabla.
+          </div>
+          <button type="button" id="jumpToPropuestasBtn" class="px-3.5 py-2 rounded-xl bg-navy-900 text-white font-bold shrink-0">Ir a Anteproyectos →</button>
+        </div>
+
+        <!-- Formulario exclusivo del Presidente -->
+        <div id="publishDecreeBox" class="hidden bg-white rounded-2xl border-2 border-navy-900/25 p-5 shadow-sm space-y-4">
+          <div>
+            <span class="px-2 py-0.5 rounded bg-navy-900 text-amber-300 text-[10px] font-extrabold uppercase">👑 Atribución Exclusiva Presidencial</span>
+            <h3 class="text-base font-extrabold text-navy-900 mt-1">📜 Enviar Proyecto de Ley al Parlamento (Sala Previa)</h3>
           </div>
 
           <form id="publishDecreeForm" class="space-y-3">
             <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
               <div>
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">Ministerio</label>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Ministerio Patrocinante</label>
                 <select id="decMinSelect" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></select>
               </div>
               <div>
@@ -466,10 +508,10 @@
                 </select>
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">Estado</label>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Destino</label>
                 <select id="decStatusInput" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
                   <option value="En Sala Previa (Debate Bancadas)">En Sala Previa (Debate Bancadas)</option>
-                  <option value="Enviado a Votación Oficial (Urnas)">🗳️ Enviado a Votación Oficial (Urnas)</option>
+                  <option value="🗳️ Enviado a Votación Oficial (Urnas)">🗳️ Directo a Votación Oficial (Urnas)</option>
                   <option value="Promulgado">Promulgado</option>
                 </select>
               </div>
@@ -496,14 +538,14 @@
               <div id="decSponsorsCheckboxes" class="flex flex-wrap gap-2"></div>
             </div>
 
-            <button type="submit" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold shadow-sm transition">
-              Publicar en Sala Previa ↗
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-amber-300 text-xs font-extrabold shadow-sm transition">
+              👑 Enviar Proyecto de Ley al Parlamento ↗
             </button>
           </form>
         </div>
 
-        <div class="flex justify-between items-center bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
-          <h3 class="text-sm font-extrabold text-navy-900">Agenda Legislativa en Sala Previa</h3>
+        <div class="flex justify-between items-center bg-white rounded-2xl border border-slate-200/90 p-3.5 shadow-sm">
+          <h3 class="text-sm font-extrabold text-navy-900">Proyectos de Ley Enviados al Parlamento</h3>
           <input id="decreeSearchInput" type="search" placeholder="Buscar proyecto..." class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs w-52" />
         </div>
         <div id="decreesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
@@ -511,31 +553,31 @@
     </section>
 
     <!-- ==========================================================
-         PESTAÑA 4: CUENTA PÚBLICA AUDITABLE (AÑO 1 / SEMANA 1)
+         PESTAÑA 4: CUENTA PÚBLICA AUDITABLE
          ========================================================== -->
     <section id="tab-cuenta" class="tab-panel hidden space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm">
         <div>
           <div class="flex items-center gap-2 flex-wrap">
             <h2 class="text-lg font-extrabold text-navy-900">💰 Cuenta Pública Auditable</h2>
             <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">Año 1 · Semana 1</span>
           </div>
-          <p class="text-xs text-slate-500 mt-0.5">Cifras sobre la mesa, publicación instantánea de Decretos de Gabinete y blindaje del 100% de la Gratuidad.</p>
+          <p class="text-xs text-slate-500 mt-0.5">Publicación instantánea de Decretos Ejecutivos promulgados y blindaje del 100% de la Gratuidad.</p>
         </div>
         <span class="px-3 py-1 rounded-xl bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-600 self-start sm:self-auto">
           Fuentes: DIPRES · BCCh · INE · CEAD · Gendarmería
         </span>
       </div>
 
-      <!-- SALDO NETO DEL PIB POR DECRETOS DE GABINETE -->
+      <!-- SALDO NETO DEL PIB POR DECRETOS PROMULGADOS -->
       <div id="gdpBalanceBanner" class="bg-white rounded-2xl border-2 border-navy-900/15 p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div class="space-y-1">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-navy-700">📉 Impacto Fiscal Acumulado de Decretos de Gabinete (Año 1)</div>
+          <div class="text-xs font-extrabold uppercase tracking-wider text-navy-700">📉 Impacto Fiscal Acumulado de Decretos Promulgados (Año 1)</div>
           <div class="flex items-baseline gap-3 flex-wrap">
             <span id="gdpTotalSpentText" class="text-2xl font-extrabold text-emerald-700">0,00% del PIB ($0 neto)</span>
             <span id="gdpRemainingText" class="text-xs font-bold text-emerald-700">Margen al gatillo (48,5%): 1,80 pp disponibles</span>
           </div>
-          <p class="text-[11px] text-slate-500">Los 3 primeros decretos de gestión (Vivienda, Salud y Seguridad/Fronteras) operan mediante reasignación interna sin aumentar deuda.</p>
+          <p class="text-[11px] text-slate-500">Solo los decretos promulgados con firma de Hacienda y Presidencia impactan el balance fiscal oficial.</p>
         </div>
         <div class="w-full md:w-72">
           <div class="flex justify-between text-[10px] font-bold text-slate-500 mb-1">
@@ -551,14 +593,14 @@
         </div>
       </div>
 
-      <!-- PUBLICACIÓN INSTANTÁNEA DE DECRETOS DE GABINETE EN CUENTA PÚBLICA -->
+      <!-- DECRETOS PROMULGADOS EN TIEMPO REAL -->
       <div class="bg-white rounded-2xl border border-emerald-200 p-4 shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">📜 Decretos de Gabinete Publicados en Tiempo Real</h3>
-            <p class="text-[11px] text-slate-500">Deliberados por los 25 Ministerios con certificación fiscal de Hacienda.</p>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">📜 Decretos Ejecutivos Promulgados (Firmados por Hacienda y Presidencia)</h3>
+            <p class="text-[11px] text-slate-500">Vigentes de inmediato sin trámite parlamentario.</p>
           </div>
-          <button type="button" data-jump="ministerios" class="jump-btn text-xs font-bold text-navy-700 hover:underline">Ver deliberación en Gabinete →</button>
+          <button type="button" data-jump="ministerios" class="jump-btn text-xs font-bold text-navy-700 hover:underline">Ver deliberación y firmas →</button>
         </div>
         <div id="cuentaDecreesFeed" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
       </div>
@@ -586,7 +628,6 @@
           </div>
         </div>
 
-        <!-- BLINDAJE 100% GRATUIDAD Y REGLA FISCAL -->
         <div class="bg-white rounded-2xl border-2 border-emerald-200 p-5 shadow-sm space-y-2.5">
           <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">🎓 Compromiso Inamovible y Regla Fiscal</h3>
           <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
@@ -622,7 +663,7 @@
          PESTAÑA 5: SESIONES Y ACREDITACIÓN
          ========================================================== -->
     <section id="tab-sesiones" class="tab-panel hidden space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm">
         <div>
           <h2 class="text-lg font-extrabold text-navy-900">📅 Sesiones, Acreditación y Actas</h2>
           <p class="text-xs text-slate-500">Las bancadas ya acreditadas inician trabajo hoy y la puerta sigue abierta a los 7 partidos.</p>
@@ -636,7 +677,7 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <div class="lg:col-span-7 space-y-4">
-          <div id="activeSessionCard" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm"></div>
+          <div id="activeSessionCard" class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm"></div>
           <div>
             <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Historial y Próximas Sesiones</h3>
             <div id="meetingsList" class="space-y-2.5"></div>
@@ -644,7 +685,7 @@
         </div>
 
         <div class="lg:col-span-5 space-y-4">
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm space-y-3">
             <div class="flex items-center justify-between">
               <h3 class="text-xs font-extrabold uppercase tracking-wider text-navy-900">🔑 Bancadas Acreditadas</h3>
               <span id="sessionsQuorumBadge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800">0/7</span>
@@ -655,7 +696,7 @@
             <div id="repsList" class="space-y-1.5 text-xs"></div>
           </div>
 
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm">
             <h3 id="attendanceListTitle" class="text-xs font-extrabold uppercase tracking-wider text-navy-900 mb-2.5">📋 Acreditados en Línea (0)</h3>
             <div id="attendanceList" class="space-y-1.5 text-xs"></div>
           </div>
@@ -667,18 +708,19 @@
          PESTAÑA 6: PRESIDENCIA
          ========================================================== -->
     <section id="tab-presidencia" class="tab-panel hidden space-y-5">
-      <div class="bg-amber-50 rounded-2xl border border-amber-200 p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div class="bg-gradient-to-r from-amber-50 to-orange-50/70 rounded-2xl border border-amber-300 p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
           <span class="px-2.5 py-1 rounded-lg bg-navy-900 text-amber-300 text-xs font-extrabold uppercase">👑 Presidencia</span>
           <div>
             <h2 class="text-base sm:text-lg font-extrabold text-navy-900">Centro de Mando · Año 1 / Semana 1</h2>
-            <p class="text-xs text-slate-600">Publica el Paquete Día 1 (respetando tus ministerios), gestiona bancadas y limpia pruebas.</p>
+            <p class="text-xs text-slate-600">Promulga decretos, envía o elimina leyes en Parlamento y administra bancadas (sin tocar tus ministerios).</p>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <select id="previewModeSelect" class="px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs font-bold text-navy-900">
             <option value="ADMIN">👁️ Vista: Presidente</option>
             <option value="CITIZEN">👁️ Ver como Ciudadano</option>
+            <option value="MINISTER_TEST">👁️ Ver como Ministro</option>
             <option value="PARL_PP">👁️ Ver como Bancada (PP)</option>
           </select>
           <button id="seedDay1Btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-900 hover:bg-navy-800 text-amber-300 shadow-sm transition">
@@ -693,14 +735,14 @@
         </div>
       </div>
 
-      <!-- Pendientes Críticos -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-        <h3 class="text-xs font-extrabold uppercase tracking-wider text-navy-900 mb-3">🚨 Estado Operativo Día 1</h3>
+      <!-- Estado Operativo -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-navy-900 mb-3">🚨 Estado Operativo y Firmas Pendientes</h3>
         <div id="criticalPendingGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
       </div>
 
       <!-- Gestión de Partidos / Bancadas -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-3">
         <div>
           <h3 class="text-xs font-extrabold uppercase tracking-wider text-navy-900">🏛️ Gestión de Partidos / Bancadas (7 Partidos)</h3>
           <p class="text-[11px] text-slate-500">Activa, desactiva o acredita al jefe de bancada de cada partido.</p>
@@ -710,7 +752,7 @@
 
       <!-- Formularios de Operación -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <form id="newMeetingForm" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+        <form id="newMeetingForm" class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-3">
           <h3 class="text-xs font-extrabold text-navy-900 uppercase tracking-wider">📅 Convocar e Iniciar Sesión</h3>
           <input id="meetTitle" type="text" required placeholder="Ej: Sesión Inaugural Año 1 · Semana 1" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
           <div class="flex flex-wrap items-center gap-2">
@@ -730,7 +772,7 @@
           <button type="submit" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition">+ Publicar y Abrir Sesión</button>
         </form>
 
-        <form id="googleFormConfig" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5">
+        <form id="googleFormConfig" class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-2.5">
           <h3 class="text-xs font-extrabold text-navy-900 uppercase tracking-wider">📊 Google Forms (Cuenta Pública)</h3>
           <input id="gFormUrlInput" type="url" required placeholder="https://docs.google.com/forms/d/e/... o https://forms.gle/..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
           <div class="grid grid-cols-2 gap-2.5">
@@ -748,7 +790,7 @@
       </div>
 
       <!-- Historial de Auditoría -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
         <h3 class="text-xs font-extrabold uppercase tracking-wider text-navy-900 mb-3">🧾 Historial de Auditoría</h3>
         <div id="auditLogList" class="space-y-1.5 text-xs max-h-52 overflow-y-auto"></div>
       </div>
@@ -980,7 +1022,7 @@
         { id: 'REP', name: 'REP', fullName: 'Partido Republicano', icon: '🔴', badge: 'bg-red-100 text-red-800', active: true }
       ];
 
-      // PAQUETE OFICIAL DÍA 1 / SEMANA 1 (3 DECRETOS DE GABINETE + 5 LEYES PRIORITARIAS)
+      // PAQUETE OFICIAL DÍA 1 (3 DECRETOS PROMULGADOS CON FIRMA HACIENDA + PRESIDENCIA)
       const INITIAL_CABINET_DECREES = [
         {
           id: 'mdec-day1-vivienda',
@@ -989,10 +1031,14 @@
           title: 'Rescate Operativo de Obras Habitacionales',
           gdpCost: 0.00,
           fiscalTag: 'Costo $0 · Reasignación Interna',
-          haciendaCertified: true,
-          cabinetVotes: { 15: 'favor', 1: 'favor', 6: 'favor', 8: 'favor', 16: 'favor' },
+          haciendaSigned: true,
+          haciendaSignedBy: 'Ministro de Hacienda',
+          presidentSigned: true,
+          presidentSignedBy: 'El Cóndor (Presidente)',
+          status: 'Promulgado (Vigente)',
+          cabinetVotes: { 15: 'favor', 1: 'favor', 5: 'favor', 6: 'favor', 8: 'favor', 16: 'favor' },
           desc: 'Pago ágil de estados de pago y reajuste polinómico para reactivar faenas habitacionales detenidas y proteger el empleo en construcción.',
-          signedBy: 'El Cóndor / Vivienda',
+          signedBy: 'Vivienda y Urbanismo',
           timestamp: Date.now() - 3600000,
           dateStr: 'Año 1 · Semana 1 (Día 1)'
         },
@@ -1003,10 +1049,14 @@
           title: 'Extensión Horaria de Pabellones Quirúrgicos (Tardes y Sábados)',
           gdpCost: 0.00,
           fiscalTag: 'Costo $0 · Reasignación Interna',
-          haciendaCertified: true,
-          cabinetVotes: { 14: 'favor', 1: 'favor', 6: 'favor', 10: 'favor', 11: 'favor' },
+          haciendaSigned: true,
+          haciendaSignedBy: 'Ministro de Hacienda',
+          presidentSigned: true,
+          presidentSignedBy: 'El Cóndor (Presidente)',
+          status: 'Promulgado (Vigente)',
+          cabinetVotes: { 14: 'favor', 1: 'favor', 5: 'favor', 6: 'favor', 10: 'favor', 11: 'favor' },
           desc: 'Apertura extendida de pabellones públicos en horario vespertino y sábados utilizando capacidad instalada para bajar listas de espera.',
-          signedBy: 'El Cóndor / Salud',
+          signedBy: 'Salud',
           timestamp: Date.now() - 3500000,
           dateStr: 'Año 1 · Semana 1 (Día 1)'
         },
@@ -1017,10 +1067,14 @@
           title: 'Corredores de Seguridad Productiva y Vigilancia Fronteriza',
           gdpCost: 0.00,
           fiscalTag: 'Costo $0 · Reasignación Interna',
-          haciendaCertified: true,
-          cabinetVotes: { 1: 'favor', 4: 'favor', 3: 'favor', 8: 'favor', 17: 'favor' },
+          haciendaSigned: true,
+          haciendaSignedBy: 'Ministro de Hacienda',
+          presidentSigned: true,
+          presidentSignedBy: 'El Cóndor (Presidente)',
+          status: 'Promulgado (Vigente)',
+          cabinetVotes: { 1: 'favor', 4: 'favor', 5: 'favor', 3: 'favor', 8: 'favor', 17: 'favor' },
           desc: 'Despliegue coordinado entre Interior y Defensa para resguardar rutas logísticas estratégicas y reforzar el control tecnológico fronterizo.',
-          signedBy: 'El Cóndor / Interior y Defensa',
+          signedBy: 'Interior y Defensa',
           timestamp: Date.now() - 3400000,
           dateStr: 'Año 1 · Semana 1 (Día 1)'
         }
@@ -1050,7 +1104,7 @@
           impact: 'Reduce hacinamiento carcelario (147%) mediante concesiones APP y programa +R (D.L. 409).',
           fullText: 'Artículo 1°: Autorízase la licitación acelerada de recintos penitenciarios mediante Asociación Público-Privada bajo dirección operativa de Gendarmería.\nArtículo 2°: Amplíase el Programa +R con capacitación certificada para reducir reincidencia.',
           status: 'En Sala Previa (Debate Bancadas)',
-          author: 'Justicia y Derechos Humanos',
+          author: 'El Cóndor (Presidencia)',
           sponsors: ['FPCH', 'PP', 'PLC']
         },
         {
@@ -1076,7 +1130,7 @@
           impact: 'Reactivación económica (-0,7% → +1,8% PIB) y creación de empleo formal (<8,5% desempleo).',
           fullText: 'Artículo 1°: Establécese silencio administrativo positivo y Ventanilla Única Digital para proyectos productivos y PyMEs, con certeza jurídica en permisos.',
           status: 'En Sala Previa (Debate Bancadas)',
-          author: 'Economía, Fomento y Turismo',
+          author: 'El Cóndor (Presidencia)',
           sponsors: ['FPCH', 'PLC', 'PP']
         },
         {
@@ -1089,7 +1143,7 @@
           impact: 'Refuerzo preventivo sanitario sin gasto extra y mano de obra temporal agrícola sin presionar inflación.',
           fullText: 'Artículo 1°: Reasígnanse recursos de gestión interna para cobertura inmunológica preventiva oportuna.\nArtículo 2°: Créase la Visa Agrícola Temporal trazable por temporada de cosecha con retorno garantizado.',
           status: 'En Sala Previa (Debate Bancadas)',
-          author: 'Salud / Agricultura',
+          author: 'El Cóndor (Presidencia)',
           sponsors: ['FPCH', 'USAL', 'PP']
         }
       ];
@@ -1099,8 +1153,8 @@
         2: { area: 'Seguridad y Justicia', kpi: 'Homicidios (5,1)' },
         3: { area: 'Política y Estado', kpi: 'PIB (-0,7% → +1,8%)' },
         4: { area: 'Seguridad y Justicia', kpi: 'Vigilancia Fronteriza' },
-        5: { area: 'Económica', kpi: 'Certificación Fiscal (<48,5%)' },
-        6: { area: 'Política y Estado', kpi: 'Agenda Legislativa LEY-01..05' },
+        5: { area: 'Económica', kpi: 'Firma y Certificación Fiscal (<48,5%)' },
+        6: { area: 'Política y Estado', kpi: 'Coordinación Gabinete' },
         7: { area: 'Política y Estado', kpi: 'Transparencia Cuenta Pública' },
         8: { area: 'Económica', kpi: 'Destrabe Inversión (LEY-04)' },
         9: { area: 'Social', kpi: 'Pobreza (17,1%) y Blindaje PGU' },
@@ -1108,9 +1162,9 @@
         11: { area: 'Seguridad y Justicia', kpi: 'Descongestión Carcelaria (LEY-02)' },
         12: { area: 'Económica', kpi: 'Desempleo (<8,5%)' },
         13: { area: 'Infraestructura y Territorio', kpi: 'Concesiones APP' },
-        14: { area: 'Social', kpi: 'Extensión Pabellones (Decreto 02)' },
-        15: { area: 'Infraestructura y Territorio', kpi: 'Rescate Obras (Decreto 01)' },
-        16: { area: 'Económica', kpi: 'Visa Agrícola Temporal (LEY-05)' },
+        14: { area: 'Social', kpi: 'Extensión Pabellones' },
+        15: { area: 'Infraestructura y Territorio', kpi: 'Rescate Obras' },
+        16: { area: 'Económica', kpi: 'Visa Agrícola Temporal' },
         17: { area: 'Económica', kpi: 'Cobre y Litio' },
         18: { area: 'Infraestructura y Territorio', kpi: 'Conectividad' },
         19: { area: 'Infraestructura y Territorio', kpi: 'Terrenos Fiscales' },
@@ -1161,7 +1215,7 @@
         { label: 'Gratuidad y Pobreza', icon: '🎓', current: '100% Blindada (17,1% pob.)', goal: '0 pérdida beneficio · <15% pob.', gap: 'Sin límite de edad', history: 'Compromiso Día 1', progress: 75, status: 'Blindado 100%', badge: 'bg-emerald-100 text-emerald-800', barCls: 'bg-emerald-600', source: 'Mineduc / CASEN' }
       ];
 
-      const STORAGE_KEYS = { PROFILE: 'gc_auth_profile_v9' };
+      const STORAGE_KEYS = { PROFILE: 'gc_auth_profile_v10' };
       const loadJSON = (k, fb) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch { return fb; } };
       const saveJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
       const escapeHTML = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -1191,6 +1245,29 @@
         return 'bg-amber-100 text-amber-800';
       };
 
+      // Helper compatibilidad para Decretos Ejecutivos (Votación Ministros -> Firma Hacienda -> Firma Presidente)
+      function normalizeExecDecree(d) {
+        const isHaciendaDone = Boolean(d.haciendaSigned || d.haciendaCertified);
+        const isPresDone = Boolean(d.presidentSigned || (d.haciendaCertified && d.presidentSigned !== false));
+        const votes = d.cabinetVotes && typeof d.cabinetVotes === 'object' ? d.cabinetVotes : {};
+        let favor = 0, contra = 0, abst = 0;
+        Object.values(votes).forEach((v) => {
+          if (v === 'favor') favor++;
+          else if (v === 'contra') contra++;
+          else if (v === 'abstencion') abst++;
+        });
+        return {
+          ...d,
+          haciendaSigned: isHaciendaDone,
+          presidentSigned: isPresDone,
+          isPromulgated: isPresDone,
+          votes,
+          favor,
+          contra,
+          abst
+        };
+      }
+
       // Toast
       let toastTimer = null;
       const toastEl = document.getElementById('toast');
@@ -1200,13 +1277,13 @@
         toastEl.classList.remove('-translate-y-4', 'opacity-0', 'pointer-events-none');
         toastEl.classList.add('translate-y-0', 'opacity-100');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(hideToast, 2600);
+        toastTimer = setTimeout(hideToast, 2800);
       }
       document.getElementById('toastCloseBtn').addEventListener('click', hideToast);
 
       document.getElementById('copyPortalLinkBtn').addEventListener('click', () => {
         navigator.clipboard?.writeText('https://portal-cuenta-publica-chile.vercel.app/');
-        showToast('Enlace oficial copiado: portal-cuenta-publica-chile.vercel.app');
+        showToast('Enlace oficial copiado');
       });
 
       // Estado global
@@ -1234,6 +1311,7 @@
       let activeTab = 'parlamento';
       let activeMinSub = 'firmados';
       let parlViewMode = 'ACTIVE';
+      let execDecFilter = 'ALL';
 
       const getActiveParties = () => parties.filter((p) => p.active !== false);
       const getQuorumRequired = () => Math.floor(getActiveParties().length / 2) + 1;
@@ -1242,6 +1320,10 @@
         if (!realUser) return null;
         if (realUser.role === 'PRESIDENTE' && previewMode === 'CITIZEN') return null;
         if (realUser.role === 'PRESIDENTE' && previewMode === 'PARL_PP') return { name: 'Vista Parlamentario', role: 'PP', isPreview: true };
+        if (realUser.role === 'PRESIDENTE' && previewMode === 'MINISTER_TEST') {
+          const firstNamed = ministries.find((m) => m.minister && m.minister.toLowerCase() !== 'sin nombrar');
+          return { name: firstNamed ? firstNamed.minister : 'Ministro Vista Previa', role: 'MINISTRO', isPreview: true };
+        }
         return realUser;
       }
       const isRealAdmin = () => realUser && realUser.role === 'PRESIDENTE' && previewMode === 'ADMIN';
@@ -1254,14 +1336,17 @@
         return ministries.filter((m) => m.minister && normName(m.minister) === nUser);
       }
 
-      function isHaciendaOrAdmin(user) {
+      function isHaciendaMinister(user) {
         if (!user || user.isPreview) return false;
-        if (user.role === 'PRESIDENTE') return true;
+        if (user.role === 'PRESIDENTE') return true; // Presidente también puede certificar si Hacienda está ausente
         return getUserMinistries(user).some((m) => Number(m.id) === 5 || normName(m.name) === 'hacienda');
       }
 
       function getMinistryCooldownInfo(minId) {
-        const list = ministerialDecrees.filter((d) => Number(d.ministryId) === Number(minId));
+        // Solo los decretos promulgados por Presidencia activan el cooldown de 7 días
+        const list = ministerialDecrees
+          .map(normalizeExecDecree)
+          .filter((d) => Number(d.ministryId) === Number(minId) && d.isPromulgated);
         if (!list.length) return { available: true, nextDate: null };
         const latestTs = Math.max(...list.map((d) => Number(d.timestamp) || 0));
         const unlockTs = latestTs + COOLDOWN_MS;
@@ -1459,11 +1544,12 @@
         document.getElementById(`min-sub-${sub}`)?.classList.remove('hidden');
         document.querySelectorAll('.min-sub-btn').forEach((b) => {
           const m = b.dataset.minSub === sub;
-          b.className = m ? 'min-sub-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-navy-900 text-white transition' : 'min-sub-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-navy-900 transition';
+          b.className = m ? 'min-sub-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-navy-900 text-white transition' : 'min-sub-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-navy-900 transition';
         });
       }
       document.querySelectorAll('.min-sub-btn').forEach((b) => b.addEventListener('click', () => switchMinSub(b.dataset.minSub)));
 
+      document.getElementById('jumpToPropuestasBtn').addEventListener('click', () => switchMinSub('propuestas'));
       document.getElementById('kpiCardSession').addEventListener('click', () => switchTab('sesiones'));
       document.getElementById('kpiCardDecrees').addEventListener('click', () => switchTab('parlamento'));
       document.getElementById('kpiCardCabinet').addEventListener('click', () => {
@@ -1516,7 +1602,8 @@
         const pb = document.getElementById('previewBanner');
         if (realUser && realUser.role === 'PRESIDENTE' && previewMode !== 'ADMIN') {
           pb.classList.remove('hidden');
-          document.getElementById('previewRoleLabel').textContent = previewMode === 'CITIZEN' ? 'Ciudadano' : 'Bancada (PP)';
+          const labels = { CITIZEN: 'Ciudadano', PARL_PP: 'Bancada (PP)', MINISTER_TEST: 'Ministro de Estado' };
+          document.getElementById('previewRoleLabel').textContent = labels[previewMode] || previewMode;
         } else { pb.classList.add('hidden'); }
 
         document.getElementById('openAuthBtn').classList.toggle('hidden', !!realUser);
@@ -1529,7 +1616,7 @@
         if (effUser) {
           let roleDesc = effUser.role === 'PRESIDENTE' ? 'Presidente de la República' : effUser.role;
           if (effUser.role === 'MINISTRO') {
-            roleDesc = myMins.length ? `Ministro (${myMins.length} ${myMins.length === 1 ? 'cartera' : 'carteras'})` : 'Ministro (sin cartera asignada)';
+            roleDesc = myMins.length ? `Ministro (${myMins.map((m) => m.name).join(', ')})` : 'Ministro (sin cartera asignada)';
           }
           badgeText.textContent = `${effUser.name} · ${roleDesc}`;
           document.getElementById('chatLockedBanner').classList.add('hidden');
@@ -1538,22 +1625,24 @@
 
           const canSignDirect = !effUser.isPreview && (adminActive || (effUser.role === 'MINISTRO' && myMins.length > 0));
           const canPropose = !effUser.isPreview && (adminActive || effUser.role === 'MINISTRO');
-          const canPublishLaw = !effUser.isPreview && (adminActive || effUser.role === 'MINISTRO');
+          // REGLA: SOLO EL PRESIDENTE ENVÍA LEYES AL PARLAMENTO
+          const canPublishLaw = adminActive;
 
           document.getElementById('signDirectDecreeBox').classList.toggle('hidden', !canSignDirect);
           document.getElementById('proposeDecreeBox').classList.toggle('hidden', !canPropose);
           document.getElementById('publishDecreeBox').classList.toggle('hidden', !canPublishLaw);
           document.getElementById('parlQuickPublishBtn').classList.toggle('hidden', !canPublishLaw);
+          document.getElementById('ministerLawRestrictionNotice').classList.toggle('hidden', canPublishLaw || effUser.role !== 'MINISTRO');
           document.getElementById('sessionsQuickConvokeBtn').classList.toggle('hidden', !adminActive);
           document.getElementById('navPresidenciaBtn').classList.toggle('hidden', !adminActive);
 
           if (effUser.role === 'MINISTRO') {
             myPortBadge.classList.remove('hidden');
-            myPortBadge.textContent = myMins.length ? `Tus carteras: ${myMins.map((m) => m.name).join(', ')}` : '⚠️ Tu nombre no coincide con ningún Ministerio asignado';
+            myPortBadge.textContent = myMins.length ? `🏛️ Tus carteras: ${myMins.map((m) => m.name).join(', ')}` : '⚠️ Tu nombre no coincide con ningún Ministerio asignado';
           } else { myPortBadge.classList.add('hidden'); }
 
           const lockEl = document.getElementById('parlLockNotice');
-          if (adminActive) { lockEl.textContent = '👑 Presidencia · Control Total + FPCH'; lockEl.className = 'px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900'; }
+          if (adminActive) { lockEl.textContent = '👑 Presidencia · Iniciativa Exclusiva de Ley + FPCH'; lockEl.className = 'px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900'; }
           else if (effUser.role === 'MINISTRO') { lockEl.textContent = `🏛️ ${roleDesc}`; lockEl.className = 'px-3 py-1.5 rounded-xl bg-teal-50 border border-teal-200 text-xs font-bold text-teal-900'; }
           else { lockEl.textContent = `🔓 Bancada ${effUser.role} · Postura habilitada`; lockEl.className = 'px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-xs font-bold text-blue-900'; }
         } else {
@@ -1563,6 +1652,7 @@
           document.getElementById('proposeDecreeBox').classList.add('hidden');
           document.getElementById('publishDecreeBox').classList.add('hidden');
           document.getElementById('parlQuickPublishBtn').classList.add('hidden');
+          document.getElementById('ministerLawRestrictionNotice').classList.add('hidden');
           document.getElementById('sessionsQuickConvokeBtn').classList.add('hidden');
           myPortBadge.classList.add('hidden');
           document.getElementById('chatLockedBanner').classList.remove('hidden');
@@ -1584,12 +1674,12 @@
         const hsb = document.getElementById('headerSessionBadge'), ksv = document.getElementById('kpiSessionVal'), pill = document.getElementById('sessionStatusPill'), tBtn = document.getElementById('toggleSessionBtn');
         if (sessionOpen) {
           hsb.textContent = '● Sesión Abierta'; hsb.className = 'hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-[10px] font-extrabold text-emerald-800';
-          ksv.textContent = '● Abierta'; ksv.className = 'mt-0.5 text-sm sm:text-base font-extrabold text-emerald-700';
+          ksv.textContent = '● Abierta'; ksv.className = 'mt-1 text-sm sm:text-base font-extrabold text-emerald-700';
           pill.textContent = '● Sesión Abierta'; pill.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-100 text-emerald-800';
           tBtn.textContent = 'Cerrar Sesión'; tBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-700 text-white shadow-sm transition';
         } else {
           hsb.textContent = '⏳ Sesión en espera'; hsb.className = 'hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 text-[10px] font-extrabold text-amber-800';
-          ksv.textContent = '⏳ En espera'; ksv.className = 'mt-0.5 text-sm sm:text-base font-extrabold text-amber-700';
+          ksv.textContent = '⏳ En espera'; ksv.className = 'mt-1 text-sm sm:text-base font-extrabold text-amber-700';
           pill.textContent = '⏳ En espera'; pill.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-800';
           tBtn.textContent = 'Abrir Sesión'; tBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition';
         }
@@ -1691,9 +1781,12 @@
       });
 
       // ==========================================================
-      // PARLAMENTO (SALA PREVIA → VOTACIÓN OFICIAL EN URNAS)
+      // PARLAMENTO (SOLO PRESIDENCIA ENVÍA Y ELIMINA PROYECTOS DE LEY)
       // ==========================================================
-      document.getElementById('parlQuickPublishBtn').addEventListener('click', () => { switchMinSub('leyes'); switchTab('ministerios'); });
+      document.getElementById('parlQuickPublishBtn').addEventListener('click', () => {
+        if (!isRealAdmin()) return;
+        switchMinSub('leyes'); switchTab('ministerios');
+      });
       document.getElementById('sessionsQuickConvokeBtn').addEventListener('click', () => { switchTab('presidencia'); setTimeout(() => document.getElementById('meetTitle')?.focus(), 100); });
       document.getElementById('parlViewActiveBtn').addEventListener('click', () => { parlViewMode = 'ACTIVE'; renderParliament(); });
       document.getElementById('parlViewArchiveBtn').addEventListener('click', () => { parlViewMode = 'ARCHIVE'; renderParliament(); });
@@ -1720,6 +1813,20 @@
         return { favor, contra, qReq, total: act.length, isClosed: sentToUrnas || favor >= qReq || contra >= qReq };
       }
 
+      function deleteParliamentLaw(lawId) {
+        if (!isRealAdmin()) return;
+        const target = decrees.find((d) => d.id === lawId);
+        if (!target) return;
+        if (!confirm(`¿Eliminar definitivamente el Proyecto de Ley "${target.code} · ${target.title}" del Parlamento?`)) return;
+        const nextLaws = decrees.filter((d) => d.id !== lawId);
+        const nextVotes = { ...parliamentVotesState };
+        delete nextVotes[lawId];
+        syncToFirebase('decrees', nextLaws);
+        syncToFirebase('parliamentVotes', nextVotes);
+        addAuditEntry(`Eliminó proyecto del Parlamento: ${target.code} · ${target.title}`);
+        showToast(`Proyecto ${target.code} eliminado del Parlamento`);
+      }
+
       function renderParliament() {
         const actParties = getActiveParties();
         const onlineParties = getOnlinePartiesSet();
@@ -1728,7 +1835,7 @@
           const repName = representatives[p.id] || 'Por acreditar';
           const isOnline = onlineParties.has(p.id);
           return `
-            <div class="rounded-xl border ${isOnline ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200 bg-slate-50/50'} p-2.5">
+            <div class="rounded-xl border ${isOnline ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200 bg-slate-50/50'} p-2.5 transition">
               <div class="flex items-center justify-between gap-1">
                 <span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold ${p.badge}">${p.icon} ${escapeHTML(p.name)}</span>
                 <span class="w-2 h-2 rounded-full ${isOnline ? 'bg-emerald-500' : 'bg-slate-300'}"></span>
@@ -1741,9 +1848,9 @@
 
         document.getElementById('parliamentMatrixHead').innerHTML = `
           <tr class="border-b border-slate-200 bg-slate-50 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-            <th class="py-3 px-4 w-[30%]">Proyecto de Ley / Respaldo</th>
+            <th class="py-3 px-4 w-[32%]">Proyecto de Ley / Respaldo</th>
             ${actParties.map((p) => `<th class="py-3 px-1 text-center" title="${escapeHTML(p.fullName)}">${p.icon} ${escapeHTML(p.name)}</th>`).join('')}
-            <th class="py-3 px-4 text-right">Estado / Urnas</th>
+            <th class="py-3 px-4 text-right">Estado / Control</th>
           </tr>
         `;
 
@@ -1752,8 +1859,10 @@
         document.getElementById('activeDecreesCount').textContent = activeList.length;
         document.getElementById('closedDecreesCount').textContent = closedList.length;
         document.getElementById('parlLawsCount').textContent = decrees.length;
-        document.getElementById('kpiApprovedVal').textContent = `${decrees.length} leyes en agenda`;
-        document.getElementById('kpiDecreesSub').textContent = `${ministerialDecrees.length} decretos de Gabinete ($0)`;
+        document.getElementById('kpiApprovedVal').textContent = `${decrees.length} leyes en tabla`;
+
+        const promulgatedCount = ministerialDecrees.map(normalizeExecDecree).filter((d) => d.isPromulgated).length;
+        document.getElementById('kpiDecreesSub').textContent = `${promulgatedCount} decretos promulgados`;
 
         document.getElementById('parlViewActiveBtn').className = parlViewMode === 'ACTIVE' ? 'px-3 py-1 rounded-lg text-xs font-bold bg-navy-900 text-white' : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-600';
         document.getElementById('parlViewArchiveBtn').className = parlViewMode === 'ARCHIVE' ? 'px-3 py-1 rounded-lg text-xs font-bold bg-navy-900 text-white' : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-600';
@@ -1781,17 +1890,20 @@
                 ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-red-100 text-red-800">✕ Rechazada (${contra}/${total})</span>`
                 : `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800">⏳ Sala Previa (${favor}/${total})</span>`;
 
-          const sendUrnasBtn = (adminActive && !inUrnas)
-            ? `<button type="button" data-send-urnas="${dec.id}" class="send-urnas-btn mt-1.5 block ml-auto px-2 py-0.5 rounded bg-indigo-700 hover:bg-indigo-800 text-white text-[10px] font-bold">🗳️ Enviar a Urnas</button>`
-            : '';
+          const adminControls = adminActive ? `
+            <div class="mt-1.5 flex items-center justify-end gap-1">
+              ${!inUrnas ? `<button type="button" data-send-urnas="${dec.id}" class="send-urnas-btn px-2 py-0.5 rounded bg-indigo-700 hover:bg-indigo-800 text-white text-[10px] font-bold transition" title="Pasar a Votación Oficial">🗳️ Urnas</button>` : ''}
+              <button type="button" data-del-law="${dec.id}" class="del-law-btn px-2 py-0.5 rounded bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-[10px] font-bold transition" title="Eliminar proyecto del Parlamento">🗑️ Eliminar</button>
+            </div>
+          ` : '';
 
           return `
-            <tr class="hover:bg-slate-50/70">
+            <tr class="hover:bg-slate-50/80 transition">
               <td class="py-3 px-4">
                 <div class="flex flex-wrap items-center gap-1.5">
                   <span class="text-[10px] font-extrabold bg-slate-100 text-navy-700 px-1.5 py-0.5 rounded">${escapeHTML(dec.code)}</span>
                   <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${getFiscalBadgeCls(dec.fiscalBadge)}">${escapeHTML(dec.fiscalBadge || 'DIPRES')}</span>
-                  <button type="button" data-open-modal="${dec.id}" class="open-modal-btn text-[11px] font-bold text-chileRed hover:underline">Ver →</button>
+                  <button type="button" data-open-modal="${dec.id}" class="open-modal-btn text-[11px] font-bold text-chileRed hover:underline">Ver texto →</button>
                 </div>
                 <div class="font-bold text-navy-900 mt-1 text-xs sm:text-sm">${escapeHTML(dec.title)}</div>
                 <div class="text-[11px] text-slate-500 mt-0.5">${escapeHTML(dec.ministry)}</div>
@@ -1799,9 +1911,9 @@
               ${actParties.map((p) => {
                 const st = getVoteStyle(getPartyVote(dec.id, p.id));
                 const ok = canVoteForParty(p.id);
-                return `<td class="py-3 px-1 text-center"><button type="button" data-dec-id="${dec.id}" data-party-id="${p.id}" class="parl-vote-btn w-full py-2 px-1 rounded-xl border text-[11px] font-extrabold ${st.cls} ${ok ? 'ring-2 ring-navy-900 cursor-pointer' : 'opacity-90 cursor-default'}">${st.short}${ok ? ' ✎' : ''}</button></td>`;
+                return `<td class="py-3 px-1 text-center"><button type="button" data-dec-id="${dec.id}" data-party-id="${p.id}" class="parl-vote-btn w-full py-2 px-1 rounded-xl border text-[11px] font-extrabold transition ${st.cls} ${ok ? 'ring-2 ring-navy-900 cursor-pointer hover:scale-[1.02]' : 'opacity-90 cursor-default'}">${st.short}${ok ? ' ✎' : ''}</button></td>`;
               }).join('')}
-              <td class="py-3 px-4 text-right">${resBadge}${sendUrnasBtn}</td>
+              <td class="py-3 px-4 text-right">${resBadge}${adminControls}</td>
             </tr>
           `;
         }).join('');
@@ -1810,9 +1922,12 @@
           const { favor, total } = classifyDecree(dec);
           return `
             <div class="p-4 space-y-2.5">
-              <div class="flex justify-between gap-2">
+              <div class="flex justify-between items-start gap-2">
                 <div><span class="text-[10px] font-extrabold bg-slate-100 px-1.5 py-0.5 rounded">${escapeHTML(dec.code)}</span> <strong class="text-sm text-navy-900 ml-1">${escapeHTML(dec.title)}</strong></div>
-                <span class="text-[11px] font-extrabold text-navy-700 shrink-0">${favor}/${total}</span>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="text-[11px] font-extrabold text-navy-700">${favor}/${total}</span>
+                  ${adminActive ? `<button type="button" data-del-law="${dec.id}" class="del-law-btn px-2 py-0.5 rounded bg-red-50 text-red-700 border border-red-200 text-[10px] font-bold">🗑️</button>` : ''}
+                </div>
               </div>
               <div class="grid grid-cols-4 gap-1.5">
                 ${actParties.map((p) => {
@@ -1845,6 +1960,10 @@
             addAuditEntry(`Envió proyecto ${id} a Votación Oficial (Urnas)`);
             showToast('Proyecto enviado a Votación Oficial (Urnas)');
           });
+        });
+
+        document.querySelectorAll('.del-law-btn').forEach((btn) => {
+          btn.addEventListener('click', () => deleteParliamentLaw(btn.dataset.delLaw));
         });
 
         bindModalButtons();
@@ -1887,7 +2006,7 @@
             const meta = MSG_TYPE_META[m.msgType || 'CHAT'] || MSG_TYPE_META.CHAT;
             const delBtn = canDeleteMsg(m) ? `<button type="button" data-del-msg="${m.id}" class="del-msg-btn text-slate-400 hover:text-red-600 text-xs ml-2" title="Eliminar mensaje">🗑️</button>` : '';
             return `
-              <div class="bg-white rounded-2xl border ${meta.border} p-3 shadow-sm">
+              <div class="bg-white rounded-2xl border ${meta.border} p-3 shadow-2xs">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
                   <div class="flex flex-wrap items-center gap-1.5">
                     <span class="font-extrabold text-xs text-navy-900">${escapeHTML(formatDisplayName(m.author))}</span>
@@ -1942,8 +2061,18 @@
       });
 
       // ==========================================================
-      // MINISTERIOS Y DECRETOS DE GABINETE (25 MINISTERIOS + HACIENDA)
+      // DECRETOS EJECUTIVOS (VOTO MINISTROS -> FIRMA HACIENDA -> FIRMA PRESIDENTE)
       // ==========================================================
+      document.querySelectorAll('.dec-filter-btn').forEach((b) => b.addEventListener('click', () => {
+        execDecFilter = b.dataset.decFilter;
+        document.querySelectorAll('.dec-filter-btn').forEach((x) => {
+          x.className = x.dataset.decFilter === execDecFilter
+            ? 'dec-filter-btn px-2.5 py-1 rounded-lg bg-navy-900 text-white'
+            : 'dec-filter-btn px-2.5 py-1 rounded-lg text-slate-600 hover:text-navy-900';
+        });
+        renderMinisterialDecrees();
+      }));
+
       function populateSelects() {
         const opts = ministries.map((m) => `<option value="${escapeHTML(m.name)}">${m.id}. ${escapeHTML(m.name)}</option>`).join('');
         ['decMinSelect', 'propMinSelect'].forEach((id) => {
@@ -1974,7 +2103,7 @@
         if (!id) { hint.textContent = ''; btn.disabled = true; return; }
         const cd = getMinistryCooldownInfo(id);
         if (cd.available) {
-          hint.textContent = '✓ Cartera disponible para dictar decreto ahora';
+          hint.textContent = '✓ Cartera disponible para presentar decreto';
           hint.className = 'text-[10px] font-bold mt-1 text-emerald-700';
           btn.disabled = false; btn.classList.remove('opacity-50', 'cursor-not-allowed');
         } else {
@@ -2003,6 +2132,7 @@
         const gdp = Number(document.getElementById('directDecGdp').value);
         if (isNaN(gdp) || gdp < 0 || gdp > 0.5) { showToast('El costo debe estar entre 0% y 0,50% del PIB'); return; }
 
+        const isHaciendaUser = isHaciendaMinister(eff) && eff.role === 'MINISTRO';
         const newDec = {
           id: 'mdec-' + Date.now(),
           ministryId: minId,
@@ -2010,7 +2140,11 @@
           title: document.getElementById('directDecTitle').value.trim(),
           gdpCost: gdp,
           fiscalTag: gdp === 0 ? 'Costo $0 · Reasignación Interna' : `${gdp.toFixed(2).replace('.', ',')}% PIB`,
-          haciendaCertified: gdp === 0 || isHaciendaOrAdmin(eff),
+          haciendaSigned: isHaciendaUser,
+          haciendaSignedBy: isHaciendaUser ? eff.name : '',
+          presidentSigned: false,
+          presidentSignedBy: '',
+          status: 'En votación de Gabinete y Firmas',
           cabinetVotes: { [minId]: 'favor' },
           desc: document.getElementById('directDecDesc').value.trim(),
           docUrl: document.getElementById('directDecDocUrl').value.trim(),
@@ -2020,14 +2154,30 @@
           dateStr: new Date().toLocaleString('es-CL', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
         };
         syncToFirebase('ministerialDecrees', [newDec, ...ministerialDecrees]);
-        addAuditEntry(`Dictó decreto de Gabinete (${minObj.name}): ${newDec.title}`);
+        addAuditEntry(`Ingresó decreto ejecutivo a Gabinete (${minObj.name}): ${newDec.title}`);
         e.target.reset();
-        showToast('Decreto publicado en Gabinete y Cuenta Pública Auditable');
+        showToast('Decreto enviado a votación de Ministros y firmas');
       });
 
       function renderMinisterialDecrees() {
-        document.getElementById('signedDecreesCount').textContent = ministerialDecrees.length;
-        const totalGdp = ministerialDecrees.reduce((acc, d) => acc + (Number(d.gdpCost) || 0), 0);
+        const normalizedList = ministerialDecrees.map(normalizeExecDecree);
+        const promulgatedList = normalizedList.filter((d) => d.isPromulgated);
+        const pendingList = normalizedList.filter((d) => !d.isPromulgated);
+
+        document.getElementById('signedDecreesCount').textContent = normalizedList.length;
+        document.getElementById('pendingDecCount').textContent = pendingList.length;
+        document.getElementById('promulgatedDecCount').textContent = promulgatedList.length;
+
+        const navPendingBadge = document.getElementById('pendingExecBadge');
+        if (pendingList.length > 0) {
+          navPendingBadge.textContent = `${pendingList.length} pend.`;
+          navPendingBadge.classList.remove('hidden');
+        } else {
+          navPendingBadge.classList.add('hidden');
+        }
+
+        // Solo los decretos promulgados impactan la Cuenta Pública
+        const totalGdp = promulgatedList.reduce((acc, d) => acc + (Number(d.gdpCost) || 0), 0);
         const projectedDebt = 46.7 + totalGdp;
         const margin = Math.max(0, 48.5 - projectedDebt);
 
@@ -2038,93 +2188,201 @@
         document.getElementById('gdpRemainingText').textContent = `Margen al gatillo (48,5%): ${margin.toFixed(2).replace('.', ',')} pp disponibles`;
 
         const eff = getEffectiveUser();
+        const adminActive = isRealAdmin();
         const myMins = getUserMinistries(eff);
-        const canCertify = isHaciendaOrAdmin(eff);
+        const canVoteCabinet = !eff?.isPreview && eff?.role === 'MINISTRO' && myMins.length > 0;
+        const canSignHacienda = isHaciendaMinister(eff);
+        const namedMinCount = Math.max(1, ministries.filter((m) => m.minister && m.minister.toLowerCase() !== 'sin nombrar').length);
 
-        const renderCard = (d, compact = false) => {
-          const votesObj = d.cabinetVotes && typeof d.cabinetVotes === 'object' ? d.cabinetVotes : {};
-          const favorCount = Object.values(votesObj).filter((v) => v === 'favor').length;
-          const certBadge = d.haciendaCertified
-            ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">✓ Cert. Hacienda</span>`
-            : `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold">⏳ Pend. Hacienda</span>`;
+        const listToRender = execDecFilter === 'PENDING' ? pendingList : (execDecFilter === 'PROMULGATED' ? promulgatedList : normalizedList);
+
+        const renderCompactCard = (d) => {
+          const costBadge = Number(d.gdpCost) === 0
+            ? `<span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[10px] font-extrabold">Costo $0 · Reasignación</span>`
+            : `<span class="px-2 py-0.5 rounded bg-navy-900 text-amber-300 text-[10px] font-extrabold">${Number(d.gdpCost).toFixed(2).replace('.', ',')}% PIB</span>`;
+          return `
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-emerald-200/80 flex flex-col justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+                  <span class="text-[10px] font-extrabold text-navy-700">${escapeHTML(d.ministryName)}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">👑 Promulgado</span>
+                </div>
+                <div class="text-xs font-extrabold text-navy-900">${escapeHTML(d.title)}</div>
+                <p class="text-[11px] text-slate-600 mt-1 line-clamp-2">${escapeHTML(d.desc)}</p>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-slate-200/70 text-[10px]">
+                ${costBadge}
+                <span class="font-bold text-emerald-800">✓ Hacienda + Presidencia</span>
+              </div>
+            </div>
+          `;
+        };
+
+        document.getElementById('cuentaDecreesFeed').innerHTML = !promulgatedList.length
+          ? `<div class="md:col-span-3 p-4 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center text-xs text-slate-500">Aún no hay decretos promulgados con firma presidencial.</div>`
+          : promulgatedList.slice(0, 6).map(renderCompactCard).join('');
+
+        const listContainer = document.getElementById('ministerialDecreesList');
+        if (!listToRender.length) {
+          listContainer.innerHTML = `<div class="lg:col-span-2 bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center text-xs text-slate-500">No hay decretos en esta categoría.</div>`;
+          return;
+        }
+
+        listContainer.innerHTML = listToRender.map((d) => {
           const costBadge = Number(d.gdpCost) === 0
             ? `<span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[10px] font-extrabold">Costo $0 · Reasignación</span>`
             : `<span class="px-2 py-0.5 rounded bg-navy-900 text-amber-300 text-[10px] font-extrabold">${Number(d.gdpCost).toFixed(2).replace('.', ',')}% PIB</span>`;
 
-          if (compact) {
-            return `
-              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-2">
-                <div>
-                  <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
-                    <span class="text-[10px] font-extrabold text-navy-700">${escapeHTML(d.ministryName)}</span>
-                    ${certBadge}
-                  </div>
-                  <div class="text-xs font-extrabold text-navy-900">${escapeHTML(d.title)}</div>
-                  <p class="text-[11px] text-slate-600 mt-1 line-clamp-2">${escapeHTML(d.desc)}</p>
-                </div>
-                <div class="flex items-center justify-between pt-2 border-t border-slate-200/70 text-[10px]">
-                  ${costBadge}
-                  <span class="font-bold text-slate-500">Gabinete: ${favorCount}/25</span>
-                </div>
+          const statusBanner = d.isPromulgated
+            ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">👑 Decreto Ejecutivo Vigente</span>`
+            : `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">⏳ En Trámite Ejecutivo</span>`;
+
+          // Voto actual de las carteras del usuario
+          const myCurrentVote = myMins.length ? (d.votes[myMins[0].id] || '') : '';
+
+          // Stepper visual de 4 etapas
+          const stepperHTML = `
+            <div class="grid grid-cols-4 gap-1.5 my-3 text-[10px]">
+              <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+                <div class="font-extrabold">1. Ingreso</div>
+                <div class="truncate text-emerald-700">✓ Listo</div>
               </div>
-            `;
-          }
+              <div class="p-2 rounded-xl ${d.favor > d.contra ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-slate-50 border-slate-200 text-slate-700'}">
+                <div class="font-extrabold">2. Gabinete</div>
+                <div class="font-bold">✓${d.favor} · ✕${d.contra}</div>
+              </div>
+              <div class="p-2 rounded-xl ${d.haciendaSigned ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-amber-50 border-amber-200 text-amber-900'}">
+                <div class="font-extrabold">3. Hacienda</div>
+                <div class="font-bold">${d.haciendaSigned ? '✓ Firmado' : '⏳ Pendiente'}</div>
+              </div>
+              <div class="p-2 rounded-xl ${d.isPromulgated ? 'bg-navy-900 text-amber-300 border border-navy-900' : 'bg-amber-50 border-amber-200 text-amber-900'}">
+                <div class="font-extrabold">4. Presidente</div>
+                <div class="font-bold">${d.isPromulgated ? '👑 Firmado' : '⏳ Pendiente'}</div>
+              </div>
+            </div>
+          `;
 
-          const voteBtn = (!eff?.isPreview && myMins.length > 0)
-            ? `<button type="button" data-cab-vote="${d.id}" class="cab-vote-btn px-2.5 py-1 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-[10px] font-bold">🗳️ Respaldar (${favorCount}/25)</button>`
-            : `<span class="text-[10px] font-bold text-slate-500">Gabinete: ${favorCount}/25</span>`;
+          // Controles de votación ministerial (cuando el decreto aún no está promulgado)
+          const cabinetVoteControls = (!d.isPromulgated && canVoteCabinet) ? `
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-navy-900">🗳️ Tu voto ministerial:</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-cab-id="${d.id}" data-cab-val="favor" class="cab-vote-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition ${myCurrentVote === 'favor' ? 'bg-emerald-600 text-white shadow-2xs' : 'bg-white border border-slate-300 text-emerald-800 hover:bg-emerald-50'}">✓ Aprobar</button>
+                <button type="button" data-cab-id="${d.id}" data-cab-val="contra" class="cab-vote-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition ${myCurrentVote === 'contra' ? 'bg-red-600 text-white shadow-2xs' : 'bg-white border border-slate-300 text-red-700 hover:bg-red-50'}">✕ Rechazar</button>
+                <button type="button" data-cab-id="${d.id}" data-cab-val="abstencion" class="cab-vote-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition ${myCurrentVote === 'abstencion' ? 'bg-amber-500 text-white shadow-2xs' : 'bg-white border border-slate-300 text-amber-800 hover:bg-amber-50'}">• Abst.</button>
+              </div>
+            </div>
+          ` : '';
 
-          const certBtn = (canCertify && !d.haciendaCertified)
-            ? `<button type="button" data-cert-hac="${d.id}" class="cert-hac-btn px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[10px] font-bold">✓ Certificar Hacienda</button>`
+          // Botón Firma de Hacienda
+          const haciendaBtn = (!d.haciendaSigned && canSignHacienda)
+            ? `<button type="button" data-sign-hac="${d.id}" class="sign-hac-btn px-3 py-1.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-[11px] font-extrabold shadow-2xs transition">🖋️ Firmar Hacienda</button>`
             : '';
 
-          const docBtn = d.docUrl ? `<button type="button" data-doc-url="${escapeHTML(d.docUrl)}" data-doc-title="${escapeHTML(d.title)}" data-doc-tag="${escapeHTML(d.docTag || '📄 Doc')}" class="open-doc-btn px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[10px] font-bold">${escapeHTML(d.docTag || '📄 Ver Doc')}</button>` : '';
+          // Botón Firma Presidencial (Promulgación Ejecutiva)
+          const presidentBtn = (!d.isPromulgated && adminActive)
+            ? `<button type="button" data-sign-pres="${d.id}" class="sign-pres-btn px-3.5 py-1.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-amber-300 text-[11px] font-extrabold shadow-sm transition">👑 Firmar y Promulgar Decreto</button>`
+            : '';
+
+          const deleteBtn = adminActive
+            ? `<button type="button" data-del-mdec="${d.id}" class="del-mdec-btn px-2.5 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-[11px] font-bold transition" title="Eliminar decreto">🗑️</button>`
+            : '';
+
+          const docBtn = d.docUrl ? `<button type="button" data-doc-url="${escapeHTML(d.docUrl)}" data-doc-title="${escapeHTML(d.title)}" data-doc-tag="${escapeHTML(d.docTag || '📄 Doc')}" class="open-doc-btn px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-[10px] font-bold">${escapeHTML(d.docTag || '📄 Ver Doc')}</button>` : '';
 
           return `
-            <article class="bg-white rounded-2xl border border-emerald-200 p-4 shadow-sm flex flex-col justify-between">
+            <article class="bg-white rounded-2xl border-2 ${d.isPromulgated ? 'border-emerald-200/90' : 'border-amber-300/80'} p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
               <div>
                 <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
                   <span class="text-[11px] font-extrabold text-navy-800">🏛️ ${escapeHTML(d.ministryName)}</span>
-                  <div class="flex items-center gap-1">${certBadge}${costBadge}</div>
+                  <div class="flex items-center gap-1.5">${statusBanner}${costBadge}</div>
                 </div>
-                <h4 class="text-sm font-extrabold text-navy-900">${escapeHTML(d.title)}</h4>
-                <p class="text-xs text-slate-600 mt-1">${escapeHTML(d.desc)}</p>
+                <h4 class="text-sm sm:text-base font-extrabold text-navy-900">${escapeHTML(d.title)}</h4>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">${escapeHTML(d.desc)}</p>
+                ${stepperHTML}
+                ${cabinetVoteControls}
               </div>
+
               <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px]">
                 <span class="text-slate-500">Por <strong>${escapeHTML(d.signedBy)}</strong> · ${escapeHTML(d.dateStr)}</span>
-                <div class="flex items-center gap-1.5">${docBtn}${certBtn}${voteBtn}</div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${docBtn}
+                  ${haciendaBtn}
+                  ${presidentBtn}
+                  ${deleteBtn}
+                </div>
               </div>
             </article>
           `;
-        };
+        }).join('');
 
-        document.getElementById('ministerialDecreesList').innerHTML = ministerialDecrees.map((d) => renderCard(d, false)).join('');
-        document.getElementById('cuentaDecreesFeed').innerHTML = ministerialDecrees.slice(0, 6).map((d) => renderCard(d, true)).join('');
-
+        // Eventos votación ministros
         document.querySelectorAll('.cab-vote-btn').forEach((b) => b.addEventListener('click', () => {
-          const id = b.dataset.cabVote;
+          const id = b.dataset.cabId;
+          const val = b.dataset.cabVal;
           const updated = ministerialDecrees.map((d) => {
             if (d.id !== id) return d;
             const nextVotes = { ...(d.cabinetVotes || {}) };
-            myMins.forEach((m) => { nextVotes[m.id] = 'favor'; });
+            myMins.forEach((m) => { nextVotes[m.id] = val; });
             return { ...d, cabinetVotes: nextVotes };
           });
           syncToFirebase('ministerialDecrees', updated);
-          showToast('Voto ministerial registrado en Gabinete');
+          showToast(`Voto ministerial registrado: ${val === 'favor' ? 'Aprobar' : val === 'contra' ? 'Rechazar' : 'Abstención'}`);
         }));
 
-        document.querySelectorAll('.cert-hac-btn').forEach((b) => b.addEventListener('click', () => {
-          const id = b.dataset.certHac;
-          const updated = ministerialDecrees.map((d) => d.id === id ? { ...d, haciendaCertified: true } : d);
+        // Evento Firma de Hacienda
+        document.querySelectorAll('.sign-hac-btn').forEach((b) => b.addEventListener('click', () => {
+          const id = b.dataset.signHac;
+          const effNow = getEffectiveUser();
+          const updated = ministerialDecrees.map((d) => d.id === id ? {
+            ...d,
+            haciendaSigned: true,
+            haciendaCertified: true,
+            haciendaSignedBy: effNow ? effNow.name : 'Hacienda'
+          } : d);
           syncToFirebase('ministerialDecrees', updated);
-          addAuditEntry(`Certificó fiscalmente decreto ${id} (Hacienda)`);
-          showToast('Certificación fiscal de Hacienda otorgada');
+          addAuditEntry(`Firmó certificación de Hacienda en decreto ${id}`);
+          showToast('🖋️ Firma de Hacienda estampada');
+        }));
+
+        // Evento Firma Presidencial (Promulgación Ejecutiva)
+        document.querySelectorAll('.sign-pres-btn').forEach((b) => b.addEventListener('click', () => {
+          if (!isRealAdmin()) return;
+          const id = b.dataset.signPres;
+          const target = normalizeExecDecree(ministerialDecrees.find((d) => d.id === id) || {});
+          if (!target.haciendaSigned) {
+            if (!confirm('Aún falta la firma del Ministro de Hacienda. ¿Deseas firmar y promulgar el decreto directamente como Presidente?')) return;
+          }
+          const updated = ministerialDecrees.map((d) => d.id === id ? {
+            ...d,
+            haciendaSigned: true,
+            haciendaCertified: true,
+            presidentSigned: true,
+            presidentSignedBy: `${realUser.name} (Presidente)`,
+            status: 'Promulgado (Vigente)',
+            timestamp: Date.now()
+          } : d);
+          syncToFirebase('ministerialDecrees', updated);
+          addAuditEntry(`Firmó y promulgó Decreto Ejecutivo: ${target.title}`);
+          showToast('👑 Decreto firmado y promulgado en Cuenta Pública');
+        }));
+
+        // Evento Eliminar Decreto (Solo Presidente)
+        document.querySelectorAll('.del-mdec-btn').forEach((b) => b.addEventListener('click', () => {
+          if (!isRealAdmin()) return;
+          const id = b.dataset.delMdec;
+          const target = ministerialDecrees.find((d) => d.id === id);
+          if (!target) return;
+          if (!confirm(`¿Eliminar el decreto "${target.title}"?`)) return;
+          syncToFirebase('ministerialDecrees', ministerialDecrees.filter((d) => d.id !== id));
+          addAuditEntry(`Eliminó decreto ejecutivo: ${target.title}`);
+          showToast('Decreto eliminado');
         }));
 
         bindDocButtons();
       }
 
-      // Banco de Propuestas
+      // Banco de Anteproyectos y Propuestas
       document.getElementById('propGdpSlider').addEventListener('input', (e) => {
         const v = Number(e.target.value) || 0;
         document.getElementById('propGdpSliderVal').textContent = `${v.toFixed(2).replace('.', ',')}%`;
@@ -2146,28 +2404,70 @@
           date: new Date().toLocaleDateString('es-CL', { day: '2-digit', month: 'short' })
         };
         syncToFirebase('proposedDecrees', [prop, ...proposedDecrees]);
-        e.target.reset(); showToast('Propuesta enviada al banco');
+        e.target.reset(); showToast('Anteproyecto enviado a revisión del Presidente');
       });
 
       function renderProposedDecrees() {
         document.getElementById('proposedCount').textContent = proposedDecrees.length;
+        const adminActive = isRealAdmin();
+        const eff = getEffectiveUser();
         const box = document.getElementById('proposedDecreesList');
         box.innerHTML = !proposedDecrees.length
-          ? `<div class="md:col-span-2 bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center text-xs text-slate-500">Aún no hay propuestas adicionales en el banco.</div>`
-          : proposedDecrees.map((p) => `
-            <article class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-              <div class="flex justify-between items-center gap-2 mb-1">
-                <span class="text-[10px] font-extrabold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">${escapeHTML(p.ministry)}</span>
-                <span class="text-[10px] font-extrabold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">${escapeHTML(p.status)}</span>
-              </div>
-              <h4 class="text-sm font-extrabold text-navy-900">${escapeHTML(p.title)}</h4>
-              <p class="text-xs text-slate-600 mt-1">${escapeHTML(p.justification)}</p>
-              <div class="mt-2.5 pt-2 border-t border-slate-100 flex justify-between text-[11px] text-slate-500">
-                <span>Costo: <strong>${Number(p.gdp).toFixed(2).replace('.', ',')}% PIB</strong></span>
-                <span>Por ${escapeHTML(p.author)} · ${escapeHTML(p.date)}</span>
-              </div>
-            </article>
-          `).join('');
+          ? `<div class="md:col-span-2 bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center text-xs text-slate-500">Aún no hay anteproyectos de ley enviados por los Ministerios.</div>`
+          : proposedDecrees.map((p) => {
+            const canDel = adminActive || (eff && !eff.isPreview && normName(eff.name) === normName(p.author));
+            return `
+              <article class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm flex flex-col justify-between">
+                <div>
+                  <div class="flex justify-between items-center gap-2 mb-1.5">
+                    <span class="text-[10px] font-extrabold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">${escapeHTML(p.ministry)}</span>
+                    <span class="text-[10px] font-extrabold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">${escapeHTML(p.status)}</span>
+                  </div>
+                  <h4 class="text-sm font-extrabold text-navy-900">${escapeHTML(p.title)}</h4>
+                  <p class="text-xs text-slate-600 mt-1">${escapeHTML(p.justification)}</p>
+                </div>
+                <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap justify-between items-center gap-2 text-[11px] text-slate-500">
+                  <span>Por <strong>${escapeHTML(p.author)}</strong> · ${escapeHTML(p.date)}</span>
+                  <div class="flex items-center gap-1.5">
+                    ${adminActive ? `<button type="button" data-promote-prop="${p.id}" class="promote-prop-btn px-2.5 py-1 rounded-lg bg-navy-900 hover:bg-navy-800 text-amber-300 text-[10px] font-extrabold transition">📜 Elevar a Ley en Parlamento</button>` : ''}
+                    ${canDel ? `<button type="button" data-del-prop="${p.id}" class="del-prop-btn px-2 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-[10px] font-bold">🗑️</button>` : ''}
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('');
+
+        // Solo el Presidente eleva un anteproyecto a Proyecto de Ley en el Parlamento
+        document.querySelectorAll('.promote-prop-btn').forEach((b) => b.addEventListener('click', () => {
+          if (!isRealAdmin()) return;
+          const id = b.dataset.promoteProp;
+          const prop = proposedDecrees.find((x) => x.id === id);
+          if (!prop) return;
+          const nextNum = String(decrees.length + 1).padStart(2, '0');
+          const newLaw = {
+            id: 'ley-' + Date.now(),
+            code: `LEY-${nextNum}`,
+            ministry: prop.ministry,
+            fiscalBadge: Number(prop.gdp) === 0 ? 'Costo Cero / Reasignación' : 'Certificado Hacienda / DIPRES',
+            date: 'Año 1 · Sem. 1',
+            title: prop.title,
+            impact: `Iniciativa ministerial (${prop.ministry}) · Costo est. ${Number(prop.gdp).toFixed(2).replace('.', ',')}% PIB`,
+            fullText: prop.justification,
+            status: 'En Sala Previa (Debate Bancadas)',
+            author: `${realUser.name} (Presidencia)`,
+            sponsors: ['FPCH']
+          };
+          syncToFirebase('decrees', [newLaw, ...decrees]);
+          syncToFirebase('proposedDecrees', proposedDecrees.filter((x) => x.id !== id));
+          addAuditEntry(`Elevó anteproyecto de ${prop.ministry} al Parlamento como ${newLaw.code}`);
+          showToast(`📜 ${newLaw.code} enviado al Parlamento`);
+        }));
+
+        document.querySelectorAll('.del-prop-btn').forEach((b) => b.addEventListener('click', () => {
+          const id = b.dataset.delProp;
+          syncToFirebase('proposedDecrees', proposedDecrees.filter((x) => x.id !== id));
+          showToast('Propuesta eliminada');
+        }));
       }
 
       // Render 25 Ministerios (sin tocar tus datos manuales)
@@ -2221,7 +2521,7 @@
           const docBtn = m.docUrl ? `<button type="button" data-doc-url="${escapeHTML(m.docUrl)}" data-doc-title="Plan ${escapeHTML(m.name)}" data-doc-tag="📄 Plan" class="open-doc-btn px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[10px] font-bold">📄 Plan</button>` : '';
 
           return `
-            <article class="bg-white rounded-2xl border ${isNamed ? 'border-slate-200' : 'border-dashed border-amber-300 bg-amber-50/20'} p-4 shadow-sm flex flex-col justify-between">
+            <article class="bg-white rounded-2xl border ${isNamed ? 'border-slate-200/90' : 'border-dashed border-amber-300 bg-amber-50/20'} p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-1.5">
                   <span class="px-2 py-0.5 rounded bg-slate-100 text-[10px] font-bold text-slate-600">${escapeHTML(meta.area)}</span>
@@ -2307,11 +2607,13 @@
       ['minFilterSelect', 'minAreaFilter'].forEach((id) => document.getElementById(id).addEventListener('change', renderMinistries));
       document.getElementById('minSearchInput').addEventListener('input', renderMinistries);
 
-      // Proyectos de Ley
+      // Envío de Proyectos de Ley al Parlamento (EXCLUSIVO PRESIDENTE)
       document.getElementById('publishDecreeForm').addEventListener('submit', (e) => {
         e.preventDefault();
-        const eff = getEffectiveUser();
-        if (!eff || eff.isPreview) return;
+        if (!isRealAdmin()) {
+          showToast('Solo el Presidente puede enviar Proyectos de Ley al Parlamento');
+          return;
+        }
         const sponsors = Array.from(document.querySelectorAll('input[name="decSponsor"]:checked')).map((el) => el.value);
         const newDec = {
           id: 'dec-' + Date.now(),
@@ -2325,22 +2627,23 @@
           docUrl: document.getElementById('decDocUrlInput').value.trim(),
           docTag: document.getElementById('decDocTagInput').value,
           status: document.getElementById('decStatusInput').value,
-          author: eff.name,
+          author: `${realUser.name} (Presidencia)`,
           sponsors: sponsors.length ? sponsors : ['FPCH']
         };
         syncToFirebase('decrees', [newDec, ...decrees]);
-        addAuditEntry(`Ingresó proyecto a Sala Previa: ${newDec.code}`);
-        e.target.reset(); showToast(`Proyecto ${newDec.code} publicado`);
+        addAuditEntry(`Envió Proyecto de Ley al Parlamento: ${newDec.code}`);
+        e.target.reset(); showToast(`Proyecto ${newDec.code} enviado al Parlamento`);
       });
 
       function renderDecrees() {
         const q = (document.getElementById('decreeSearchInput').value || '').toLowerCase();
         const filtered = decrees.filter((d) => !q || `${d.code} ${d.title} ${d.ministry}`.toLowerCase().includes(q));
+        const adminActive = isRealAdmin();
         const grid = document.getElementById('decreesGrid');
         grid.innerHTML = !filtered.length
           ? `<div class="md:col-span-2 bg-white rounded-2xl border border-dashed border-slate-300 p-6 text-center text-xs text-slate-500">Sin proyectos en esta vista.</div>`
           : filtered.map((d) => `
-            <article class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between">
+            <article class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm flex flex-col justify-between">
               <div>
                 <div class="flex justify-between gap-2 mb-1">
                   <span class="text-[11px] font-extrabold text-navy-700">${escapeHTML(d.code)} · ${escapeHTML(d.ministry)}</span>
@@ -2350,11 +2653,16 @@
                 <p class="text-xs text-slate-600 mt-1">${escapeHTML(d.impact)}</p>
               </div>
               <div class="mt-3 pt-2 border-t border-slate-100 flex justify-between items-center text-xs">
-                <span class="text-slate-400">Por ${escapeHTML(d.author)}</span>
-                <button type="button" data-open-modal="${d.id}" class="open-modal-btn font-bold text-navy-700 hover:underline">Ver texto →</button>
+                <span class="text-slate-400">Enviado por ${escapeHTML(d.author)}</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-open-modal="${d.id}" class="open-modal-btn font-bold text-navy-700 hover:underline">Ver texto →</button>
+                  ${adminActive ? `<button type="button" data-del-law-sub="${d.id}" class="del-law-sub-btn px-2 py-0.5 rounded bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-[10px] font-bold">🗑️ Eliminar</button>` : ''}
+                </div>
               </div>
             </article>
           `).join('');
+
+        document.querySelectorAll('.del-law-sub-btn').forEach((b) => b.addEventListener('click', () => deleteParliamentLaw(b.dataset.delLawSub)));
         bindModalButtons();
       }
       document.getElementById('decreeSearchInput').addEventListener('input', renderDecrees);
@@ -2381,7 +2689,7 @@
       function renderKPIs() {
         const adminActive = isRealAdmin();
         document.getElementById('kpiGrid').innerHTML = kpis.map((item, idx) => `
-          <article class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between">
+          <article class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-1.5">
                 <span class="text-[11px] font-extrabold uppercase text-slate-500">${item.icon} ${escapeHTML(item.label)}</span>
@@ -2513,15 +2821,16 @@
       }
 
       document.getElementById('downloadMinutesBtn').addEventListener('click', () => {
+        const promulgated = ministerialDecrees.map(normalizeExecDecree).filter((d) => d.isPromulgated);
         const lines = [
           'ACTA OFICIAL · GOBIERNO DE CHILE · AÑO 1 / SEMANA 1',
           `Portal: https://portal-cuenta-publica-chile.vercel.app/`,
           `Fecha: ${new Date().toLocaleString('es-CL')}`,
           '',
-          'DECRETOS DE GABINETE (COSTO $0 / REASIGNACIÓN INTERNA):',
-          ...ministerialDecrees.map((d) => `- ${d.ministryName}: ${d.title} (${d.haciendaCertified ? 'Certificado Hacienda' : 'Pendiente'})`),
+          'DECRETOS EJECUTIVOS PROMULGADOS (FIRMA HACIENDA + FIRMA PRESIDENCIA):',
+          ...promulgated.map((d) => `- ${d.ministryName}: ${d.title} (Vigente)`),
           '',
-          'AGENDA LEGISLATIVA EN SALA PREVIA:',
+          'AGENDA LEGISLATIVA EN PARLAMENTO:',
           ...decrees.map((d) => `- [${d.code}] ${d.title} (${d.status})`)
         ];
         const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
@@ -2576,12 +2885,12 @@
       }
 
       function renderCriticalPending() {
-        const vacants = ministries.filter((m) => !m.minister || m.minister.toLowerCase() === 'sin nombrar').length;
+        const pendingExec = ministerialDecrees.map(normalizeExecDecree).filter((d) => !d.isPromulgated).length;
         const surveyOk = isValidGoogleFormUrl(gFormConfig.url);
         const cards = [
           { ok: sessionOpen, title: sessionOpen ? 'Sesión Abierta' : 'Sesión en Espera', btn: sessionOpen ? 'Cerrar' : 'Abrir ahora', act: 'SESSION' },
-          { ok: ministerialDecrees.length >= 3, title: `${ministerialDecrees.length} Decretos Gabinete`, btn: 'Ver Decretos', act: 'DECREES' },
-          { ok: vacants === 0, title: `${vacants} Carteras Vacantes`, btn: 'Gestionar', act: 'VACANTS' },
+          { ok: pendingExec === 0, title: pendingExec === 0 ? 'Decretos al Día' : `${pendingExec} Decreto(s) por Firmar`, btn: 'Ir a Firmas', act: 'EXEC' },
+          { ok: proposedDecrees.length === 0, title: `${proposedDecrees.length} Anteproyecto(s) en Revisión`, btn: 'Revisar Leyes', act: 'PROPS' },
           { ok: surveyOk, title: surveyOk ? 'Encuesta Activa' : 'Encuesta Pendiente', btn: 'Configurar', act: 'SURVEY' }
         ];
         document.getElementById('criticalPendingGrid').innerHTML = cards.map((c) => `
@@ -2594,8 +2903,8 @@
           const a = b.dataset.pa;
           if (a === 'SESSION') document.getElementById('toggleSessionBtn').click();
           else if (a === 'SURVEY') document.getElementById('gFormUrlInput').focus();
-          else if (a === 'VACANTS') { document.getElementById('minFilterSelect').value = 'VACANT'; renderMinistries(); switchMinSub('gabinete'); switchTab('ministerios'); }
-          else if (a === 'DECREES') { switchMinSub('firmados'); switchTab('ministerios'); }
+          else if (a === 'EXEC') { switchMinSub('firmados'); switchTab('ministerios'); }
+          else if (a === 'PROPS') { switchMinSub('propuestas'); switchTab('ministerios'); }
         }));
       }
 
