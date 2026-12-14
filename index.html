@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portal Oficial de Parlamento, Ministerios y Cuenta Pública · Chile</title>
-  <meta name="description" content="Portal en vivo del Parlamento de 7 partidos e Independientes, 25 Ministerios de Chile, publicación de decretos, debate parlamentario en tiempo real y Cuenta Pública." />
+  <meta name="description" content="Portal en vivo del Parlamento de 7 partidos, 25 Ministerios de Chile, publicación de decretos, debate parlamentario en tiempo real y Cuenta Pública." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -55,7 +55,7 @@
           ● Conectando...
         </span>
         <span class="hidden sm:inline text-white/30">|</span>
-        <span class="hidden sm:inline">🏛️ 7 Partidos + Independientes · 25 Ministerios</span>
+        <span class="hidden sm:inline">🏛️ 7 Partidos · 25 Ministerios</span>
       </div>
     </div>
   </div>
@@ -116,132 +116,14 @@
         <button type="button" data-tab="sesiones" class="nav-tab tab-inactive px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
           📅 Sesiones y Acreditación
         </button>
+        <button id="navPresidenciaBtn" type="button" data-tab="presidencia" class="hidden nav-tab tab-inactive px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition border border-amber-300 bg-amber-50 text-amber-900">
+          👑 Presidencia
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- 3. PANEL PRESIDENCIAL (Solo visible al iniciar sesión como PRESIDENTE) -->
-  <section id="presidentPanel" class="hidden bg-amber-50 border-b border-amber-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5">
-          <span class="px-2.5 py-1 rounded-lg bg-navy-900 text-amber-300 text-xs font-extrabold uppercase">👑 Presidencia</span>
-          <h2 class="text-base sm:text-lg font-extrabold text-navy-900">Centro de Mando · Sesiones, Gabinete y Acreditación</h2>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="toggleSessionBtn" type="button"
-            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
-            Abrir Sesión Parlamentaria
-          </button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <!-- Nombrar o actualizar Ministro -->
-        <form id="assignMinisterForm" class="bg-white rounded-2xl border border-amber-200 p-4 shadow-sm space-y-2.5">
-          <h3 class="text-xs font-extrabold text-navy-900 uppercase tracking-wider">🏢 Nombrar / Actualizar Ministro (25 Carteras)</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <select id="assignMinId" required class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-navy-900"></select>
-            <input id="assignMinName" type="text" required placeholder="Nombre o 'Sin nombrar'"
-              class="px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-navy-900" />
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <select id="assignMinParty" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-navy-900">
-              <option value="IND">Independiente / Por definir</option>
-              <option value="FPCH">🦅 FPCH</option>
-              <option value="PP">🛡️ PP</option>
-              <option value="PLC">⚖️ PLC</option>
-              <option value="USAL">🤝 USAL</option>
-              <option value="CA">⭐ CA</option>
-              <option value="PNC">🏛️ PNC</option>
-              <option value="REP">🔴 REP</option>
-            </select>
-            <button type="submit" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition">
-              Guardar nombramiento en vivo
-            </button>
-          </div>
-        </form>
-
-        <!-- Acreditar Representante de Partido / Independientes -->
-        <form id="assignRepForm" class="bg-white rounded-2xl border border-amber-200 p-4 shadow-sm space-y-2.5">
-          <h3 class="text-xs font-extrabold text-navy-900 uppercase tracking-wider">🔑 Acreditar Representante Parlamentario</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <select id="assignRepParty" required class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-navy-900">
-              <option value="FPCH">🦅 FPCH</option>
-              <option value="PP">🛡️ PP</option>
-              <option value="PLC">⚖️ PLC</option>
-              <option value="USAL">🤝 USAL</option>
-              <option value="CA">⭐ CA</option>
-              <option value="PNC">🏛️ PNC</option>
-              <option value="REP">🔴 REP</option>
-              <option value="IND">🌐 IND (Independientes)</option>
-            </select>
-            <input id="assignRepName" type="text" required placeholder="Ej: Zorro Almeida (o Por acreditar)"
-              class="px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-navy-900" />
-          </div>
-          <button type="submit" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition">
-            Registrar representante oficial
-          </button>
-        </form>
-
-        <!-- Nueva Reunión / Sesión -->
-        <form id="newMeetingForm" class="bg-white rounded-2xl border border-amber-200 p-4 shadow-sm space-y-2.5">
-          <h3 class="text-xs font-extrabold text-navy-900 uppercase tracking-wider">📅 Convocar e Iniciar Sesión Parlamentaria</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <input id="meetTitle" type="text" required placeholder="Ej: Sesión Inaugural N° 1"
-              class="px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-navy-900" />
-            <input id="meetDate" type="text" required placeholder="Ej: Lunes 14 Dic · 20:00 hrs"
-              class="px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-navy-900" />
-          </div>
-          <input id="meetAgenda" type="text" required placeholder="Tabla de decretos y temas a votar..."
-            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-navy-900" />
-          <button type="submit" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition">
-            + Publicar y Abrir Votación
-          </button>
-        </form>
-
-        <!-- Google Forms -->
-        <form id="googleFormConfig" class="bg-white rounded-2xl border border-amber-200 p-4 shadow-sm space-y-2.5">
-          <h3 class="text-xs font-extrabold text-navy-900 uppercase tracking-wider">📊 Google Forms (Cuenta Pública)</h3>
-          <input id="gFormUrlInput" type="url" required placeholder="https://docs.google.com/forms/d/e/... o https://forms.gle/..."
-            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-navy-900" />
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-[11px] font-bold text-slate-500 mb-0.5">% Aprobación</label>
-              <input id="gFormApprovalInput" type="number" min="0" max="100" required
-                class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-navy-900" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-500 mb-0.5">Total votos</label>
-              <input id="gFormVotesInput" type="number" min="0" required
-                class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-navy-900" />
-            </div>
-          </div>
-          <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">
-            Guardar cómputo diario
-          </button>
-        </form>
-      </div>
-
-      <!-- Zona Avanzada / Destructiva aislada -->
-      <details class="bg-white/80 rounded-2xl border border-red-200/80 p-3.5">
-        <summary class="text-xs font-extrabold text-red-800 cursor-pointer select-none">
-          ⚙️ Configuración Avanzada · Reinicio de Base de Datos
-        </summary>
-        <div class="mt-3 pt-3 border-t border-red-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <p class="text-[11px] text-slate-600">
-            Borra decretos de prueba, votos, historial de chat, sesiones y lista de conectados para iniciar limpio. Los 25 ministerios y nombramientos se conservan. Exige escribir <strong>CONFIRMAR</strong>.
-          </p>
-          <button id="resetPortalBtn" type="button"
-            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-700 text-white shadow-sm transition shrink-0">
-            🧹 Limpiar base para inicio oficial
-          </button>
-        </div>
-      </details>
-    </div>
-  </section>
-
-  <!-- 4. CONTENIDO PRINCIPAL -->
+  <!-- 3. CONTENIDO PRINCIPAL -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
 
     <!-- TARJETAS DE RESUMEN EJECUTIVO -->
@@ -249,13 +131,13 @@
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
         <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Estado de Sesión</div>
         <div id="kpiSessionVal" class="mt-1 text-base sm:text-lg font-extrabold text-amber-700">⏳ En espera</div>
-        <div class="text-[11px] text-slate-500 mt-0.5">Quórum: 5 de 8 bancadas</div>
+        <div class="text-[11px] text-slate-500 mt-0.5">Quórum: 4 de 7 partidos</div>
       </div>
 
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
         <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Decretos en Tabla</div>
         <div id="kpiApprovedVal" class="mt-1 text-base sm:text-lg font-extrabold text-navy-900">0 publicados</div>
-        <div class="text-[11px] text-slate-500 mt-0.5">7 partidos + Independientes</div>
+        <div class="text-[11px] text-slate-500 mt-0.5">7 partidos con derecho a voto</div>
       </div>
 
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
@@ -267,11 +149,11 @@
       <div class="bg-navy-900 text-white rounded-2xl p-4 shadow-sm flex flex-col justify-between">
         <div class="flex items-center justify-between">
           <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Cuenta Pública</span>
-          <span id="kpiGformVal" class="text-base sm:text-lg font-extrabold text-emerald-400">—</span>
+          <span id="kpiGformVal" class="text-base sm:text-lg font-extrabold text-emerald-400">Sin datos</span>
         </div>
-        <a id="kpiGformLink" href="https://docs.google.com/forms/" target="_blank" rel="noopener noreferrer"
-          class="mt-2 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-chileRed hover:bg-red-700 text-white text-xs font-bold transition">
-          🗳️ Google Forms
+        <a id="kpiGformLink" href="#cuenta"
+          class="mt-2 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-600 text-white text-xs font-bold transition">
+          ⏳ Encuesta pendiente
         </a>
       </div>
     </section>
@@ -282,9 +164,9 @@
     <section id="tab-parlamento" class="tab-panel space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
         <div>
-          <h2 class="text-lg sm:text-xl font-extrabold text-navy-900">Parlamento Oficial (7 Partidos + Independientes)</h2>
+          <h2 class="text-lg sm:text-xl font-extrabold text-navy-900">Parlamento Oficial (7 Partidos)</h2>
           <p class="text-xs sm:text-sm text-slate-500">
-            Cada partido e independientes elige a su representante acreditado para recibir su contraseña y votar en vivo.
+            Cada uno de los 7 partidos elige a su representante acreditado para recibir su contraseña y votar en vivo.
           </p>
         </div>
         <div id="parlLockNotice" class="px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900 shrink-0">
@@ -293,7 +175,7 @@
       </div>
 
       <!-- Bancadas y sus Representantes Acreditados -->
-      <div id="partiesSummary" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5"></div>
+      <div id="partiesSummary" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5"></div>
 
       <!-- MATRIZ DE VOTACIÓN NOMINAL -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
@@ -303,32 +185,35 @@
             <p class="text-xs text-slate-500">Los decretos publicados por los ministerios aparecen aquí automáticamente para votación en vivo.</p>
           </div>
           <div class="flex items-center gap-2">
-            <span class="text-xs font-semibold text-slate-500">Quórum: 5/8</span>
+            <span class="text-xs font-semibold text-slate-500">Quórum: 4/7</span>
             <button type="button" data-jump="ministerios" class="jump-btn px-3 py-1.5 rounded-lg bg-navy-900 text-white text-xs font-bold hover:bg-navy-800 transition">
               + Ir a Ministerios / Publicar
             </button>
           </div>
         </div>
 
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse min-w-[980px]">
+        <!-- Vista Escritorio (Tabla Compacta) -->
+        <div class="hidden md:block overflow-x-auto">
+          <table class="w-full text-left border-collapse">
             <thead>
               <tr class="border-b border-slate-200 bg-slate-50 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-                <th class="py-3 px-4 w-[24%]">Decreto / Ministerio</th>
-                <th class="py-3 px-1.5 text-center">🦅 FPCH</th>
-                <th class="py-3 px-1.5 text-center">🛡️ PP</th>
-                <th class="py-3 px-1.5 text-center">⚖️ PLC</th>
-                <th class="py-3 px-1.5 text-center">🤝 USAL</th>
-                <th class="py-3 px-1.5 text-center">⭐ CA</th>
-                <th class="py-3 px-1.5 text-center">🏛️ PNC</th>
-                <th class="py-3 px-1.5 text-center">🔴 REP</th>
-                <th class="py-3 px-1.5 text-center">🌐 IND</th>
+                <th class="py-3 px-4 w-[28%]">Decreto / Ministerio</th>
+                <th class="py-3 px-1 text-center" title="Futuro por Chile">🦅 FPCH</th>
+                <th class="py-3 px-1 text-center" title="Partido Popular">🛡️ PP</th>
+                <th class="py-3 px-1 text-center" title="Partido Liberal Conservador">⚖️ PLC</th>
+                <th class="py-3 px-1 text-center" title="Unión Social y Libertad">🤝 USAL</th>
+                <th class="py-3 px-1 text-center" title="Chile Avanza">⭐ CA</th>
+                <th class="py-3 px-1 text-center" title="Partido Nacional Ciudadano">🏛️ PNC</th>
+                <th class="py-3 px-1 text-center" title="Partido Republicano">🔴 REP</th>
                 <th class="py-3 px-4 text-right">Resultado</th>
               </tr>
             </thead>
             <tbody id="parliamentMatrixBody" class="divide-y divide-slate-200 text-sm"></tbody>
           </table>
         </div>
+
+        <!-- Vista Móvil (Tarjetas Verticales) -->
+        <div id="parliamentMobileCards" class="md:hidden divide-y divide-slate-200"></div>
       </div>
 
       <!-- VISTA PREVIA DEL DEBATE EN VIVO + SESIÓN -->
@@ -370,7 +255,7 @@
         <div>
           <h2 class="text-lg sm:text-xl font-extrabold text-navy-900">💬 Sala de Debate Parlamentario en Vivo</h2>
           <p class="text-xs sm:text-sm text-slate-500">
-            Espacio oficial donde los representantes de los 7 partidos, independientes, ministros y Presidencia discuten cada proyecto en tiempo real.
+            Espacio oficial donde los representantes de los 7 partidos, ministros y Presidencia discuten cada proyecto en tiempo real.
           </p>
         </div>
         <div class="flex items-center gap-2">
@@ -382,13 +267,11 @@
       </div>
 
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
-        <!-- Feed de mensajes -->
         <div id="chatMessagesContainer" class="p-5 space-y-3 h-[440px] overflow-y-auto bg-slate-50/60"></div>
 
-        <!-- Formulario para escribir (solo acreditados) -->
         <div class="p-4 border-t border-slate-200 bg-white">
           <div id="chatLockedBanner" class="flex flex-col sm:flex-row items-center justify-between gap-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
-            <span class="font-semibold">🔒 Solo representantes acreditados (partidos, independientes, ministros o Presidencia) pueden intervenir en el debate.</span>
+            <span class="font-semibold">🔒 Solo representantes acreditados (7 partidos, ministros o Presidencia) pueden intervenir en el debate.</span>
             <button type="button" id="chatOpenAuthBtn" class="px-3.5 py-1.5 rounded-lg bg-navy-900 text-white font-bold shrink-0">
               Ingresar con clave
             </button>
@@ -420,7 +303,6 @@
          PESTAÑA 3: 25 MINISTERIOS Y PUBLICACIÓN DE DECRETOS
          ========================================================== -->
     <section id="tab-ministerios" class="tab-panel hidden space-y-6">
-      <!-- Panel de Publicación de Decretos (Visible a Presidente y Ministros) -->
       <div id="publishDecreeBox" class="hidden bg-white rounded-2xl border-2 border-navy-900/20 p-5 shadow-sm space-y-4">
         <div class="flex items-center justify-between">
           <div>
@@ -470,7 +352,7 @@
           </div>
 
           <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1.5">Partidos / Independientes Patrocinantes o Firmantes</label>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1.5">Partidos Patrocinantes o Firmantes</label>
             <div id="decSponsorsCheckboxes" class="flex flex-wrap gap-2"></div>
           </div>
 
@@ -572,17 +454,17 @@
           <div>
             <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">🗳️ Aprobación Ciudadana</span>
             <div class="mt-2 flex items-baseline justify-between">
-              <span id="gFormApprovalDisplay" class="text-3xl font-extrabold">—</span>
+              <span id="gFormApprovalDisplay" class="text-3xl font-extrabold">Sin datos</span>
               <span id="gFormVotesDisplay" class="text-xs font-bold text-emerald-300">0 votos auditados</span>
             </div>
             <div class="w-full h-2 rounded-full bg-white/20 overflow-hidden mt-2.5">
               <div id="gFormBar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 0%"></div>
             </div>
-            <p class="text-[11px] text-slate-300 mt-2.5">Votación abierta vía Google Forms. Se actualiza diariamente tras el inicio de gobierno.</p>
+            <p class="text-[11px] text-slate-300 mt-2.5">Votación abierta vía Google Forms. Se habilita al cargar el enlace oficial de la encuesta.</p>
           </div>
-          <a id="googleFormCta" href="https://docs.google.com/forms/" target="_blank" rel="noopener noreferrer"
-            class="mt-4 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-chileRed hover:bg-red-700 text-white text-xs font-bold transition">
-            Abrir Encuesta Google Forms ↗
+          <a id="googleFormCta" href="#cuenta"
+            class="mt-4 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-600 text-white text-xs font-bold transition">
+            Encuesta aún no habilitada
           </a>
         </div>
       </div>
@@ -595,7 +477,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
         <div>
           <h2 class="text-lg sm:text-xl font-extrabold text-navy-900">Sesiones Oficiales y Acreditación de Bancadas</h2>
-          <p class="text-xs sm:text-sm text-slate-500">Registro de sesiones convocadas, representantes designados por cada partido y asistencia en vivo.</p>
+          <p class="text-xs sm:text-sm text-slate-500">Registro de sesiones convocadas, representantes designados por los 7 partidos y asistencia en vivo.</p>
         </div>
         <span id="sessionStatusPill" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-800 self-start sm:self-auto">
           ⏳ Programada / En espera
@@ -606,7 +488,7 @@
         <div id="meetingsList" class="lg:col-span-8 space-y-3"></div>
         <div class="lg:col-span-4 space-y-4">
           <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-navy-900 mb-3">🔑 Representantes por Bancada</h3>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-navy-900 mb-3">🔑 Representantes por Partido (7)</h3>
             <div id="repsList" class="space-y-2 text-xs"></div>
           </div>
           <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
@@ -617,12 +499,172 @@
       </div>
     </section>
 
+    <!-- ==========================================================
+         PESTAÑA 6: CENTRO DE MANDO PRESIDENCIAL (EXCLUSIVA)
+         ========================================================== -->
+    <section id="tab-presidencia" class="tab-panel hidden space-y-6">
+      <div class="bg-amber-50 rounded-2xl border border-amber-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-1 rounded-lg bg-navy-900 text-amber-300 text-xs font-extrabold uppercase">👑 Presidencia</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-navy-900">Centro de Mando · Sesiones, Gabinete y Acreditación</h2>
+            <p class="text-xs text-slate-600">Panel exclusivo de administración en tiempo real.</p>
+          </div>
+        </div>
+        <button id="toggleSessionBtn" type="button"
+          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+          Abrir Sesión Parlamentaria
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Nombrar o actualizar Ministro con buscador y filtro -->
+        <form id="assignMinisterForm" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <h3 class="text-xs font-extrabold text-navy-900 uppercase tracking-wider">🏢 Nombrar / Actualizar Ministro (25 Carteras)</h3>
+          <div class="flex gap-2">
+            <input id="assignMinSearch" type="search" placeholder="Filtrar ministerio o titular..."
+              class="flex-1 px-3 py-1.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-navy-900" />
+            <select id="assignMinFilter" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs bg-slate-50 font-semibold">
+              <option value="ALL">Todos</option>
+              <option value="VACANT">Vacantes</option>
+              <option value="NAMED">Nombrados</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <select id="assignMinId" required class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-navy-900"></select>
+            <input id="assignMinName" type="text" required placeholder="Nombre o 'Sin nombrar'"
+              class="px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-navy-900" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <select id="assignMinParty" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-navy-900">
+              <option value="IND">Independiente / Por definir</option>
+              <option value="FPCH">🦅 FPCH</option>
+              <option value="PP">🛡️ PP</option>
+              <option value="PLC">⚖️ PLC</option>
+              <option value="USAL">🤝 USAL</option>
+              <option value="CA">⭐ CA</option>
+              <option value="PNC">🏛️ PNC</option>
+              <option value="REP">🔴 REP</option>
+            </select>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition">
+              Guardar nombramiento en vivo
+            </button>
+          </div>
+        </form>
+
+        <!-- Acreditar Representante de Partido (7 partidos, valida que no sea Ministro) -->
+        <form id="assignRepForm" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <h3 class="text-xs font-extrabold text-navy-900 uppercase tracking-wider">🔑 Acreditar Representante Parlamentario</h3>
+          <p class="text-[11px] text-slate-500">Un Ministro en ejercicio no puede ser simultáneamente representante de bancada.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <select id="assignRepParty" required class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-navy-900">
+              <option value="FPCH">🦅 FPCH</option>
+              <option value="PP">🛡️ PP</option>
+              <option value="PLC">⚖️ PLC</option>
+              <option value="USAL">🤝 USAL</option>
+              <option value="CA">⭐ CA</option>
+              <option value="PNC">🏛️ PNC</option>
+              <option value="REP">🔴 REP</option>
+            </select>
+            <input id="assignRepName" type="text" required placeholder="Nombre del representante (o Por acreditar)"
+              class="px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-navy-900" />
+          </div>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition">
+            Registrar representante oficial
+          </button>
+        </form>
+
+        <!-- Nueva Reunión / Sesión -->
+        <form id="newMeetingForm" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5">
+          <h3 class="text-xs font-extrabold text-navy-900 uppercase tracking-wider">📅 Convocar e Iniciar Sesión Parlamentaria</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input id="meetTitle" type="text" required placeholder="Ej: Instalación del Parlamento de 7 Partidos"
+              class="px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-navy-900" />
+            <input id="meetDate" type="text" required placeholder="Ej: Lunes 14 Dic · 20:00 hrs"
+              class="px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-navy-900" />
+          </div>
+          <input id="meetAgenda" type="text" required placeholder="Tabla de decretos y temas a votar..."
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-navy-900" />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition">
+            + Publicar y Abrir Votación
+          </button>
+        </form>
+
+        <!-- Google Forms -->
+        <form id="googleFormConfig" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5">
+          <h3 class="text-xs font-extrabold text-navy-900 uppercase tracking-wider">📊 Google Forms (Cuenta Pública)</h3>
+          <input id="gFormUrlInput" type="url" required placeholder="https://docs.google.com/forms/d/e/... o https://forms.gle/..."
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-navy-900" />
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-500 mb-0.5">% Aprobación</label>
+              <input id="gFormApprovalInput" type="number" min="0" max="100" required
+                class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-navy-900" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-500 mb-0.5">Total votos</label>
+              <input id="gFormVotesInput" type="number" min="0" required
+                class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-navy-900" />
+            </div>
+          </div>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">
+            Guardar cómputo diario
+          </button>
+        </form>
+      </div>
+
+      <!-- Configuración Avanzada: Gestión de Claves y Reinicio de Base de Datos -->
+      <details class="bg-white rounded-2xl border border-red-200 p-5 shadow-sm space-y-4">
+        <summary class="text-xs font-extrabold text-red-800 cursor-pointer select-none">
+          ⚙️ Configuración Avanzada · Revocar Claves y Reinicio de Base de Datos
+        </summary>
+
+        <!-- Revocar / Regenerar Contraseña -->
+        <form id="rotateKeyForm" class="mt-4 pt-4 border-t border-slate-200 space-y-2.5">
+          <h4 class="text-xs font-extrabold text-navy-900 uppercase">🔐 Revocar / Regenerar Contraseña de Acceso</h4>
+          <p class="text-[11px] text-slate-500">Al cambiar a un representante o ministro, genera una nueva clave aquí. La clave anterior deja de funcionar en vivo de inmediato.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <select id="rotateKeyRole" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+              <option value="FPCH">🦅 FPCH</option>
+              <option value="PP">🛡️ PP</option>
+              <option value="PLC">⚖️ PLC</option>
+              <option value="USAL">🤝 USAL</option>
+              <option value="CA">⭐ CA</option>
+              <option value="PNC">🏛️ PNC</option>
+              <option value="REP">🔴 REP</option>
+              <option value="MINISTRO">🏛️ MINISTRO</option>
+              <option value="PRESIDENTE">👑 PRESIDENTE</option>
+            </select>
+            <input id="rotateKeyNewPass" type="text" required minlength="6" placeholder="Nueva contraseña (mín. 6 caracteres)"
+              class="px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-navy-900" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition">
+              Revocar y Guardar Nueva Clave
+            </button>
+          </div>
+        </form>
+
+        <!-- Reinicio destructivo -->
+        <div class="pt-4 border-t border-red-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h4 class="text-xs font-extrabold text-red-800 uppercase">🧹 Limpiar Base para Inicio Oficial</h4>
+            <p class="text-[11px] text-slate-600 mt-0.5">
+              Borra decretos de prueba, votos, chat, sesiones, usuarios conectados y restablece representantes a "Por acreditar" (los 25 ministerios y nombramientos se conservan). Exige escribir <strong>CONFIRMAR</strong>.
+            </p>
+          </div>
+          <button id="resetPortalBtn" type="button"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-700 text-white shadow-sm transition shrink-0">
+            Limpiar base de datos
+          </button>
+        </div>
+      </details>
+    </section>
+
   </main>
 
   <footer class="mt-10 bg-navy-950 text-slate-400 text-xs py-6 px-4 border-t border-white/10">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
-      <span class="text-white font-semibold">Gran Coalición por Chile · Portal Oficial del Parlamento y 25 Ministerios 🦅🇨🇱</span>
-      <span>Acceso criptográfico (SHA-256) · Sincronización en tiempo real</span>
+      <span class="text-white font-semibold">Gran Coalición por Chile · Portal Oficial del Parlamento (7 Partidos) y 25 Ministerios 🦅🇨🇱</span>
+      <span>Verificación SHA-256 · Sincronización en tiempo real</span>
     </div>
   </footer>
 
@@ -631,7 +673,7 @@
     <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
       <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
         <div>
-          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Acceso Criptográfico</span>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Acceso Acreditado</span>
           <h4 class="text-base font-extrabold">Ingreso Oficial</h4>
         </div>
         <button id="closeAuthBtn" type="button" class="p-2 rounded-xl text-slate-300 hover:bg-white/10">✕</button>
@@ -645,7 +687,7 @@
         </div>
 
         <div>
-          <label for="authRole" class="block text-xs font-bold uppercase text-slate-700 mb-1">Rol o Bancada</label>
+          <label for="authRole" class="block text-xs font-bold uppercase text-slate-700 mb-1">Rol o Partido</label>
           <select id="authRole" required
             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy-900">
             <option value="PRESIDENTE">👑 Presidente (Control Total + FPCH)</option>
@@ -657,7 +699,6 @@
             <option value="CA">⭐ Representante CA</option>
             <option value="PNC">🏛️ Representante PNC</option>
             <option value="REP">🔴 Representante REP (Republicanos)</option>
-            <option value="IND">🌐 Representante Independientes (IND)</option>
           </select>
         </div>
 
@@ -726,9 +767,9 @@
       'use strict';
 
       // ==========================================================
-      // VERIFICACIÓN CRIPTOGRÁFICA (SHA-256 CON SALT POR ROL)
+      // VERIFICACIÓN SHA-256 CON SALT (ACTUALIZABLE EN VIVO)
       // ==========================================================
-      const ACCESS_HASHES = {
+      const DEFAULT_ACCESS_HASHES = {
         "PRESIDENTE": { "salt": "860c00350a77680ad552f48d", "hash": "70440e6c835cf504a5249e20f7013ebb545fb00cfc2ed79ec2c84616b10e69de" },
         "FPCH":       { "salt": "ae6a380ef84f2f2f38792a9e", "hash": "7381b22d7e103b119c08a8695e8adeee44419a2ded351f2f8c74241b3d420848" },
         "PP":         { "salt": "dfba5ca91613cc0a1b580bc0", "hash": "993c84454cb85755569aa5140a08d79dcaf8e63799bc2d19c3f3f0597e1ee518" },
@@ -737,16 +778,21 @@
         "CA":         { "salt": "047209d72789a68c23189558", "hash": "40548f46e0a7eebb7be6054e583c53091617233a5678acffbda17b80299e660b" },
         "PNC":        { "salt": "b33e570b588f6603fc508ff0", "hash": "4eb2e3f72a903ccc67d8ca4da051d961ccf246a4b11df0e8e7be9a60b806b36f" },
         "REP":        { "salt": "cc908c82a30cb0abb3290c43", "hash": "6e0a26be65d2642406fe5a3aac18df1d72f960c3cfcd77c339b58e62142f2a52" },
-        "IND":        { "salt": "03ca611b56e481f12809306c", "hash": "5803a1ea015a968078bbe0d9f69bd3bf8e887b68358dc320299d0c4c3585e939" },
         "MINISTRO":   { "salt": "9cc26727c532c4aae1b8df41", "hash": "2b7287954baefdb8946c57f5c2c788855a44f95db9535d9c6440b9a0a1646a67" }
       };
 
-      async function verifyPassword(role, plainPassword) {
-        const entry = ACCESS_HASHES[role];
-        if (!entry) return false;
-        const data = new TextEncoder().encode(`${entry.salt}:${role}:${plainPassword}`);
+      let accessHashes = { ...DEFAULT_ACCESS_HASHES };
+
+      async function sha256Hex(str) {
+        const data = new TextEncoder().encode(str);
         const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-        const hashHex = Array.from(new Uint8Array(hashBuffer)).map((b) => b.toString(16).padStart(2, '0')).join('');
+        return Array.from(new Uint8Array(hashBuffer)).map((b) => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      async function verifyPassword(role, plainPassword) {
+        const entry = accessHashes[role];
+        if (!entry) return false;
+        const hashHex = await sha256Hex(`${entry.salt}:${role}:${plainPassword}`);
         return hashHex === entry.hash;
       }
 
@@ -757,8 +803,7 @@
         { id: 'USAL', name: 'USAL', fullName: 'Unión Social y Libertad', icon: '🤝', badge: 'bg-emerald-100 text-emerald-800' },
         { id: 'CA', name: 'CA', fullName: 'Chile Avanza', icon: '⭐', badge: 'bg-yellow-100 text-yellow-900' },
         { id: 'PNC', name: 'PNC', fullName: 'Partido Nacional Ciudadano', icon: '🏛️', badge: 'bg-indigo-100 text-indigo-800' },
-        { id: 'REP', name: 'REP', fullName: 'Partido Republicano', icon: '🔴', badge: 'bg-red-100 text-red-800' },
-        { id: 'IND', name: 'IND', fullName: 'Independientes', icon: '🌐', badge: 'bg-slate-200 text-slate-800' }
+        { id: 'REP', name: 'REP', fullName: 'Partido Republicano', icon: '🔴', badge: 'bg-red-100 text-red-800' }
       ];
 
       const DEFAULT_MINISTRIES = [
@@ -767,7 +812,7 @@
         { id: 3, name: 'Relaciones Exteriores', minister: 'Costero 81', party: 'PLC', obligation: 'Diplomacia comercial con metas verificables de exportación e inversión extranjera y coordinación consular.', fiscal: 'Eficiencia / Sin viajes vacíos' },
         { id: 4, name: 'Defensa Nacional', minister: 'Ciudadano Kramer', party: 'IND', obligation: 'Resguardo soberano, vigilancia tecnológica de fronteras e infraestructura crítica y apoyo logístico frente a catástrofes.', fiscal: 'Reasignación tecnológica' },
         { id: 5, name: 'Hacienda', minister: 'Sin nombrar', party: 'IND', obligation: 'Convergencia del déficit bajo 1,0%, Regla Dual (alerta 48,5% con cláusula CFA), Base Cero Focalizado y bloque UAF-SII-Aduanas.', fiscal: 'Ahorro fiscal neto' },
-        { id: 6, name: 'Secretaría General de la Presidencia', minister: 'Victor manuel', party: 'PP', obligation: 'Tramitación urgente de la Ley Corta Fiscal, acuerdos legislativos transversales y reforma de Cuenta Pública.', fiscal: 'Costo fiscal cero' },
+        { id: 6, name: 'Secretaría General de la Presidencia', minister: 'Víctor Manuel', party: 'PP', obligation: 'Tramitación urgente de la Ley Corta Fiscal, acuerdos legislativos transversales y reforma de Cuenta Pública.', fiscal: 'Costo fiscal cero' },
         { id: 7, name: 'Secretaría General de Gobierno (Vocería)', minister: 'Sin nombrar', party: 'IND', obligation: 'Comunicación transparente con cifras oficiales, vocería ante polémicas y coordinación de consultas ciudadanas.', fiscal: 'Ahorro administrativo' },
         { id: 8, name: 'Economía, Fomento y Turismo', minister: 'Nitro', party: 'IND', obligation: 'Ventanilla Única digital PyME con plazos vinculantes, depreciación instantánea 24 meses y garantías FOGAPE.', fiscal: 'Pro-inversión / Sin deuda' },
         { id: 9, name: 'Desarrollo Social y Familia', minister: 'Sin nombrar', party: 'IND', obligation: 'Fusión de programas duplicados mal evaluados por DIPRES, protección de la infancia y resguardo íntegro de la PGU.', fiscal: 'Base Cero Focalizado' },
@@ -777,7 +822,7 @@
         { id: 13, name: 'Obras Públicas', minister: 'Sin nombrar', party: 'IND', obligation: 'Destrabe de concesiones judicializadas, conectividad vial regional y obras hidráulicas/embalses vía APP.', fiscal: 'Inversión concesionada' },
         { id: 14, name: 'Salud', minister: 'El Chungungo Portaliano', party: 'IND', obligation: 'Uso extendido de pabellones públicos (tardes y sábados), transparencia de listas de espera y convenios privados auditados.', fiscal: 'Eficiencia / Reasignación' },
         { id: 15, name: 'Vivienda y Urbanismo', minister: 'Zorro Almeida', party: 'PP', obligation: 'Rescate operativo de obras (pago ágil y reajuste polinómico para frenar quiebras) y soluciones habitacionales.', fiscal: 'Tope presupuestario estricto' },
-        { id: 16, name: 'Agricultura', minister: 'Raul Ugarte', party: 'USAL', obligation: 'Tecnificación de riego frente a sequía, apoyo a pequeños y medianos productores y apertura exportadora.', fiscal: 'Cofinanciamiento productivo' },
+        { id: 16, name: 'Agricultura', minister: 'Raúl Ugarte', party: 'USAL', obligation: 'Tecnificación de riego frente a sequía, apoyo a pequeños y medianos productores y apertura exportadora.', fiscal: 'Cofinanciamiento productivo' },
         { id: 17, name: 'Minería', minister: 'Alexander', party: 'IND', obligation: 'Certeza jurídica en permisos con diálogo territorial temprano y atracción de inversión en cobre y litio.', fiscal: 'Mayor recaudación' },
         { id: 18, name: 'Transportes y Telecomunicaciones', minister: 'Sin nombrar', party: 'IND', obligation: 'Conectividad rural, transporte regional eficiente, combate frontal a la evasión tarifaria y fibra/5G por concesión.', fiscal: 'Alianzas y control evasión' },
         { id: 19, name: 'Bienes Nacionales', minister: 'Sin nombrar', party: 'IND', obligation: 'Catastro público transparente de terrenos fiscales, regularización expedita de títulos y habilitación habitacional.', fiscal: 'Autofinanciado / Gestión' },
@@ -791,7 +836,7 @@
 
       const DEFAULT_REPS = {
         FPCH: 'Por acreditar', PP: 'Por acreditar', PLC: 'Por acreditar', USAL: 'Por acreditar',
-        CA: 'Por acreditar', PNC: 'Por acreditar', REP: 'Por acreditar', IND: 'Por acreditar'
+        CA: 'Por acreditar', PNC: 'Por acreditar', REP: 'Por acreditar'
       };
 
       const KPI_DATA = [
@@ -803,10 +848,12 @@
         { label: 'Homicidios / Pobreza', valueY2: '5,1 / 17,1%', statusY2: 'Base oficial', badgeY2: 'bg-emerald-100 text-emerald-800', goalY3: 'Consolidar Seguridad', descY2: 'Base entregada al cierre del Año 2.', descY3: 'Mesa Operativa Semanal y Corredores Productivos.', icon: '📊' }
       ];
 
-      const STORAGE_KEYS = { USER: 'gc_auth_user_v4' };
+      const STORAGE_KEYS = { USER: 'gc_auth_user_v5' };
       const loadJSON = (k, fb) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch { return fb; } };
       const saveJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
       const escapeHTML = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const normName = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').toLowerCase().trim();
+
       const getPartyBadgeColor = (p) => ({
         PRESIDENTE: 'bg-navy-900 text-amber-300',
         MINISTRO: 'bg-teal-100 text-teal-800',
@@ -830,10 +877,10 @@
         toastTimer = setTimeout(() => {
           t.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
           t.classList.remove('translate-y-0', 'opacity-100');
-        }, 2600);
+        }, 2800);
       }
 
-      // Estado limpio inicial
+      // Estado inicial limpio
       let currentUser = loadJSON(STORAGE_KEYS.USER, null);
       let sessionOpen = false;
       let decrees = [];
@@ -872,10 +919,15 @@
           return;
         }
 
+        if (data.accessHashes && typeof data.accessHashes === 'object') {
+          accessHashes = { ...DEFAULT_ACCESS_HASHES, ...data.accessHashes };
+        }
         sessionOpen = typeof data.sessionOpen === 'boolean' ? data.sessionOpen : false;
         decrees = Array.isArray(data.decrees) ? data.decrees : [];
         ministries = Array.isArray(data.ministries) && data.ministries.length === 25 ? data.ministries : JSON.parse(JSON.stringify(DEFAULT_MINISTRIES));
-        representatives = data.representatives && typeof data.representatives === 'object' ? { ...DEFAULT_REPS, ...data.representatives } : { ...DEFAULT_REPS };
+        representatives = data.representatives && typeof data.representatives === 'object'
+          ? Object.fromEntries(PARTIES.map((p) => [p.id, data.representatives[p.id] || 'Por acreditar']))
+          : { ...DEFAULT_REPS };
         meetings = Array.isArray(data.meetings) ? data.meetings : [];
         attendance = Array.isArray(data.attendance) ? data.attendance : [];
         parliamentVotesState = data.parliamentVotes && typeof data.parliamentVotes === 'object' ? data.parliamentVotes : {};
@@ -898,7 +950,12 @@
       // ==========================================================
       // PESTAÑAS
       // ==========================================================
+      let activeTab = 'parlamento';
       function switchTab(tabName) {
+        if (tabName === 'presidencia' && (!currentUser || currentUser.role !== 'PRESIDENTE')) {
+          tabName = 'parlamento';
+        }
+        activeTab = tabName;
         document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
         const target = document.getElementById(`tab-${tabName}`);
         if (target) target.classList.remove('hidden');
@@ -941,7 +998,7 @@
         const openAuthBtn = document.getElementById('openAuthBtn');
         const logoutBtn = document.getElementById('logoutBtn');
         const userBadgeText = document.getElementById('userBadgeText');
-        const presidentPanel = document.getElementById('presidentPanel');
+        const navPresidenciaBtn = document.getElementById('navPresidenciaBtn');
         const publishDecreeBox = document.getElementById('publishDecreeBox');
         const parlLockNotice = document.getElementById('parlLockNotice');
         const chatLockedBanner = document.getElementById('chatLockedBanner');
@@ -961,15 +1018,17 @@
           publishDecreeBox.classList.toggle('hidden', !canPublish);
 
           if (currentUser.role === 'PRESIDENTE') {
-            presidentPanel.classList.remove('hidden');
-            parlLockNotice.textContent = '👑 Presidencia activa · Control total y voto FPCH';
+            navPresidenciaBtn.classList.remove('hidden');
+            parlLockNotice.textContent = '👑 Presidencia activa · Control en pestaña 👑 Presidencia y voto FPCH';
             parlLockNotice.className = 'px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900 shrink-0';
           } else if (currentUser.role === 'MINISTRO') {
-            presidentPanel.classList.add('hidden');
+            navPresidenciaBtn.classList.add('hidden');
+            if (activeTab === 'presidencia') switchTab('parlamento');
             parlLockNotice.textContent = `🏛️ Ministro acreditado (${currentUser.ministry || 'Gabinete'}) · Puedes publicar decretos y debatir`;
             parlLockNotice.className = 'px-3.5 py-2 rounded-xl bg-teal-50 border border-teal-200 text-xs font-bold text-teal-900 shrink-0';
           } else {
-            presidentPanel.classList.add('hidden');
+            navPresidenciaBtn.classList.add('hidden');
+            if (activeTab === 'presidencia') switchTab('parlamento');
             parlLockNotice.textContent = `🔓 Bancada ${currentUser.role} acreditada · Vota en tu columna y participa en el debate`;
             parlLockNotice.className = 'px-3.5 py-2 rounded-xl bg-blue-50 border border-blue-200 text-xs font-bold text-blue-900 shrink-0';
           }
@@ -977,7 +1036,8 @@
           userBadgeText.textContent = 'Ciudadano · Solo lectura';
           openAuthBtn.classList.remove('hidden');
           logoutBtn.classList.add('hidden');
-          presidentPanel.classList.add('hidden');
+          navPresidenciaBtn.classList.add('hidden');
+          if (activeTab === 'presidencia') switchTab('parlamento');
           publishDecreeBox.classList.add('hidden');
           chatLockedBanner.classList.remove('hidden');
           chatForm.classList.add('hidden');
@@ -1050,9 +1110,10 @@
         saveJSON(STORAGE_KEYS.USER, currentUser);
 
         const now = new Date().toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
-        const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
         const roleTag = ministry ? `${role} · ${ministry}` : role;
-        attendance = attendance.filter((a) => norm(a.name) !== norm(name));
+        const nName = normName(name);
+        // Evitar sesiones duplicadas por nombre normalizado o mismo rol exclusivo
+        attendance = attendance.filter((a) => normName(a.name) !== nName && (role === 'MINISTRO' || a.role !== roleTag));
         attendance.unshift({ name, role: roleTag, time: `Hoy ${now}` });
         attendance = attendance.slice(0, 20);
         syncToFirebase('attendance', attendance);
@@ -1078,9 +1139,27 @@
         showToast(sessionOpen ? 'Sesión Parlamentaria ABIERTA' : 'Sesión Parlamentaria CERRADA');
       });
 
+      document.getElementById('rotateKeyForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!currentUser || currentUser.role !== 'PRESIDENTE') return;
+        const role = document.getElementById('rotateKeyRole').value;
+        const newPass = document.getElementById('rotateKeyNewPass').value.trim();
+        if (newPass.length < 6) return;
+
+        const saltBytes = new Uint8Array(12);
+        crypto.getRandomValues(saltBytes);
+        const salt = Array.from(saltBytes).map((b) => b.toString(16).padStart(2, '0')).join('');
+        const hash = await sha256Hex(`${salt}:${role}:${newPass}`);
+
+        const nextHashes = { ...accessHashes, [role]: { salt, hash } };
+        syncToFirebase('accessHashes', nextHashes);
+        document.getElementById('rotateKeyNewPass').value = '';
+        showToast(`Clave de ${role} revocada y actualizada en vivo`);
+      });
+
       document.getElementById('resetPortalBtn').addEventListener('click', () => {
         if (!currentUser || currentUser.role !== 'PRESIDENTE') return;
-        const typed = prompt('ACCIÓN DESTRUCTIVA: Se borrarán decretos, votos, chat, sesiones y usuarios conectados de prueba (los 25 ministerios se conservan).\n\nEscribe CONFIRMAR en mayúsculas para continuar:');
+        const typed = prompt('ACCIÓN DESTRUCTIVA: Se borrarán decretos, votos, chat, sesiones, usuarios conectados y representantes (los 25 ministerios se conservan).\n\nEscribe CONFIRMAR en mayúsculas para continuar:');
         if (typed !== 'CONFIRMAR') {
           showToast('Reinicio cancelado (no se escribió CONFIRMAR)');
           return;
@@ -1091,12 +1170,13 @@
         syncToFirebase('chat', []);
         syncToFirebase('meetings', []);
         syncToFirebase('attendance', []);
+        syncToFirebase('representatives', { ...DEFAULT_REPS });
         syncToFirebase('gFormConfig', { url: isValidGoogleFormUrl(gFormConfig.url) ? gFormConfig.url : '', approval: 0, votes: 0 });
         showToast('Base limpiada por completo y lista para inicio oficial');
       });
 
       // ==========================================================
-      // PARLAMENTO (8 BANCADAS, QUÓRUM 5/8, INICIO LIMPIO)
+      // PARLAMENTO (7 PARTIDOS, QUÓRUM 4/7, RESPONSIVE)
       // ==========================================================
       function getPartyVote(decreeId, partyId) {
         return (parliamentVotesState[decreeId] && parliamentVotesState[decreeId][partyId]) || 'pendiente';
@@ -1131,41 +1211,46 @@
         }).join('');
 
         const tbody = document.getElementById('parliamentMatrixBody');
+        const mobileWrap = document.getElementById('parliamentMobileCards');
+
         if (decrees.length === 0) {
           const emptyTitle = sessionOpen
             ? 'Sesión abierta · Sin decretos en tabla todavía'
             : 'Sesión programada · En espera de apertura oficial';
           const emptyDesc = sessionOpen
-            ? 'La sesión parlamentaria está activa. En cuanto un ministerio o Presidencia publique un decreto, aparecerá aquí automáticamente para votación nominal de las 8 bancadas.'
-            : 'La sesión aún no inicia. Cuando Presidencia abra la sesión y los ministerios publiquen decretos, aparecerán aquí en vivo para los 7 partidos e independientes.';
-          tbody.innerHTML = `
-            <tr>
-              <td colspan="10" class="py-12 px-6 text-center">
-                <div class="text-2xl mb-2">${sessionOpen ? '🟢' : '⏳'}</div>
-                <div class="text-sm font-extrabold text-navy-900">${emptyTitle}</div>
-                <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">${emptyDesc}</p>
-              </td>
-            </tr>
+            ? 'La sesión parlamentaria está activa. En cuanto un ministerio o Presidencia publique un decreto, aparecerá aquí automáticamente para votación nominal de los 7 partidos.'
+            : 'La sesión aún no inicia. Cuando Presidencia abra la sesión y los ministerios publiquen decretos, aparecerán aquí en vivo para los 7 partidos.';
+          const emptyBlock = `
+            <div class="py-12 px-6 text-center">
+              <div class="text-2xl mb-2">${sessionOpen ? '🟢' : '⏳'}</div>
+              <div class="text-sm font-extrabold text-navy-900">${emptyTitle}</div>
+              <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">${emptyDesc}</p>
+            </div>
           `;
+          tbody.innerHTML = `<tr><td colspan="9">${emptyBlock}</td></tr>`;
+          mobileWrap.innerHTML = emptyBlock;
           document.getElementById('kpiApprovedVal').textContent = '0 publicados';
           return;
         }
 
         let totalApproved = 0;
-        tbody.innerHTML = decrees.map((dec) => {
+        const desktopRows = [];
+        const mobileCards = [];
+
+        decrees.forEach((dec) => {
           let favor = 0, contra = 0;
           PARTIES.forEach((p) => {
             const v = getPartyVote(dec.id, p.id);
             if (v === 'favor') favor++;
             else if (v === 'contra') contra++;
           });
-          if (favor >= 5) totalApproved++;
+          if (favor >= 4) totalApproved++;
 
-          const resBadge = favor >= 5
-            ? `<span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800">✓ Aprobado (${favor}/8)</span>`
-            : contra >= 5
-              ? `<span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-red-100 text-red-800">✕ Rechazado (${contra}/8)</span>`
-              : `<span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800">⏳ En votación (${favor}/8)</span>`;
+          const resBadge = favor >= 4
+            ? `<span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800">✓ Aprobado (${favor}/7)</span>`
+            : contra >= 4
+              ? `<span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-red-100 text-red-800">✕ Rechazado (${contra}/7)</span>`
+              : `<span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800">⏳ En votación (${favor}/7)</span>`;
 
           const cells = PARTIES.map((p) => {
             const v = getPartyVote(dec.id, p.id);
@@ -1181,7 +1266,7 @@
             `;
           }).join('');
 
-          return `
+          desktopRows.push(`
             <tr class="hover:bg-slate-50/70 transition">
               <td class="py-3.5 px-4">
                 <div class="flex items-center gap-2">
@@ -1195,9 +1280,44 @@
               ${cells}
               <td class="py-3.5 px-4 text-right">${resBadge}</td>
             </tr>
-          `;
-        }).join('');
+          `);
 
+          const mobileVoteBtns = PARTIES.map((p) => {
+            const v = getPartyVote(dec.id, p.id);
+            const st = getVoteStyle(v);
+            const allowed = canVoteForParty(p.id);
+            return `
+              <button type="button" data-dec-id="${dec.id}" data-party-id="${p.id}"
+                class="parl-vote-btn p-2 rounded-xl border text-center transition ${st.cls} ${allowed ? 'ring-2 ring-navy-900' : ''}">
+                <div class="text-[10px] font-extrabold">${p.icon} ${p.name}</div>
+                <div class="text-[11px] font-bold mt-0.5">${st.short}${allowed ? ' ✎' : ''}</div>
+              </button>
+            `;
+          }).join('');
+
+          mobileCards.push(`
+            <div class="p-4 space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[10px] font-extrabold uppercase text-navy-700 bg-slate-100 px-1.5 py-0.5 rounded">${escapeHTML(dec.code)}</span>
+                    <span class="text-[10px] font-semibold text-slate-500">${escapeHTML(dec.ministry)}</span>
+                  </div>
+                  <div class="font-bold text-navy-900 text-sm mt-1">${escapeHTML(dec.title)}</div>
+                  <div class="text-[11px] text-slate-500 mt-0.5">${escapeHTML(dec.impact)}</div>
+                </div>
+                <div class="shrink-0">${resBadge}</div>
+              </div>
+              <div class="grid grid-cols-4 gap-1.5">${mobileVoteBtns}</div>
+              <div class="text-right">
+                <button type="button" data-open-modal="${dec.id}" class="open-modal-btn text-xs font-bold text-chileRed hover:underline">Ver texto completo →</button>
+              </div>
+            </div>
+          `);
+        });
+
+        tbody.innerHTML = desktopRows.join('');
+        mobileWrap.innerHTML = mobileCards.join('');
         document.getElementById('kpiApprovedVal').textContent = `${totalApproved} de ${decrees.length}`;
 
         document.querySelectorAll('.parl-vote-btn').forEach((btn) => {
@@ -1270,7 +1390,7 @@
         }
 
         if (chatMessages.length === 0) {
-          preview.innerHTML = `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-slate-500 text-center">Sin intervenciones todavía. El debate parlamentario abre oficialmente mañana lunes.</div>`;
+          preview.innerHTML = `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-slate-500 text-center">Sin intervenciones todavía. El debate parlamentario está listo para iniciar.</div>`;
         } else {
           preview.innerHTML = chatMessages.slice(-3).reverse().map((m) => `
             <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
@@ -1324,12 +1444,32 @@
         document.getElementById('assignMinParty').value = found.party || 'IND';
       }
 
-      function populateMinistrySelects() {
+      function populateAssignMinistryDropdown() {
         const assignSel = document.getElementById('assignMinId');
-        const prevAssignVal = assignSel.value;
-        assignSel.innerHTML = ministries.map((m) => `<option value="${m.id}">${m.id}. ${escapeHTML(m.name)} (${escapeHTML(m.minister)})</option>`).join('');
-        if (prevAssignVal) assignSel.value = prevAssignVal;
+        const prevVal = assignSel.value;
+        const q = normName(document.getElementById('assignMinSearch').value || '');
+        const f = document.getElementById('assignMinFilter').value || 'ALL';
+
+        const filtered = ministries.filter((m) => {
+          const isNamed = m.minister && m.minister.toLowerCase() !== 'sin nombrar';
+          if (f === 'NAMED' && !isNamed) return false;
+          if (f === 'VACANT' && isNamed) return false;
+          if (q && !normName(`${m.id} ${m.name} ${m.minister}`).includes(q)) return false;
+          return true;
+        });
+
+        assignSel.innerHTML = filtered.length
+          ? filtered.map((m) => `<option value="${m.id}">${m.id}. ${escapeHTML(m.name)} (${escapeHTML(m.minister)})</option>`).join('')
+          : `<option value="">Sin coincidencias</option>`;
+
+        if (prevVal && filtered.some((m) => String(m.id) === String(prevVal))) {
+          assignSel.value = prevVal;
+        }
         syncAssignMinisterInputs();
+      }
+
+      function populateMinistrySelects() {
+        populateAssignMinistryDropdown();
 
         const decSel = document.getElementById('decMinSelect');
         const authMinSel = document.getElementById('authMinistry');
@@ -1388,11 +1528,14 @@
 
       document.getElementById('minFilterSelect').addEventListener('change', renderMinistries);
       document.getElementById('assignMinId').addEventListener('change', syncAssignMinisterInputs);
+      document.getElementById('assignMinSearch').addEventListener('input', populateAssignMinistryDropdown);
+      document.getElementById('assignMinFilter').addEventListener('change', populateAssignMinistryDropdown);
 
       document.getElementById('assignMinisterForm').addEventListener('submit', (e) => {
         e.preventDefault();
         if (!currentUser || currentUser.role !== 'PRESIDENTE') return;
         const id = Number(document.getElementById('assignMinId').value);
+        if (!id) return;
         const name = document.getElementById('assignMinName').value.trim();
         const party = document.getElementById('assignMinParty').value;
         const updated = ministries.map((m) => m.id === id ? { ...m, minister: name, party } : m);
@@ -1405,6 +1548,16 @@
         if (!currentUser || currentUser.role !== 'PRESIDENTE') return;
         const party = document.getElementById('assignRepParty').value;
         const repName = document.getElementById('assignRepName').value.trim();
+        const nRep = normName(repName);
+
+        if (nRep && nRep !== 'por acreditar') {
+          const conflictMin = ministries.find((m) => m.minister && normName(m.minister) === nRep);
+          if (conflictMin) {
+            showToast(`No permitido: ${repName} ya es Ministro de ${conflictMin.name}`);
+            return;
+          }
+        }
+
         const updated = { ...representatives, [party]: repName };
         syncToFirebase('representatives', updated);
         document.getElementById('assignRepName').value = '';
@@ -1442,7 +1595,7 @@
           grid.innerHTML = `
             <div class="md:col-span-2 bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center">
               <p class="text-sm font-extrabold text-navy-900">Aún no hay decretos publicados</p>
-              <p class="text-xs text-slate-500 mt-1">Los ministros y Presidencia pueden publicar decretos desde mañana lunes ingresando con su clave.</p>
+              <p class="text-xs text-slate-500 mt-1">Los ministros y Presidencia pueden publicar decretos ingresando con su clave.</p>
             </div>
           `;
           return;
@@ -1506,8 +1659,8 @@
         const listBox = document.getElementById('meetingsList');
 
         if (meetings.length === 0) {
-          latestBox.innerHTML = `<div class="font-bold text-navy-900">Sesión Inaugural · Mañana Lunes</div><p class="text-slate-500 mt-1">A la espera de convocatoria oficial de Presidencia tras el nombramiento completo del gabinete y acreditación de bancadas.</p>`;
-          listBox.innerHTML = `<div class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center text-xs text-slate-500">No hay sesiones registradas aún. Presidencia convocará la Sesión Inaugural mañana lunes.</div>`;
+          latestBox.innerHTML = `<div class="font-bold text-navy-900">Sesión Inaugural · Parlamento de 7 Partidos</div><p class="text-slate-500 mt-1">A la espera de convocatoria oficial de Presidencia tras la acreditación de bancadas.</p>`;
+          listBox.innerHTML = `<div class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center text-xs text-slate-500">No hay sesiones registradas aún. Presidencia convocará la Sesión Inaugural desde su panel.</div>`;
           return;
         }
 
@@ -1542,20 +1695,30 @@
           `;
         }).join('');
 
+        // Deduplicar visualmente usuarios normalizados (ej: El condor y El Cóndor)
+        const seen = new Set();
+        const uniqueAttendance = [];
+        attendance.forEach((a) => {
+          const key = normName(a.name);
+          if (!key || seen.has(key)) return;
+          seen.add(key);
+          uniqueAttendance.push(a);
+        });
+
         const attBox = document.getElementById('attendanceList');
         const miniAtt = document.getElementById('parlMiniAttendance');
-        if (attendance.length === 0) {
+        if (uniqueAttendance.length === 0) {
           attBox.innerHTML = `<p class="text-slate-400">Sin ingresos registrados aún.</p>`;
           miniAtt.innerHTML = `<span class="text-[11px] text-slate-400">Esperando acreditación de bancadas...</span>`;
           return;
         }
-        attBox.innerHTML = attendance.map((a) => `
+        attBox.innerHTML = uniqueAttendance.map((a) => `
           <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200">
             <div><span class="font-bold text-navy-900">${escapeHTML(a.name)}</span> <span class="text-[10px] text-navy-700 font-bold">(${escapeHTML(a.role)})</span></div>
             <span class="text-[10px] text-slate-400">${escapeHTML(a.time)}</span>
           </div>
         `).join('');
-        miniAtt.innerHTML = attendance.slice(0, 6).map((a) => `
+        miniAtt.innerHTML = uniqueAttendance.slice(0, 6).map((a) => `
           <span class="px-2 py-1 rounded-lg bg-slate-100 border border-slate-200 text-[10px] font-semibold text-navy-900">${escapeHTML(a.name)}</span>
         `).join('');
       }
@@ -1609,15 +1772,16 @@
         applyGFormButtonState(document.getElementById('googleFormCta'), validUrl, 'Abrir Encuesta Google Forms ↗', 'Encuesta aún no habilitada');
         applyGFormButtonState(document.getElementById('kpiGformLink'), validUrl, '🗳️ Google Forms', '⏳ Encuesta pendiente');
 
-        const hasVotes = gFormConfig.votes > 0;
-        document.getElementById('kpiGformVal').textContent = hasVotes ? `${gFormConfig.approval}%` : 'Pendiente';
-        document.getElementById('gFormApprovalDisplay').textContent = hasVotes ? `${gFormConfig.approval}%` : '—';
-        document.getElementById('gFormVotesDisplay').textContent = `${gFormConfig.votes} votos auditados`;
-        document.getElementById('gFormBar').style.width = `${hasVotes ? Math.min(100, Math.max(0, gFormConfig.approval)) : 0}%`;
+        // Si no hay encuesta activa válida, mostrar siempre Sin datos / 0%
+        const hasValidData = validUrl && gFormConfig.votes > 0;
+        document.getElementById('kpiGformVal').textContent = hasValidData ? `${gFormConfig.approval}%` : 'Sin datos';
+        document.getElementById('gFormApprovalDisplay').textContent = hasValidData ? `${gFormConfig.approval}%` : 'Sin datos';
+        document.getElementById('gFormVotesDisplay').textContent = hasValidData ? `${gFormConfig.votes} votos auditados` : '0 votos auditados';
+        document.getElementById('gFormBar').style.width = `${hasValidData ? Math.min(100, Math.max(0, gFormConfig.approval)) : 0}%`;
 
         document.getElementById('gFormUrlInput').value = validUrl ? gFormConfig.url : '';
-        document.getElementById('gFormApprovalInput').value = gFormConfig.approval;
-        document.getElementById('gFormVotesInput').value = gFormConfig.votes;
+        document.getElementById('gFormApprovalInput').value = hasValidData ? gFormConfig.approval : 0;
+        document.getElementById('gFormVotesInput').value = hasValidData ? gFormConfig.votes : 0;
       }
 
       document.getElementById('googleFormConfig').addEventListener('submit', (e) => {
