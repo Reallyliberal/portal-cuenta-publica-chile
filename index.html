@@ -48,7 +48,7 @@
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
         <span id="topSessionDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-        <span id="topSessionText" class="text-slate-200">Sesión Parlamentaria: <strong class="text-amber-300">APERTURA MAÑANA LUNES</strong></span>
+        <span id="topSessionText" class="text-slate-200">Sesión Parlamentaria: <strong class="text-amber-300">PROGRAMADA / EN ESPERA</strong></span>
       </div>
       <div class="text-slate-300 flex items-center gap-3">
         <span id="liveSyncBadge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white/10 text-[11px] font-bold text-amber-300">
@@ -133,10 +133,6 @@
             class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
             Abrir Sesión Parlamentaria
           </button>
-          <button id="resetPortalBtn" type="button"
-            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white hover:bg-red-50 text-red-700 border border-red-200 shadow-sm transition">
-            🧹 Limpiar base para inicio oficial
-          </button>
         </div>
       </div>
 
@@ -158,7 +154,7 @@
               <option value="USAL">🤝 USAL</option>
               <option value="CA">⭐ CA</option>
               <option value="PNC">🏛️ PNC</option>
-              <option value="REP">🦅 REP</option>
+              <option value="REP">🔴 REP</option>
             </select>
             <button type="submit" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition">
               Guardar nombramiento en vivo
@@ -177,7 +173,7 @@
               <option value="USAL">🤝 USAL</option>
               <option value="CA">⭐ CA</option>
               <option value="PNC">🏛️ PNC</option>
-              <option value="REP">🦅 REP</option>
+              <option value="REP">🔴 REP</option>
               <option value="IND">🌐 IND (Independientes)</option>
             </select>
             <input id="assignRepName" type="text" required placeholder="Ej: Zorro Almeida (o Por acreditar)"
@@ -207,7 +203,7 @@
         <!-- Google Forms -->
         <form id="googleFormConfig" class="bg-white rounded-2xl border border-amber-200 p-4 shadow-sm space-y-2.5">
           <h3 class="text-xs font-extrabold text-navy-900 uppercase tracking-wider">📊 Google Forms (Cuenta Pública)</h3>
-          <input id="gFormUrlInput" type="url" required placeholder="https://docs.google.com/forms/d/e/..."
+          <input id="gFormUrlInput" type="url" required placeholder="https://docs.google.com/forms/d/e/... o https://forms.gle/..."
             class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-navy-900" />
           <div class="grid grid-cols-2 gap-2.5">
             <div>
@@ -226,6 +222,22 @@
           </button>
         </form>
       </div>
+
+      <!-- Zona Avanzada / Destructiva aislada -->
+      <details class="bg-white/80 rounded-2xl border border-red-200/80 p-3.5">
+        <summary class="text-xs font-extrabold text-red-800 cursor-pointer select-none">
+          ⚙️ Configuración Avanzada · Reinicio de Base de Datos
+        </summary>
+        <div class="mt-3 pt-3 border-t border-red-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p class="text-[11px] text-slate-600">
+            Borra decretos de prueba, votos, historial de chat, sesiones y lista de conectados para iniciar limpio. Los 25 ministerios y nombramientos se conservan. Exige escribir <strong>CONFIRMAR</strong>.
+          </p>
+          <button id="resetPortalBtn" type="button"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-700 text-white shadow-sm transition shrink-0">
+            🧹 Limpiar base para inicio oficial
+          </button>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -236,7 +248,7 @@
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
         <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Estado de Sesión</div>
-        <div id="kpiSessionVal" class="mt-1 text-base sm:text-lg font-extrabold text-amber-700">⏳ Inicia Mañana</div>
+        <div id="kpiSessionVal" class="mt-1 text-base sm:text-lg font-extrabold text-amber-700">⏳ En espera</div>
         <div class="text-[11px] text-slate-500 mt-0.5">Quórum: 5 de 8 bancadas</div>
       </div>
 
@@ -309,7 +321,7 @@
                 <th class="py-3 px-1.5 text-center">🤝 USAL</th>
                 <th class="py-3 px-1.5 text-center">⭐ CA</th>
                 <th class="py-3 px-1.5 text-center">🏛️ PNC</th>
-                <th class="py-3 px-1.5 text-center">🦅 REP</th>
+                <th class="py-3 px-1.5 text-center">🔴 REP</th>
                 <th class="py-3 px-1.5 text-center">🌐 IND</th>
                 <th class="py-3 px-4 text-right">Resultado</th>
               </tr>
@@ -586,7 +598,7 @@
           <p class="text-xs sm:text-sm text-slate-500">Registro de sesiones convocadas, representantes designados por cada partido y asistencia en vivo.</p>
         </div>
         <span id="sessionStatusPill" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-800 self-start sm:self-auto">
-          ⏳ Inicia Mañana Lunes
+          ⏳ Programada / En espera
         </span>
       </div>
 
@@ -644,7 +656,7 @@
             <option value="USAL">🤝 Representante USAL</option>
             <option value="CA">⭐ Representante CA</option>
             <option value="PNC">🏛️ Representante PNC</option>
-            <option value="REP">🦅 Representante REP (Republicanos)</option>
+            <option value="REP">🔴 Representante REP (Republicanos)</option>
             <option value="IND">🌐 Representante Independientes (IND)</option>
           </select>
         </div>
@@ -745,7 +757,7 @@
         { id: 'USAL', name: 'USAL', fullName: 'Unión Social y Libertad', icon: '🤝', badge: 'bg-emerald-100 text-emerald-800' },
         { id: 'CA', name: 'CA', fullName: 'Chile Avanza', icon: '⭐', badge: 'bg-yellow-100 text-yellow-900' },
         { id: 'PNC', name: 'PNC', fullName: 'Partido Nacional Ciudadano', icon: '🏛️', badge: 'bg-indigo-100 text-indigo-800' },
-        { id: 'REP', name: 'REP', fullName: 'Partido Republicano', icon: '🦅', badge: 'bg-red-100 text-red-800' },
+        { id: 'REP', name: 'REP', fullName: 'Partido Republicano', icon: '🔴', badge: 'bg-red-100 text-red-800' },
         { id: 'IND', name: 'IND', fullName: 'Independientes', icon: '🌐', badge: 'bg-slate-200 text-slate-800' }
       ];
 
@@ -756,7 +768,7 @@
         { id: 4, name: 'Defensa Nacional', minister: 'Ciudadano Kramer', party: 'IND', obligation: 'Resguardo soberano, vigilancia tecnológica de fronteras e infraestructura crítica y apoyo logístico frente a catástrofes.', fiscal: 'Reasignación tecnológica' },
         { id: 5, name: 'Hacienda', minister: 'Sin nombrar', party: 'IND', obligation: 'Convergencia del déficit bajo 1,0%, Regla Dual (alerta 48,5% con cláusula CFA), Base Cero Focalizado y bloque UAF-SII-Aduanas.', fiscal: 'Ahorro fiscal neto' },
         { id: 6, name: 'Secretaría General de la Presidencia', minister: 'Victor manuel', party: 'PP', obligation: 'Tramitación urgente de la Ley Corta Fiscal, acuerdos legislativos transversales y reforma de Cuenta Pública.', fiscal: 'Costo fiscal cero' },
-        { id: 7, name: 'Secretaría General de Gobierno 🎙️ (Vocería)', minister: 'Sin nombrar', party: 'IND', obligation: 'Comunicación transparente con cifras oficiales, vocería ante polémicas y coordinación de consultas ciudadanas.', fiscal: 'Ahorro administrativo' },
+        { id: 7, name: 'Secretaría General de Gobierno (Vocería)', minister: 'Sin nombrar', party: 'IND', obligation: 'Comunicación transparente con cifras oficiales, vocería ante polémicas y coordinación de consultas ciudadanas.', fiscal: 'Ahorro administrativo' },
         { id: 8, name: 'Economía, Fomento y Turismo', minister: 'Nitro', party: 'IND', obligation: 'Ventanilla Única digital PyME con plazos vinculantes, depreciación instantánea 24 meses y garantías FOGAPE.', fiscal: 'Pro-inversión / Sin deuda' },
         { id: 9, name: 'Desarrollo Social y Familia', minister: 'Sin nombrar', party: 'IND', obligation: 'Fusión de programas duplicados mal evaluados por DIPRES, protección de la infancia y resguardo íntegro de la PGU.', fiscal: 'Base Cero Focalizado' },
         { id: 10, name: 'Educación', minister: 'TanoZanzi', party: 'IND', obligation: 'Resguardo 100% de la Gratuidad vigente con exigencia de calidad, recuperación de asistencia escolar y formación TP.', fiscal: 'Reasignación interna' },
@@ -821,7 +833,7 @@
         }, 2600);
       }
 
-      // Estado limpio inicial (listo para apertura mañana lunes)
+      // Estado limpio inicial
       let currentUser = loadJSON(STORAGE_KEYS.USER, null);
       let sessionOpen = false;
       let decrees = [];
@@ -831,7 +843,7 @@
       let attendance = [];
       let parliamentVotesState = {};
       let chatMessages = [];
-      let gFormConfig = { url: 'https://docs.google.com/forms/', approval: 0, votes: 0 };
+      let gFormConfig = { url: '', approval: 0, votes: 0 };
 
       function syncToFirebase(path, value) {
         set(ref(db, `portal/${path}`), value).catch((err) => {
@@ -990,7 +1002,7 @@
           toggleBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-red-600 hover:bg-red-700 text-white shadow-sm transition';
         } else {
           topDot.className = 'w-2 h-2 rounded-full bg-amber-400';
-          topText.innerHTML = 'Sesión Parlamentaria: <strong class="text-amber-300">APERTURA MAÑANA LUNES</strong>';
+          topText.innerHTML = 'Sesión Parlamentaria: <strong class="text-amber-300">PROGRAMADA / EN ESPERA</strong>';
           kpiSessionVal.textContent = '⏳ En espera';
           kpiSessionVal.className = 'mt-1 text-base sm:text-lg font-extrabold text-amber-700';
           pill.textContent = '⏳ Sesión Cerrada / En espera';
@@ -1038,7 +1050,10 @@
         saveJSON(STORAGE_KEYS.USER, currentUser);
 
         const now = new Date().toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
-        attendance.unshift({ name, role: ministry ? `${role} · ${ministry}` : role, time: `Hoy ${now}` });
+        const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+        const roleTag = ministry ? `${role} · ${ministry}` : role;
+        attendance = attendance.filter((a) => norm(a.name) !== norm(name));
+        attendance.unshift({ name, role: roleTag, time: `Hoy ${now}` });
         attendance = attendance.slice(0, 20);
         syncToFirebase('attendance', attendance);
 
@@ -1065,15 +1080,19 @@
 
       document.getElementById('resetPortalBtn').addEventListener('click', () => {
         if (!currentUser || currentUser.role !== 'PRESIDENTE') return;
-        if (!confirm('¿Limpiar decretos de prueba, votos, chat y sesiones para dejar todo en cero para el inicio oficial del lunes? (Los 25 ministerios y nombramientos se conservan).')) return;
+        const typed = prompt('ACCIÓN DESTRUCTIVA: Se borrarán decretos, votos, chat, sesiones y usuarios conectados de prueba (los 25 ministerios se conservan).\n\nEscribe CONFIRMAR en mayúsculas para continuar:');
+        if (typed !== 'CONFIRMAR') {
+          showToast('Reinicio cancelado (no se escribió CONFIRMAR)');
+          return;
+        }
         syncToFirebase('sessionOpen', false);
         syncToFirebase('decrees', []);
         syncToFirebase('parliamentVotes', {});
         syncToFirebase('chat', []);
         syncToFirebase('meetings', []);
         syncToFirebase('attendance', []);
-        syncToFirebase('gFormConfig', { url: gFormConfig.url || 'https://docs.google.com/forms/', approval: 0, votes: 0 });
-        showToast('Portal limpiado y listo para el inicio oficial');
+        syncToFirebase('gFormConfig', { url: isValidGoogleFormUrl(gFormConfig.url) ? gFormConfig.url : '', approval: 0, votes: 0 });
+        showToast('Base limpiada por completo y lista para inicio oficial');
       });
 
       // ==========================================================
@@ -1113,14 +1132,18 @@
 
         const tbody = document.getElementById('parliamentMatrixBody');
         if (decrees.length === 0) {
+          const emptyTitle = sessionOpen
+            ? 'Sesión abierta · Sin decretos en tabla todavía'
+            : 'Sesión programada · En espera de apertura oficial';
+          const emptyDesc = sessionOpen
+            ? 'La sesión parlamentaria está activa. En cuanto un ministerio o Presidencia publique un decreto, aparecerá aquí automáticamente para votación nominal de las 8 bancadas.'
+            : 'La sesión aún no inicia. Cuando Presidencia abra la sesión y los ministerios publiquen decretos, aparecerán aquí en vivo para los 7 partidos e independientes.';
           tbody.innerHTML = `
             <tr>
               <td colspan="10" class="py-12 px-6 text-center">
-                <div class="text-2xl mb-2">🏛️</div>
-                <div class="text-sm font-extrabold text-navy-900">Votaciones inician mañana lunes</div>
-                <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">
-                  Aún no hay decretos publicados en tabla. Cuando los ministerios suban sus primeros decretos y Presidencia abra la sesión, aparecerán aquí en vivo para los 7 partidos e independientes.
-                </p>
+                <div class="text-2xl mb-2">${sessionOpen ? '🟢' : '⏳'}</div>
+                <div class="text-sm font-extrabold text-navy-900">${emptyTitle}</div>
+                <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">${emptyDesc}</p>
               </td>
             </tr>
           `;
@@ -1292,13 +1315,24 @@
       // ==========================================================
       // 25 MINISTERIOS Y PUBLICACIÓN DE DECRETOS
       // ==========================================================
-      function populateMinistrySelects() {
-        const opts = ministries.map((m) => `<option value="${m.id}">${m.id}. ${escapeHTML(m.name)} (${escapeHTML(m.minister)})</option>`).join('');
+      function syncAssignMinisterInputs() {
         const assignSel = document.getElementById('assignMinId');
+        const id = Number(assignSel.value);
+        const found = ministries.find((m) => m.id === id);
+        if (!found) return;
+        document.getElementById('assignMinName').value = found.minister || '';
+        document.getElementById('assignMinParty').value = found.party || 'IND';
+      }
+
+      function populateMinistrySelects() {
+        const assignSel = document.getElementById('assignMinId');
+        const prevAssignVal = assignSel.value;
+        assignSel.innerHTML = ministries.map((m) => `<option value="${m.id}">${m.id}. ${escapeHTML(m.name)} (${escapeHTML(m.minister)})</option>`).join('');
+        if (prevAssignVal) assignSel.value = prevAssignVal;
+        syncAssignMinisterInputs();
+
         const decSel = document.getElementById('decMinSelect');
         const authMinSel = document.getElementById('authMinistry');
-
-        if (!assignSel.options.length) assignSel.innerHTML = opts;
         if (!decSel.options.length) decSel.innerHTML = ministries.map((m) => `<option value="${escapeHTML(m.name)}">${m.id}. ${escapeHTML(m.name)}</option>`).join('');
         if (!authMinSel.options.length) authMinSel.innerHTML = ministries.map((m) => `<option value="${escapeHTML(m.name)}">${escapeHTML(m.name)}</option>`).join('');
 
@@ -1353,6 +1387,7 @@
       }
 
       document.getElementById('minFilterSelect').addEventListener('change', renderMinistries);
+      document.getElementById('assignMinId').addEventListener('change', syncAssignMinisterInputs);
 
       document.getElementById('assignMinisterForm').addEventListener('submit', (e) => {
         e.preventDefault();
@@ -1362,7 +1397,6 @@
         const party = document.getElementById('assignMinParty').value;
         const updated = ministries.map((m) => m.id === id ? { ...m, minister: name, party } : m);
         syncToFirebase('ministries', updated);
-        document.getElementById('assignMinName').value = '';
         showToast('Gabinete actualizado en vivo');
       });
 
@@ -1542,16 +1576,46 @@
         showToast('Sesión convocada y votación ABIERTA');
       });
 
+      function isValidGoogleFormUrl(url) {
+        if (!url || typeof url !== 'string') return false;
+        const u = url.trim();
+        return /^https:\/\/(docs\.google\.com\/forms\/d\/(e\/)?[a-zA-Z0-9_-]+|forms\.gle\/[a-zA-Z0-9_-]+)/.test(u);
+      }
+
+      function applyGFormButtonState(el, validUrl, activeText, pendingText) {
+        if (validUrl) {
+          el.href = gFormConfig.url.trim();
+          el.target = '_blank';
+          el.rel = 'noopener noreferrer';
+          el.textContent = activeText;
+          el.classList.remove('opacity-60', 'cursor-not-allowed', 'bg-slate-600');
+          el.classList.add('bg-chileRed', 'hover:bg-red-700');
+          el.onclick = null;
+        } else {
+          el.href = '#cuenta';
+          el.removeAttribute('target');
+          el.textContent = pendingText;
+          el.classList.remove('bg-chileRed', 'hover:bg-red-700');
+          el.classList.add('opacity-60', 'cursor-not-allowed', 'bg-slate-600');
+          el.onclick = (ev) => {
+            ev.preventDefault();
+            showToast('Aún no se ha cargado el enlace oficial de la encuesta Google Forms');
+          };
+        }
+      }
+
       function renderGoogleFormBox() {
-        document.getElementById('googleFormCta').href = gFormConfig.url;
-        document.getElementById('kpiGformLink').href = gFormConfig.url;
+        const validUrl = isValidGoogleFormUrl(gFormConfig.url);
+        applyGFormButtonState(document.getElementById('googleFormCta'), validUrl, 'Abrir Encuesta Google Forms ↗', 'Encuesta aún no habilitada');
+        applyGFormButtonState(document.getElementById('kpiGformLink'), validUrl, '🗳️ Google Forms', '⏳ Encuesta pendiente');
+
         const hasVotes = gFormConfig.votes > 0;
         document.getElementById('kpiGformVal').textContent = hasVotes ? `${gFormConfig.approval}%` : 'Pendiente';
         document.getElementById('gFormApprovalDisplay').textContent = hasVotes ? `${gFormConfig.approval}%` : '—';
         document.getElementById('gFormVotesDisplay').textContent = `${gFormConfig.votes} votos auditados`;
         document.getElementById('gFormBar').style.width = `${hasVotes ? Math.min(100, Math.max(0, gFormConfig.approval)) : 0}%`;
 
-        document.getElementById('gFormUrlInput').value = gFormConfig.url;
+        document.getElementById('gFormUrlInput').value = validUrl ? gFormConfig.url : '';
         document.getElementById('gFormApprovalInput').value = gFormConfig.approval;
         document.getElementById('gFormVotesInput').value = gFormConfig.votes;
       }
@@ -1559,8 +1623,13 @@
       document.getElementById('googleFormConfig').addEventListener('submit', (e) => {
         e.preventDefault();
         if (!currentUser || currentUser.role !== 'PRESIDENTE') return;
+        const urlVal = document.getElementById('gFormUrlInput').value.trim();
+        if (!isValidGoogleFormUrl(urlVal)) {
+          showToast('Ingresa el enlace completo de una encuesta (docs.google.com/forms/d/... o forms.gle/...)');
+          return;
+        }
         syncToFirebase('gFormConfig', {
-          url: document.getElementById('gFormUrlInput').value.trim(),
+          url: urlVal,
           approval: Number(document.getElementById('gFormApprovalInput').value) || 0,
           votes: Number(document.getElementById('gFormVotesInput').value) || 0
         });
