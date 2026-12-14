@@ -2877,14 +2877,27 @@
             ? `<button type="button" data-sign-pres="${d.id}" class="sign-pres-btn px-3.5 py-1.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-amber-300 text-[11px] font-extrabold shadow-sm transition">👑 Firmar y Promulgar Decreto</button>`
             : '';
 
+          const resolveBtn = adminActive
+            ? `<button type="button" data-res-type="DECREE" data-res-id="${d.id}" class="open-res-btn px-2.5 py-1.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-[11px] font-extrabold shadow-2xs transition">📩 Resolver / Mensaje</button>`
+            : '';
+
+          const editOwnerBtn = (!d.isPromulgated && d.presResolution !== 'DESCARTADO' && isOwnerMinister)
+            ? `<button type="button" data-edit-exec-type="DECREE" data-edit-exec-id="${d.id}" class="open-edit-exec-btn px-2.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-navy-950 text-[11px] font-extrabold shadow-2xs transition">✏️ Editar / Subsanar</button>`
+            : '';
+
           const deleteBtn = adminActive
             ? `<button type="button" data-del-mdec="${d.id}" class="del-mdec-btn px-2.5 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-[11px] font-bold transition" title="Eliminar decreto">🗑️</button>`
             : '';
 
           const docBtn = d.docUrl ? `<button type="button" data-doc-url="${escapeHTML(d.docUrl)}" data-doc-title="${escapeHTML(d.title)}" data-doc-tag="${escapeHTML(d.docTag || '📄 Doc')}" class="open-doc-btn px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-[10px] font-bold">${escapeHTML(d.docTag || '📄 Ver Doc')}</button>` : '';
 
+          const borderCls = d.isPromulgated ? 'border-emerald-200/90'
+            : d.presResolution === 'DESCARTADO' ? 'border-red-300/90 bg-red-50/10'
+            : d.presResolution === 'CORRECCION' ? 'border-amber-400'
+            : 'border-amber-300/80';
+
           return `
-            <article class="bg-white rounded-2xl border-2 ${d.isPromulgated ? 'border-emerald-200/90' : 'border-amber-300/80'} p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+            <article id="card-DECREE-${d.id}" class="bg-white rounded-2xl border-2 ${borderCls} p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
               <div>
                 <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
                   <span class="text-[11px] font-extrabold text-navy-800">🏛️ ${escapeHTML(d.ministryName)}</span>
@@ -2892,6 +2905,7 @@
                 </div>
                 <h4 class="text-sm sm:text-base font-extrabold text-navy-900">${escapeHTML(d.title)}</h4>
                 ${renderThreeBlocksHTML(d)}
+                ${renderPrivateThreadHTML(d, 'DECREE')}
                 ${stepperHTML}
                 ${cabinetVoteControls}
               </div>
@@ -2900,6 +2914,8 @@
                 <span class="text-slate-500">Por <strong>${escapeHTML(d.signedBy)}</strong> · ${escapeHTML(d.dateStr)}</span>
                 <div class="flex flex-wrap items-center gap-1.5">
                   ${docBtn}
+                  ${editOwnerBtn}
+                  ${resolveBtn}
                   ${haciendaBtn}
                   ${presidentBtn}
                   ${deleteBtn}
@@ -2968,6 +2984,15 @@
           showToast('Decreto eliminado');
         }));
 
+        document.querySelectorAll('.open-res-btn').forEach((b) => b.addEventListener('click', () => {
+          openPresResolutionModal(b.dataset.resType, b.dataset.resId);
+        }));
+
+        document.querySelectorAll('.open-edit-exec-btn').forEach((b) => b.addEventListener('click', () => {
+          openEditExecModal(b.dataset.editExecType, b.dataset.editExecId);
+        }));
+
+        bindPrivateReplyForms();
         bindDocButtons();
       }
 
