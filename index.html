@@ -335,10 +335,11 @@
               <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 text-[10px] font-extrabold uppercase tracking-wider">Carácter Ejecutivo · Sin pasar por Parlamento</span>
               <h3 class="text-sm sm:text-base font-extrabold text-navy-900 mt-1">Ruta de Aprobación y Promulgación de Decretos</h3>
             </div>
-            <div class="inline-flex p-1 rounded-xl bg-slate-100 text-xs font-bold self-start">
+            <div class="inline-flex flex-wrap p-1 rounded-xl bg-slate-100 text-xs font-bold self-start">
               <button type="button" data-dec-filter="ALL" class="dec-filter-btn px-2.5 py-1 rounded-lg bg-navy-900 text-white">Todos</button>
               <button type="button" data-dec-filter="PENDING" class="dec-filter-btn px-2.5 py-1 rounded-lg text-slate-600 hover:text-navy-900">⏳ En Trámite (<span id="pendingDecCount">0</span>)</button>
               <button type="button" data-dec-filter="PROMULGATED" class="dec-filter-btn px-2.5 py-1 rounded-lg text-slate-600 hover:text-navy-900">✅ Promulgados (<span id="promulgatedDecCount">0</span>)</button>
+              <button type="button" data-dec-filter="DISCARDED" class="dec-filter-btn px-2.5 py-1 rounded-lg text-slate-600 hover:text-navy-900">🚫 Descartados (<span id="discardedDecCount">0</span>)</button>
             </div>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
@@ -1527,25 +1528,38 @@
 
       function normalizeExecDecree(d) {
         const isHaciendaDone = Boolean(d.haciendaSigned || d.haciendaCertified);
-        const isPresDone = Boolean(d.presidentSigned || (d.haciendaCertified && d.presidentSigned !== false));
+        const isPresDone = d.presidentSigned === true;
         const votes = d.cabinetVotes && typeof d.cabinetVotes === 'object' ? d.cabinetVotes : {};
-        let favor = 0, contra = 0, abst = 0;
-        Object.values(votes).forEach((v) => {
-          if (v === 'favor') favor++;
-          else if (v === 'contra') contra++;
-          else if (v === 'abstencion') abst++;
+        let favor = 0, contra = 0, abst = 0, extFavor = 0, extContra = 0;
+        Object.entries(votes).forEach(([minKey, v]) => {
+          const isExternal = Number(minKey) !== Number(d.ministryId);
+          if (v === 'favor') {
+            favor++;
+            if (isExternal) extFavor++;
+          } else if (v === 'contra') {
+            contra++;
+            if (isExternal) extContra++;
+          } else if (v === 'abstencion') {
+            abst++;
+          }
         });
+        const cabinetApproved = extFavor >= 2 && favor > contra;
         return {
           ...d,
           haciendaSigned: isHaciendaDone,
+          haciendaWaived: Boolean(d.haciendaWaived),
           presidentSigned: isPresDone,
           isPromulgated: isPresDone,
           presResolution: d.presResolution || '',
           privateMessages: Array.isArray(d.privateMessages) ? d.privateMessages : [],
+          revisionHistory: Array.isArray(d.revisionHistory) ? d.revisionHistory : [],
           votes,
           favor,
           contra,
-          abst
+          abst,
+          extFavor,
+          extContra,
+          cabinetApproved
         };
       }
 
@@ -1823,12 +1837,13 @@
         const docUrl = document.getElementById('editExecDocUrl').value.trim();
         const now = new Date().toLocaleString('es-CL', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
 
+        const editorIsAdmin = isRealAdmin();
         const autoNote = {
           id: 'pmsg-' + Date.now(),
-          from: `${eff.name} (Ministro)`,
-          role: 'MINISTRO',
+          from: `${eff.name} (${editorIsAdmin ? 'Jefatura de Gabinete' : 'Ministro'})`,
+          role: editorIsAdmin ? 'PRESIDENTE' : 'MINISTRO',
           subject: 'Versión corregida ingresada',
-          body: 'Se han incorporado las correcciones solicitadas y reenviado el expediente a revisión de Jefatura.',
+          body: 'Se han incorporado modificaciones al expediente y se remite nuevamente a revisión.',
           resolution: '',
           time: now
         };
@@ -1847,23 +1862,64 @@
           } : p);
           syncToFirebase('proposedDecrees', updated);
         } else {
-          const updated = ministerialDecrees.map((d) => d.id === id ? {
-            ...d,
-            title,
-            gdpCost: gdp,
-            fiscalTag: gdp === 0 ? 'Costo $0 · Reasignación Interna' : `${gdp.toFixed(2).replace('.', ',')}% PIB`,
-            desc,
-            targetImpact,
-            sourcesExample,
-            timelineHitos,
-            evidenceRisks,
-            docUrl,
-            haciendaStatus: (d.haciendaStatus === 'OBSERVACIONES' || d.haciendaStatus === 'RECHAZADO') ? 'PENDIENTE' : d.haciendaStatus,
-            presResolution: d.presResolution === 'CORRECCION' ? '' : d.presResolution,
-            status: 'Corregido · En votación y firmas',
-            privateMessages: [...(d.privateMessages || []), autoNote]
-          } : d);
+          let substantiveChanged = false;
+          const updated = ministerialDecrees.map((d) => {
+            if (d.id !== id) return d;
+            const changedFondo =
+              (d.title || '') !== title ||
+              Number(d.gdpCost || 0) !== Number(gdp) ||
+              (d.desc || '') !== desc ||
+              (d.targetImpact || '') !== targetImpact ||
+              (d.sourcesExample || '') !== sourcesExample ||
+              (d.timelineHitos || '') !== timelineHitos ||
+              (d.evidenceRisks || '') !== evidenceRisks;
+
+            if (changedFondo) substantiveChanged = true;
+
+            const prevHistory = Array.isArray(d.revisionHistory) ? d.revisionHistory : [];
+            const nextHistory = changedFondo
+              ? [
+                  ...prevHistory,
+                  {
+                    version: prevHistory.length + 1,
+                    savedAt: now,
+                    editedBy: `${eff.name} (${editorIsAdmin ? 'Presidencia' : 'Ministro'})`,
+                    title: d.title,
+                    gdpCost: Number(d.gdpCost) || 0,
+                    desc: d.desc || '',
+                    targetImpact: d.targetImpact || ''
+                  }
+                ]
+              : prevHistory;
+
+            return {
+              ...d,
+              title,
+              gdpCost: gdp,
+              fiscalTag: gdp === 0 ? 'Costo $0 · Reasignación Interna' : `${gdp.toFixed(2).replace('.', ',')}% PIB`,
+              desc,
+              targetImpact,
+              sourcesExample,
+              timelineHitos,
+              evidenceRisks,
+              docUrl,
+              haciendaSigned: changedFondo ? false : d.haciendaSigned,
+              haciendaCertified: changedFondo ? false : d.haciendaCertified,
+              haciendaSignedBy: changedFondo ? '' : (d.haciendaSignedBy || ''),
+              haciendaStatus: changedFondo
+                ? 'PENDIENTE'
+                : ((d.haciendaStatus === 'OBSERVACIONES' || d.haciendaStatus === 'RECHAZADO') ? 'PENDIENTE' : d.haciendaStatus),
+              cabinetVotes: changedFondo ? { [d.ministryId]: 'favor' } : (d.cabinetVotes || {}),
+              revisionHistory: nextHistory,
+              presResolution: d.presResolution === 'CORRECCION' ? '' : d.presResolution,
+              status: changedFondo ? 'Subsanado · Requiere nueva votación y firma Hacienda' : 'Corregido · En votación y firmas',
+              privateMessages: [...(d.privateMessages || []), autoNote]
+            };
+          });
           syncToFirebase('ministerialDecrees', updated);
+          if (substantiveChanged) {
+            addAuditEntry(`Subsanó decreto ${id} con cambios de fondo (firmas de Hacienda y votos de Gabinete reiniciados)`);
+          }
         }
 
         document.getElementById('editExecDecreeModal').classList.add('hidden');
@@ -1991,6 +2047,7 @@
       let activeMinSub = 'firmados';
       let parlViewMode = 'ACTIVE';
       let execDecFilter = 'ALL';
+      let showAllCuentaDecrees = false;
 
       const getActiveParties = () => parties.filter((p) => p.active !== false);
       const getQuorumRequired = () => Math.floor(getActiveParties().length / 2) + 1;
@@ -2042,7 +2099,7 @@
           .map(normalizeExecDecree)
           .filter((d) => Number(d.ministryId) === Number(minId) && d.isPromulgated);
         if (!list.length) return { available: true, nextDate: null, remainingText: '' };
-        const latestTs = Math.max(...list.map((d) => Number(d.timestamp) || 0));
+        const latestTs = Math.max(...list.map((d) => Number(d.createdAt || d.timestamp) || 0));
         const unlockTs = latestTs + COOLDOWN_MS;
         const diffMs = unlockTs - Date.now();
         if (diffMs <= 0) return { available: true, nextDate: null, remainingText: '' };
@@ -2849,24 +2906,30 @@
 
       function populateSelects() {
         const opts = ministries.map((m) => `<option value="${escapeHTML(m.name)}">${m.id}. ${escapeHTML(m.name)}</option>`).join('');
-        ['decMinSelect', 'propMinSelect'].forEach((id) => {
-          const el = document.getElementById(id);
-          if (el) el.innerHTML = opts;
-        });
+        const decEl = document.getElementById('decMinSelect');
+        if (decEl) decEl.innerHTML = opts;
         document.getElementById('decSponsorsCheckboxes').innerHTML = getActiveParties().map((p) => `
           <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold cursor-pointer">
             <input type="checkbox" name="decSponsor" value="${p.id}" /><span>${p.icon} ${p.name}</span>
           </label>
         `).join('');
+        populateDirectMinSelect();
       }
 
       function populateDirectMinSelect() {
         const sel = document.getElementById('directMinSelect');
+        const propSel = document.getElementById('propMinSelect');
         const myMins = getUserMinistries(getEffectiveUser());
-        sel.innerHTML = myMins.map((m) => {
-          const cd = getMinistryCooldownInfo(m.id);
-          return `<option value="${m.id}">${m.name} ${cd.available ? '(✓ Disponible)' : `(⏳ En espera · ${cd.remainingText})`}</option>`;
-        }).join('');
+        if (sel) {
+          sel.innerHTML = myMins.map((m) => {
+            const cd = getMinistryCooldownInfo(m.id);
+            return `<option value="${m.id}">${m.name} ${cd.available ? '(✓ Disponible)' : `(⏳ En espera · ${cd.remainingText})`}</option>`;
+          }).join('');
+        }
+        if (propSel) {
+          const propSource = myMins.length ? myMins : ministries;
+          propSel.innerHTML = propSource.map((m) => `<option value="${escapeHTML(m.name)}">${m.id}. ${escapeHTML(m.name)}</option>`).join('');
+        }
         updateDirectCooldownHint();
       }
 
@@ -2947,9 +3010,11 @@
             gdpCost: gdp,
             fiscalTag: gdp === 0 ? 'Costo $0 · Reasignación Interna' : `${gdp.toFixed(2).replace('.', ',')}% PIB`,
             haciendaSigned: isHaciendaUser,
+            haciendaWaived: false,
             haciendaStatus: isHaciendaUser ? 'FIRMADO' : 'PENDIENTE',
             haciendaSignedBy: isHaciendaUser ? eff.name : '',
             haciendaThread: [],
+            revisionHistory: [],
             presidentSigned: false,
             presidentSignedBy: '',
             status: 'En votación de Gabinete y Firmas',
@@ -2962,6 +3027,7 @@
             docUrl: document.getElementById('directDecDocUrl').value.trim(),
             docTag: document.getElementById('directDecDocTag').value,
             signedBy: eff.name,
+            createdAt: Date.now(),
             timestamp: Date.now(),
             dateStr: new Date().toLocaleString('es-CL', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
           };
@@ -3057,13 +3123,18 @@
       });
 
       function renderMinisterialDecrees() {
+        renderMinisterPrivateInbox();
+
         const normalizedList = ministerialDecrees.map(normalizeExecDecree);
         const promulgatedList = normalizedList.filter((d) => d.isPromulgated);
-        const pendingList = normalizedList.filter((d) => !d.isPromulgated);
+        const discardedList = normalizedList.filter((d) => !d.isPromulgated && d.presResolution === 'DESCARTADO');
+        const pendingList = normalizedList.filter((d) => !d.isPromulgated && d.presResolution !== 'DESCARTADO');
 
         document.getElementById('signedDecreesCount').textContent = normalizedList.length;
         document.getElementById('pendingDecCount').textContent = pendingList.length;
         document.getElementById('promulgatedDecCount').textContent = promulgatedList.length;
+        const discEl = document.getElementById('discardedDecCount');
+        if (discEl) discEl.textContent = discardedList.length;
 
         const navPendingBadge = document.getElementById('pendingExecBadge');
         if (pendingList.length > 0) {
@@ -3073,15 +3144,17 @@
           navPendingBadge.classList.add('hidden');
         }
 
+        const debtLimit = Number(fiscalFirewall?.threshold) || 48.5;
+        const debtLimitStr = debtLimit.toFixed(1).replace('.', ',');
         const totalGdp = promulgatedList.reduce((acc, d) => acc + (Number(d.gdpCost) || 0), 0);
         const projectedDebt = 46.7 + totalGdp;
-        const margin = Math.max(0, 48.5 - projectedDebt);
+        const margin = Math.max(0, debtLimit - projectedDebt);
 
-        document.getElementById('kpiGdpSpentVal').textContent = `${projectedDebt.toFixed(2).replace('.', ',')}% / 48,5%`;
+        document.getElementById('kpiGdpSpentVal').textContent = `${projectedDebt.toFixed(2).replace('.', ',')}% / ${debtLimitStr}%`;
         document.getElementById('gdpTotalSpentText').textContent = totalGdp === 0 ? '0,00% del PIB ($0 neto)' : `${totalGdp.toFixed(2).replace('.', ',')}% del PIB`;
         document.getElementById('gdpProjectedDebtLabel').textContent = `Actual: ${projectedDebt.toFixed(2).replace('.', ',')}%`;
-        document.getElementById('gdpProjectedBar').style.width = `${Math.min(100, (projectedDebt / 48.5) * 100)}%`;
-        document.getElementById('gdpRemainingText').textContent = `Margen al gatillo (48,5%): ${margin.toFixed(2).replace('.', ',')} pp disponibles`;
+        document.getElementById('gdpProjectedBar').style.width = `${Math.min(100, (projectedDebt / debtLimit) * 100)}%`;
+        document.getElementById('gdpRemainingText').textContent = `Margen al gatillo (${debtLimitStr}%): ${margin.toFixed(2).replace('.', ',')} pp disponibles`;
 
         const eff = getEffectiveUser();
         const adminActive = isRealAdmin();
@@ -3089,12 +3162,21 @@
         const canVoteCabinet = !eff?.isPreview && (eff?.role === 'MINISTRO' || eff?.role === 'HACIENDA') && myMins.length > 0;
         const canSignHacienda = isHaciendaMinister(eff);
 
-        const listToRender = execDecFilter === 'PENDING' ? pendingList : (execDecFilter === 'PROMULGATED' ? promulgatedList : normalizedList);
+        const listToRender = execDecFilter === 'PENDING'
+          ? pendingList
+          : execDecFilter === 'PROMULGATED'
+            ? promulgatedList
+            : execDecFilter === 'DISCARDED'
+              ? discardedList
+              : normalizedList;
 
         const renderCompactCard = (d) => {
           const costBadge = Number(d.gdpCost) === 0
             ? `<span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[10px] font-extrabold">Costo $0 · Reasignación</span>`
             : `<span class="px-2 py-0.5 rounded bg-navy-900 text-amber-300 text-[10px] font-extrabold">${Number(d.gdpCost).toFixed(2).replace('.', ',')}% PIB</span>`;
+          const signLabel = (d.haciendaWaived || !d.haciendaSigned)
+            ? `<span class="font-bold text-amber-800">⚠️ Promulgado sin firma Hacienda</span>`
+            : `<span class="font-bold text-emerald-800">✓ Hacienda + Presidencia</span>`;
           return `
             <div class="p-3.5 rounded-xl bg-slate-50 border border-emerald-200/80 flex flex-col justify-between gap-2">
               <div>
@@ -3107,23 +3189,35 @@
               </div>
               <div class="flex items-center justify-between pt-2 border-t border-slate-200/70 text-[10px]">
                 ${costBadge}
-                <span class="font-bold text-emerald-800">✓ Hacienda + Presidencia</span>
+                ${signLabel}
               </div>
             </div>
           `;
         };
 
+        const visibleCuentaDecrees = showAllCuentaDecrees ? promulgatedList : promulgatedList.slice(0, 6);
+        const toggleCuentaBtnHTML = promulgatedList.length > 6
+          ? `<div class="md:col-span-3 flex justify-center pt-1">
+              <button type="button" id="toggleCuentaDecreesBtn" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 text-xs font-extrabold transition">
+                ${showAllCuentaDecrees ? '▲ Mostrar solo últimos 6 decretos' : `▼ Ver todos los decretos promulgados (${promulgatedList.length})`}
+              </button>
+            </div>`
+          : '';
+
         document.getElementById('cuentaDecreesFeed').innerHTML = !promulgatedList.length
           ? `<div class="md:col-span-3 p-4 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center text-xs text-slate-500">Aún no hay decretos promulgados con firma presidencial.</div>`
-          : promulgatedList.slice(0, 6).map(renderCompactCard).join('');
+          : visibleCuentaDecrees.map(renderCompactCard).join('') + toggleCuentaBtnHTML;
+
+        document.getElementById('toggleCuentaDecreesBtn')?.addEventListener('click', () => {
+          showAllCuentaDecrees = !showAllCuentaDecrees;
+          renderMinisterialDecrees();
+        });
 
         const listContainer = document.getElementById('ministerialDecreesList');
         if (!listToRender.length) {
           listContainer.innerHTML = `<div class="lg:col-span-2 bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center text-xs text-slate-500">No hay decretos en esta categoría.</div>`;
           return;
         }
-
-        renderMinisterPrivateInbox();
 
         listContainer.innerHTML = listToRender.map((d) => {
           const costBadge = Number(d.gdpCost) === 0
@@ -3132,10 +3226,14 @@
 
           const statusBanner = getResolutionBadgeHTML(d.presResolution, d.isPromulgated);
           const isOwnerMinister = !eff?.isPreview && eff?.role === 'MINISTRO' && canAccessPrivateItem(d);
+          const isBlockedByRes = d.presResolution === 'DESCARTADO' || d.presResolution === 'CORRECCION';
 
-          const myCurrentVote = myMins.length ? (d.votes[myMins[0].id] || '') : '';
+          const myVoteVals = myMins.map((m) => d.votes[m.id] || '');
+          const uniqueMyVotes = [...new Set(myVoteVals.filter(Boolean))];
+          const myCurrentVote = uniqueMyVotes.length === 1 && myVoteVals.every((v) => v === uniqueMyVotes[0]) ? uniqueMyVotes[0] : '';
 
-          const hacStatus = d.haciendaSigned ? 'FIRMADO' : (d.haciendaStatus || 'PENDIENTE');
+          const hacWaived = d.isPromulgated && (d.haciendaWaived || !d.haciendaSigned);
+          const hacStatus = d.haciendaSigned ? 'FIRMADO' : (hacWaived ? 'OMITIDO' : (d.haciendaStatus || 'PENDIENTE'));
           const hacStepCls = hacStatus === 'FIRMADO'
             ? 'bg-emerald-50 border-emerald-300 text-emerald-950'
             : hacStatus === 'RECHAZADO'
@@ -3144,6 +3242,7 @@
                 ? 'bg-indigo-50 border-indigo-300 text-indigo-950'
                 : 'bg-amber-50 border-amber-200 text-amber-900';
           const hacStepTxt = hacStatus === 'FIRMADO' ? '✓ Certificado'
+            : hacStatus === 'OMITIDO' ? '⚠️ Sin firma (Pres.)'
             : hacStatus === 'RECHAZADO' ? '✕ Rechazado'
             : hacStatus === 'OBSERVACIONES' ? '📩 Observaciones'
             : '⏳ Pendiente';
@@ -3154,17 +3253,17 @@
                 <div class="font-extrabold">1. Ingreso</div>
                 <div class="truncate text-emerald-700 font-semibold">✓ Listo</div>
               </div>
-              <div class="p-2.5 rounded-xl ${d.favor > d.contra ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-slate-50 border-slate-200 text-slate-700'}">
+              <div class="p-2.5 rounded-xl ${d.cabinetApproved ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : (d.contra >= d.favor && d.contra > 0 ? 'bg-red-50 border-red-200 text-red-900' : 'bg-slate-50 border-slate-200 text-slate-700')}">
                 <div class="font-extrabold">2. Gabinete</div>
-                <div class="font-bold">✓${d.favor} · ✕${d.contra}</div>
+                <div class="font-bold">✓${d.favor} · ✕${d.contra} <span class="text-[10px] font-normal">(${d.extFavor} ext.)</span></div>
               </div>
               <div class="p-2.5 rounded-xl border ${hacStepCls}">
                 <div class="font-extrabold">3. Hacienda</div>
                 <div class="font-bold">${hacStepTxt}</div>
               </div>
-              <div class="p-2.5 rounded-xl ${d.isPromulgated ? 'bg-navy-900 text-amber-300 border border-navy-900' : 'bg-amber-50 border border-amber-200 text-amber-900'}">
+              <div class="p-2.5 rounded-xl ${d.isPromulgated ? 'bg-navy-900 text-amber-300 border border-navy-900' : (d.presResolution === 'DESCARTADO' ? 'bg-red-50 border-red-200 text-red-900' : 'bg-amber-50 border border-amber-200 text-amber-900')}">
                 <div class="font-extrabold">4. Presidente</div>
-                <div class="font-bold">${d.isPromulgated ? '👑 Firmado' : '⏳ Pendiente'}</div>
+                <div class="font-bold">${d.isPromulgated ? '👑 Firmado' : (d.presResolution === 'DESCARTADO' ? '🚫 Descartado' : (d.presResolution === 'CORRECCION' ? '✏️ En corrección' : '⏳ Pendiente'))}</div>
               </div>
             </div>
           `;
@@ -3198,9 +3297,19 @@
             </div>
           ` : '';
 
-          const cabinetVoteControls = (!d.isPromulgated && canVoteCabinet) ? `
+          const multiPortfolioPicker = myMins.length > 1
+            ? `<select id="cabMinSel-${d.id}" class="px-2 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-bold text-navy-900">
+                <option value="ALL">Todas mis carteras (${myMins.length})</option>
+                ${myMins.map((m) => `<option value="${m.id}">${escapeHTML(m.name)} (${d.votes[m.id] || 'sin voto'})</option>`).join('')}
+              </select>`
+            : '';
+
+          const cabinetVoteControls = (!d.isPromulgated && !isBlockedByRes && canVoteCabinet) ? `
             <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
-              <span class="text-[11px] font-bold text-navy-900">🗳️ Tu voto ministerial:</span>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-bold text-navy-900">🗳️ Tu voto ministerial:</span>
+                ${multiPortfolioPicker}
+              </div>
               <div class="flex items-center gap-1.5">
                 <button type="button" data-cab-id="${d.id}" data-cab-val="favor" class="cab-vote-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition ${myCurrentVote === 'favor' ? 'bg-emerald-600 text-white shadow-2xs' : 'bg-white border border-slate-300 text-emerald-800 hover:bg-emerald-50'}">✓ Aprobar</button>
                 <button type="button" data-cab-id="${d.id}" data-cab-val="contra" class="cab-vote-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition ${myCurrentVote === 'contra' ? 'bg-red-600 text-white shadow-2xs' : 'bg-white border border-slate-300 text-red-700 hover:bg-red-50'}">✕ Rechazar</button>
@@ -3209,7 +3318,7 @@
             </div>
           ` : '';
 
-          const haciendaBtn = (!d.isPromulgated && canSignHacienda)
+          const haciendaBtn = (!d.isPromulgated && !isBlockedByRes && canSignHacienda)
             ? `
               ${!d.haciendaSigned ? `<button type="button" data-sign-hac="${d.id}" class="sign-hac-btn px-3 py-1.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-extrabold shadow-2xs transition">🖋️ Firmar Hacienda</button>` : ''}
               <button type="button" data-hac-rev="${d.id}" data-hac-mode="OBSERVACIONES" class="open-hac-rev-btn px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-2xs transition">📩 Solicitar Info / Obs.</button>
@@ -3217,7 +3326,7 @@
             `
             : '';
 
-          const presidentBtn = (!d.isPromulgated && adminActive)
+          const presidentBtn = (!d.isPromulgated && !isBlockedByRes && adminActive)
             ? `<button type="button" data-sign-pres="${d.id}" class="sign-pres-btn px-3.5 py-1.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-amber-300 text-[11px] font-extrabold shadow-sm transition">👑 Firmar y Promulgar Decreto</button>`
             : '';
 
@@ -3225,7 +3334,7 @@
             ? `<button type="button" data-res-type="DECREE" data-res-id="${d.id}" class="open-res-btn px-2.5 py-1.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-[11px] font-extrabold shadow-2xs transition">📩 Resolver / Mensaje</button>`
             : '';
 
-          const editOwnerBtn = (!d.isPromulgated && d.presResolution !== 'DESCARTADO' && isOwnerMinister)
+          const editOwnerBtn = (!d.isPromulgated && d.presResolution !== 'DESCARTADO' && (isOwnerMinister || adminActive))
             ? `<button type="button" data-edit-exec-type="DECREE" data-edit-exec-id="${d.id}" class="open-edit-exec-btn px-2.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-navy-950 text-[11px] font-extrabold shadow-2xs transition">✏️ Editar / Subsanar</button>`
             : '';
 
@@ -3273,10 +3382,20 @@
         document.querySelectorAll('.cab-vote-btn').forEach((b) => b.addEventListener('click', () => {
           const id = b.dataset.cabId;
           const val = b.dataset.cabVal;
+          const target = ministerialDecrees.find((d) => d.id === id);
+          if (!target || target.presResolution === 'DESCARTADO' || target.presResolution === 'CORRECCION') {
+            return showToast('Este decreto no admite votación en su estado actual');
+          }
+          const selEl = document.getElementById(`cabMinSel-${id}`);
+          const selectedMinVal = selEl ? selEl.value : 'ALL';
+          const targetMins = selectedMinVal === 'ALL'
+            ? myMins
+            : myMins.filter((m) => String(m.id) === String(selectedMinVal));
+
           const updated = ministerialDecrees.map((d) => {
             if (d.id !== id) return d;
             const nextVotes = { ...(d.cabinetVotes || {}) };
-            myMins.forEach((m) => { nextVotes[m.id] = val; });
+            targetMins.forEach((m) => { nextVotes[m.id] = val; });
             return { ...d, cabinetVotes: nextVotes };
           });
           syncToFirebase('ministerialDecrees', updated);
@@ -3285,12 +3404,22 @@
 
         document.querySelectorAll('.sign-hac-btn').forEach((b) => b.addEventListener('click', () => {
           const id = b.dataset.signHac;
+          const targetRaw = ministerialDecrees.find((d) => d.id === id);
+          if (!targetRaw) return;
+          const target = normalizeExecDecree(targetRaw);
+          if (target.presResolution === 'DESCARTADO' || target.presResolution === 'CORRECCION') {
+            return showToast('No se puede certificar un decreto descartado o en corrección');
+          }
+          if (target.contra >= target.favor && target.contra > 0) {
+            if (!confirm(`⚠️ Advertencia de Gabinete: este decreto tiene ${target.contra} voto(s) en contra y ${target.favor} a favor. ¿Deseas estampar la firma de Hacienda de todas formas?`)) return;
+          }
           const effNow = getEffectiveUser();
           const now = new Date().toLocaleString('es-CL', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
           const updated = ministerialDecrees.map((d) => d.id === id ? {
             ...d,
             haciendaSigned: true,
             haciendaCertified: true,
+            haciendaWaived: false,
             haciendaStatus: 'FIRMADO',
             haciendaSignedBy: effNow ? effNow.name : 'Hacienda',
             haciendaThread: [...(d.haciendaThread || []), {
@@ -3359,21 +3488,46 @@
         document.querySelectorAll('.sign-pres-btn').forEach((b) => b.addEventListener('click', () => {
           if (!isRealAdmin()) return;
           const id = b.dataset.signPres;
-          const target = normalizeExecDecree(ministerialDecrees.find((d) => d.id === id) || {});
-          if (!target.haciendaSigned) {
-            if (!confirm('Aún falta la firma del Ministro de Hacienda. ¿Deseas firmar y promulgar el decreto directamente como Presidente?')) return;
+          const targetRaw = ministerialDecrees.find((d) => d.id === id);
+          if (!targetRaw) return;
+          const target = normalizeExecDecree(targetRaw);
+
+          if (target.presResolution === 'DESCARTADO' || target.presResolution === 'CORRECCION') {
+            return showToast('No se puede promulgar un decreto descartado o con correcciones pendientes');
           }
+
+          const currentPromGdp = ministerialDecrees
+            .map(normalizeExecDecree)
+            .filter((d) => d.isPromulgated && d.id !== id)
+            .reduce((acc, d) => acc + (Number(d.gdpCost) || 0), 0);
+          const nextDebt = 46.7 + currentPromGdp + (Number(target.gdpCost) || 0);
+          const limit = Number(fiscalFirewall?.threshold) || 48.5;
+          if (nextDebt > limit + 0.0001) {
+            const excess = (nextDebt - limit).toFixed(2).replace('.', ',');
+            return showToast(`🚫 Bloqueo Regla Dual: promulgar este decreto excede el gatillo (${limit.toFixed(1).replace('.', ',')}%) en +${excess} pp PIB`);
+          }
+
+          if (target.contra >= target.favor && target.contra > 0) {
+            if (!confirm(`⚠️ Advertencia de Gabinete: este decreto tiene ${target.contra} voto(s) en contra y ${target.favor} a favor. ¿Deseas promulgarlo igualmente?`)) return;
+          }
+
+          if (!target.haciendaSigned) {
+            if (!confirm('⚠️ Aún falta la firma del Ministro de Hacienda. ¿Deseas promulgar el decreto directamente como Presidente dejando constancia de que no tiene firma de Hacienda?')) return;
+          }
+
           const updated = ministerialDecrees.map((d) => d.id === id ? {
             ...d,
-            haciendaSigned: true,
-            haciendaCertified: true,
+            haciendaSigned: Boolean(d.haciendaSigned),
+            haciendaCertified: Boolean(d.haciendaCertified),
+            haciendaWaived: !d.haciendaSigned,
             presidentSigned: true,
             presidentSignedBy: `${realUser.name} (Presidente)`,
-            status: 'Promulgado (Vigente)',
-            timestamp: Date.now()
+            status: d.haciendaSigned ? 'Promulgado (Vigente)' : 'Promulgado sin firma de Hacienda (Presidencia)',
+            createdAt: d.createdAt || d.timestamp || Date.now(),
+            promulgatedAt: Date.now()
           } : d);
           syncToFirebase('ministerialDecrees', updated);
-          addAuditEntry(`Firmó y promulgó Decreto Ejecutivo: ${target.title}`);
+          addAuditEntry(`Firmó y promulgó Decreto Ejecutivo${target.haciendaSigned ? '' : ' (sin firma Hacienda)'}: ${target.title}`);
           showToast('👑 Decreto firmado y promulgado en Cuenta Pública');
         }));
 
@@ -3454,7 +3608,7 @@
                   <div class="flex flex-wrap items-center gap-1.5">
                     ${(isOwner && p.presResolution !== 'DESCARTADO') ? `<button type="button" data-edit-exec-type="PROP" data-edit-exec-id="${p.id}" class="open-edit-exec-btn px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-navy-950 text-[10px] font-extrabold transition">✏️ Corregir</button>` : ''}
                     ${adminActive ? `<button type="button" data-res-type="PROP" data-res-id="${p.id}" class="open-res-btn px-2.5 py-1 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-[10px] font-extrabold transition">📩 Resolver / Mensaje</button>` : ''}
-                    ${adminActive ? `<button type="button" data-promote-prop="${p.id}" class="promote-prop-btn px-2.5 py-1 rounded-lg bg-navy-900 hover:bg-navy-800 text-amber-300 text-[10px] font-extrabold transition">📜 Elevar a Ley</button>` : ''}
+                    ${(adminActive && p.presResolution !== 'DESCARTADO') ? `<button type="button" data-promote-prop="${p.id}" class="promote-prop-btn px-2.5 py-1 rounded-lg bg-navy-900 hover:bg-navy-800 text-amber-300 text-[10px] font-extrabold transition">📜 Elevar a Ley</button>` : ''}
                     ${canDel ? `<button type="button" data-del-prop="${p.id}" class="del-prop-btn px-2 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-[10px] font-bold">🗑️</button>` : ''}
                   </div>
                 </div>
@@ -3476,13 +3630,17 @@
           if (!isRealAdmin()) return;
           const id = b.dataset.promoteProp;
           const prop = proposedDecrees.find((x) => x.id === id);
-          if (!prop) return;
-          const nextNum = String(decrees.length + 1).padStart(2, '0');
+          if (!prop || prop.presResolution === 'DESCARTADO') return;
+          const maxLawNum = decrees.reduce((max, item) => {
+            const m = String(item.code || '').match(/LEY-(\d+)/i);
+            return m ? Math.max(max, Number(m[1])) : max;
+          }, 0);
+          const nextNum = String(maxLawNum + 1).padStart(2, '0');
           const newLaw = {
             id: 'ley-' + Date.now(),
             code: `LEY-${nextNum}`,
             ministry: prop.ministry,
-            fiscalBadge: Number(prop.gdp) === 0 ? 'Costo Cero / Reasignación' : 'Certificado Hacienda / DIPRES',
+            fiscalBadge: Number(prop.gdp) === 0 ? 'Costo Cero / Reasignación' : 'Pendiente certificación Hacienda',
             date: 'Año 1 · Sem. 1',
             title: prop.title,
             impact: prop.targetImpact || `Iniciativa ministerial (${prop.ministry}) · Costo est. ${Number(prop.gdp).toFixed(2).replace('.', ',')}% PIB`,
@@ -3635,6 +3793,12 @@
           }
           return next;
         });
+        syncToFirebase('ministries', updated);
+        addAuditEntry(`Actualizó Ministerio #${id}`);
+        document.getElementById('editMinModal').classList.add('hidden');
+        document.getElementById('editMinModal').classList.remove('flex');
+        showToast('Ministerio actualizado');
+      });
 
       document.getElementById('closeHacReviewBtn').addEventListener('click', () => {
         document.getElementById('haciendaReviewModal').classList.add('hidden');
@@ -3674,12 +3838,6 @@
         document.getElementById('haciendaReviewModal').classList.add('hidden');
         document.getElementById('haciendaReviewModal').classList.remove('flex');
         showToast(mode === 'RECHAZADO' ? '✕ Decreto marcado como Rechazado por Hacienda' : '📩 Observaciones presupuestarias enviadas');
-      });
-        syncToFirebase('ministries', updated);
-        addAuditEntry(`Actualizó Ministerio #${id}`);
-        document.getElementById('editMinModal').classList.add('hidden');
-        document.getElementById('editMinModal').classList.remove('flex');
-        showToast('Ministerio actualizado');
       });
 
       ['minFilterSelect', 'minAreaFilter'].forEach((id) => document.getElementById(id).addEventListener('change', renderMinistries));
@@ -3764,7 +3922,27 @@
       // Cuenta Pública KPIs
       function renderKPIs() {
         const adminActive = isRealAdmin();
-        document.getElementById('kpiGrid').innerHTML = kpis.map((item, idx) => `
+        const promulgatedGdp = ministerialDecrees
+          .map(normalizeExecDecree)
+          .filter((d) => d.isPromulgated)
+          .reduce((acc, d) => acc + (Number(d.gdpCost) || 0), 0);
+        const debtLimit = Number(fiscalFirewall?.threshold) || 48.5;
+        const liveDebt = 46.7 + promulgatedGdp;
+        const liveMargin = Math.max(0, debtLimit - liveDebt);
+
+        document.getElementById('kpiGrid').innerHTML = kpis.map((rawItem, idx) => {
+          const isDebtKpi = normName(rawItem.label).includes('deuda publica') || idx === 2;
+          const item = isDebtKpi
+            ? {
+                ...rawItem,
+                current: `${liveDebt.toFixed(2).replace('.', ',')}% PIB`,
+                goal: `Bajo gatillo ${debtLimit.toFixed(1).replace('.', ',')}%`,
+                gap: `Holgura: ${liveMargin.toFixed(2).replace('.', ',')} pp`,
+                history: promulgatedGdp === 0 ? 'Decretos promulgados: $0 neto' : `Gasto neto decretos: +${promulgatedGdp.toFixed(2).replace('.', ',')}% PIB`,
+                progress: Math.min(100, Math.round((liveDebt / debtLimit) * 100))
+              }
+            : rawItem;
+          return `
           <article class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-1.5">
@@ -3783,7 +3961,8 @@
             </div>
             <div class="mt-2 pt-2 border-t border-slate-100 text-[10px] text-slate-400">Fuente: ${escapeHTML(item.source)}</div>
           </article>
-        `).join('');
+        `;
+        }).join('');
 
         document.querySelectorAll('.edit-kpi-btn').forEach((b) => b.addEventListener('click', () => {
           const idx = Number(b.dataset.editKpi);
@@ -3980,12 +4159,13 @@
       }
 
       function renderCriticalPending() {
-        const pendingExec = ministerialDecrees.map(normalizeExecDecree).filter((d) => !d.isPromulgated).length;
+        const pendingExec = ministerialDecrees.map(normalizeExecDecree).filter((d) => !d.isPromulgated && d.presResolution !== 'DESCARTADO').length;
+        const pendingProps = proposedDecrees.filter((p) => p.presResolution !== 'DESCARTADO').length;
         const surveyOk = isValidGoogleFormUrl(gFormConfig.url);
         const cards = [
           { ok: sessionOpen, title: sessionOpen ? 'Sesión en Curso' : (meetings.length ? 'Sesión Programada' : 'Sin Sesión Convocada'), btn: 'Ver Sesiones', act: 'SESSION' },
           { ok: pendingExec === 0, title: pendingExec === 0 ? 'Decretos al Día' : `${pendingExec} Decreto(s) por Firmar`, btn: 'Ir a Firmas', act: 'EXEC' },
-          { ok: proposedDecrees.length === 0, title: `${proposedDecrees.length} Anteproyecto(s) en Revisión`, btn: 'Revisar Leyes', act: 'PROPS' },
+          { ok: pendingProps === 0, title: `${pendingProps} Anteproyecto(s) en Revisión`, btn: 'Revisar Leyes', act: 'PROPS' },
           { ok: surveyOk, title: surveyOk ? 'Encuesta Activa' : 'Encuesta Pendiente', btn: 'Configurar', act: 'SURVEY' }
         ];
         document.getElementById('criticalPendingGrid').innerHTML = cards.map((c) => `
