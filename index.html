@@ -157,16 +157,16 @@
     <div class="border-t border-slate-100 bg-slate-50/90">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
         <nav class="flex items-center gap-1">
-          <button id="navPresidenciaBtn" type="button" data-tab="presidencia" class="nav-tab tab-active px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5">
+          <button id="navPresidenciaBtn" type="button" data-tab="presidencia" class="hidden nav-tab tab-inactive px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5">
             👑 Portal Mi Presidente
           </button>
-          <button id="navMiMinisterioBtn" type="button" data-tab="mimisterio" class="nav-tab tab-inactive px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5">
+          <button id="navMiMinisterioBtn" type="button" data-tab="mimisterio" class="hidden nav-tab tab-inactive px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5">
             🏢 Portal Mi Ministerio <span id="navMinPendingBadge" class="px-1.5 py-0.5 rounded-full bg-amber-400/30 text-navy-950 text-[10px] font-extrabold">0</span><span id="myInboxBadge" class="hidden px-1.5 py-0.5 rounded-full bg-chileRed text-white text-[10px] font-extrabold">0</span>
           </button>
-          <button id="navHaciendaBtn" type="button" data-tab="hacienda" class="nav-tab tab-inactive px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5">
+          <button id="navHaciendaBtn" type="button" data-tab="hacienda" class="hidden nav-tab tab-inactive px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5">
             💰 Portal Hacienda <span id="navHacPendingBadge" class="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[10px] font-extrabold">0</span>
           </button>
-          <button type="button" data-tab="gabinete" class="nav-tab tab-inactive px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5">
+          <button type="button" data-tab="gabinete" class="nav-tab tab-active px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5">
             📜 Leyes y Decretos <span id="pendingExecBadge" class="hidden px-1.5 py-0.5 rounded-full bg-amber-400 text-navy-950 text-[10px] font-extrabold">0</span>
           </button>
           <button id="navMensajeriaBtn" type="button" data-tab="mensajeria" class="hidden nav-tab tab-inactive px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5">
@@ -212,7 +212,7 @@
     <!-- ==========================================================
          PESTAÑA 1: PORTAL MI PRESIDENTE (INSTRUCCIONES + MANDO E1–E6)
          ========================================================== -->
-    <section id="tab-presidencia" class="tab-panel space-y-5">
+    <section id="tab-presidencia" class="tab-panel hidden space-y-5">
       <!-- Encabezado de Contexto Presidencial -->
       <div class="bg-gradient-to-r from-navy-950 via-navy-900 to-navy-800 text-white rounded-2xl p-5 sm:p-6 shadow-md border border-navy-700 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div class="space-y-1">
@@ -681,7 +681,7 @@
     <!-- ==========================================================
          PESTAÑA 4: LEYES, DECRETOS Y GABINETE (SEMÁFORO E1–E6)
          ========================================================== -->
-    <section id="tab-gabinete" class="tab-panel hidden space-y-4">
+    <section id="tab-gabinete" class="tab-panel space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2.5 bg-white rounded-2xl border border-slate-200 p-3 shadow-xs">
         <div class="inline-flex flex-wrap p-1 rounded-xl bg-slate-100 gap-1">
           <button type="button" data-min-sub="firmados" class="min-sub-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-navy-900 text-white transition">📜 Decretos (<span id="signedDecreesCount">0</span>)</button>
@@ -1874,7 +1874,7 @@
     }
 
     // Estado Global Unificado
-    let realUser = null, previewMode = 'ADMIN', activeTab = 'presidencia', activePresSub = 'instrucciones', activeMinSub = 'firmados';
+    let realUser = null, previewMode = 'ADMIN', activeTab = 'gabinete', activePresSub = 'instrucciones', activeMinSub = 'firmados';
     let execDecFilter = 'ALL', execLawFilter = 'ALL', activeChannelId = 'general', channelFilterMode = 'ALL', auditFilter = 'ALL';
     let hacStatusFilter = 'ALL';
     let openExecItem = null, showCorrectionInModal = false, isSubmittingDec = false;
@@ -2491,9 +2491,34 @@
       $('navHacPendingBadge').textContent = pendingHacDocs + semPendingHac;
     }
 
+    function getAllowedTabs(u) {
+      if (!u) return ['gabinete', 'cuenta'];
+      if (u.role === 'PRESIDENTE' && !u.isPreview) {
+        return ['presidencia', 'mimisterio', 'hacienda', 'gabinete', 'mensajeria', 'cuenta'];
+      }
+      if (u.role === 'HACIENDA') {
+        return ['hacienda', 'gabinete', 'mensajeria', 'cuenta'];
+      }
+      if (u.role === 'MINISTRO') {
+        return u.isPreview
+          ? ['mimisterio', 'gabinete', 'cuenta']
+          : ['mimisterio', 'gabinete', 'mensajeria', 'cuenta'];
+      }
+      return ['gabinete', 'cuenta'];
+    }
+
+    function getDefaultTab(u) {
+      if (!u) return 'gabinete';
+      if (u.role === 'PRESIDENTE' && !u.isPreview) return 'presidencia';
+      if (u.role === 'HACIENDA') return 'hacienda';
+      if (u.role === 'MINISTRO') return 'mimisterio';
+      return 'gabinete';
+    }
+
     function switchTab(t) {
       const u = getEffUser();
-      if (t === 'mensajeria' && (!u || u.isPreview)) t = 'gabinete';
+      const allowed = getAllowedTabs(u);
+      if (!allowed.includes(t)) t = getDefaultTab(u);
       activeTab = t;
       $$('.tab-panel').forEach((p) => p.classList.toggle('hidden', p.id !== `tab-${t}`));
       $$('.nav-tab').forEach((b) => {
@@ -2615,7 +2640,7 @@
     $('logoutBtn').onclick = async () => {
       if (presenceTimer) { clearInterval(presenceTimer); presenceTimer = null; }
       if (myPresenceRef) { await update(myPresenceRef, { online: false, lastSeenAt: Date.now() }).catch(() => {}); myPresenceRef = null; }
-      await signOut(auth); localStorage.removeItem(PROFILE_KEY); switchTab('presidencia'); showToast('Sesión cerrada');
+      await signOut(auth); localStorage.removeItem(PROFILE_KEY); switchTab('gabinete'); showToast('Sesión cerrada');
     };
 
     // Firebase Sync
@@ -2643,7 +2668,22 @@
     subNode('kpis', (v) => { const l = toList(v); if (l.length) kpis = l; renderKPIs(); });
     subNode('gFormConfig', (v) => { if (v) gFormConfig = v; renderGoogleForm(); renderPresidency(); });
     subNode('fiscalFirewall', (v) => { if (v) fiscalFirewall = { ...fiscalFirewall, ...v }; renderFirewall(); renderDecrees(); renderKPIs(); });
-    subNode('ministries', (v) => { const l = toList(v); if (l.length) ministries = l; initPresidenteSelectors(); initMinisterioSelector(); updateAuthUI(); renderMinistries(); renderMyMinistry(); renderPresidency(); renderHacienda(); });
+    subNode('ministries', (v) => {
+      const l = toList(v);
+      if (l.length) ministries = l;
+      const u = getEffUser();
+      if (u?.role === 'MINISTRO') {
+        const uMins = getUserMins(u);
+        if (uMins.length) sgpm.selectedMinistryId = Number(uMins[0].id);
+      }
+      initPresidenteSelectors();
+      initMinisterioSelector();
+      updateAuthUI();
+      renderMinistries();
+      renderMyMinistry();
+      renderPresidency();
+      renderHacienda();
+    });
     subNode('ministerialDecrees', (v) => { const l = toList(v); ministerialDecrees = l.length ? l : structuredClone(INITIAL_DECREES); renderDecrees(); renderMyMinistry(); renderNotifications(); renderKPIs(); renderPresidency(); renderHacienda(); });
     subNode('proposedDecrees', (v) => { proposedDecrees = toList(v); renderProposals(); renderMyMinistry(); renderNotifications(); renderPresidency(); renderHacienda(); });
     subNode('sgpmState', (v) => {
@@ -2691,15 +2731,22 @@
       $('openCreateNormBtn').classList.toggle('hidden', !canCreate);
       $('presQuickSurveyBtn').classList.toggle('hidden', !admin);
 
-      // Si un ministro entra autenticado, restringimos la pestaña Presidencia si no es admin
-      if (u && !u.isPreview && u.role === 'MINISTRO') {
-        $('navPresidenciaBtn').classList.add('hidden');
-        if (activeTab === 'presidencia') switchTab('mimisterio');
-      } else {
-        $('navPresidenciaBtn').classList.remove('hidden');
+      const allowedTabs = getAllowedTabs(u);
+      $('navPresidenciaBtn').classList.toggle('hidden', !allowedTabs.includes('presidencia'));
+      $('navMiMinisterioBtn').classList.toggle('hidden', !allowedTabs.includes('mimisterio'));
+      $('navHaciendaBtn').classList.toggle('hidden', !allowedTabs.includes('hacienda'));
+      $('navMensajeriaBtn').classList.toggle('hidden', !allowedTabs.includes('mensajeria'));
+
+      if (u?.role === 'MINISTRO' && mins.length && !mins.some((m) => Number(m.id) === Number(sgpm.selectedMinistryId))) {
+        sgpm.selectedMinistryId = Number(mins[0].id);
+      }
+      initMinisterioSelector();
+
+      if (!allowedTabs.includes(activeTab)) {
+        switchTab(getDefaultTab(u));
       }
 
-      $('userBadgeText').textContent = !u ? 'Gabinete · Coordinación Ejecutiva'
+      $('userBadgeText').textContent = !u ? 'Ciudadano · Transparencia Pública'
         : `${u.name} · ${u.role === 'PRESIDENTE' ? 'Presidente' : u.role === 'HACIENDA' ? 'Hacienda' : (mins.length ? mins.map((m) => m.name).join(', ') : 'Ministro')}`;
 
       if (isCab) {
@@ -2964,14 +3011,31 @@
     function initMinisterioSelector() {
       const sel = $('activeMinistrySelect');
       if (!sel) return;
-      sel.innerHTML = ministries.map((m) =>
+      const u = getEffUser();
+      const myMins = getUserMins(u);
+      const visibleList = (u?.role === 'MINISTRO') ? myMins : ministries;
+
+      if (!visibleList.length) {
+        sel.innerHTML = '<option value="">Sin cartera asignada aún</option>';
+        sel.disabled = true;
+        return;
+      }
+
+      sel.innerHTML = visibleList.map((m) =>
         `<option value="${m.id}">${m.id}. Ministerio de ${esc(m.name)}</option>`
       ).join('');
-      sel.value = sgpm.selectedMinistryId || 14;
+
+      if (!visibleList.some((m) => Number(m.id) === Number(sgpm.selectedMinistryId))) {
+        sgpm.selectedMinistryId = Number(visibleList[0].id);
+      }
+      sel.value = sgpm.selectedMinistryId;
+      sel.disabled = (u?.role === 'MINISTRO' && visibleList.length <= 1);
     }
 
     $('activeMinistrySelect').addEventListener('change', (e) => {
-      sgpm.selectedMinistryId = Number(e.target.value);
+      const nextId = Number(e.target.value);
+      if (!canEditMin(nextId)) return;
+      sgpm.selectedMinistryId = nextId;
       saveSgpmState(false);
       renderMyMinistry();
     });
@@ -2983,10 +3047,22 @@
     function renderMyMinistry() {
       const u = getEffUser();
       const myMins = getUserMins(u);
-      const isSignedInMinister = Boolean(u && !u.isPreview && u.role === 'MINISTRO' && myMins.length);
 
-      // Si el usuario es ministro y su cartera seleccionada aún no está en sus carteras, sincronizarla
-      if (isSignedInMinister && !myMins.some((m) => Number(m.id) === Number(sgpm.selectedMinistryId))) {
+      if (u?.role === 'MINISTRO' && !myMins.length) {
+        $('minActiveTitle').textContent = 'Sin cartera asignada todavía';
+        $('minActiveSubtitle').textContent = 'Presidencia aún no ha vinculado tu usuario a uno de los 25 ministerios.';
+        $('minPortfolioAreaBadge').textContent = 'Pendiente de designación';
+        $('minCooldownBadge').textContent = '—';
+        $('minSummaryStats').innerHTML = '';
+        $('minPresTasksList').innerHTML = '<div class="p-6 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-950">Solicita al Presidente designarte en tu cartera desde el Centro de Mando.</div>';
+        $('minTodoList').innerHTML = '';
+        $('minNotesTextarea').value = '';
+        $('myMinistryDecreesList').innerHTML = '';
+        $('myMinistryPropsList').innerHTML = '';
+        return;
+      }
+
+      if (u?.role === 'MINISTRO' && myMins.length && !myMins.some((m) => Number(m.id) === Number(sgpm.selectedMinistryId))) {
         sgpm.selectedMinistryId = Number(myMins[0].id);
       }
 
@@ -4687,10 +4763,15 @@
     // DELEGACIÓN GLOBAL DE CLICS Y CAMBIOS
     // ==========================================================
     document.addEventListener('click', (e) => {
-      // Saltar al Portal Mi Ministerio desde Presidencia o 25 Ministerios
+      // Saltar al Portal Mi Ministerio desde Presidencia o 25 Ministerios (solo dueño o Presidente)
       const jumpMin = e.target.closest('.jump-min-portal');
       if (jumpMin) {
-        sgpm.selectedMinistryId = Number(jumpMin.dataset.jumpMinistry);
+        const targetId = Number(jumpMin.dataset.jumpMinistry);
+        if (!canEditMin(targetId)) {
+          showToast('Solo el titular de esta cartera o Presidencia puede abrir su portal', 'warn');
+          return;
+        }
+        sgpm.selectedMinistryId = targetId;
         saveSgpmState(false);
         switchTab('mimisterio');
         renderMyMinistry();
