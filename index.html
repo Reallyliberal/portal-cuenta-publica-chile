@@ -94,6 +94,31 @@
     html.dark .text-red-900, html.dark .text-red-800, html.dark .text-red-700 { color: #fca5a5 !important; }
     html.dark .bg-purple-50\/70 { background-color: rgba(168, 85, 247, .14) !important; border-color: rgba(192, 132, 252, .35) !important; }
     html.dark .text-purple-950 { color: #d8b4fe !important; }
+    /* === CONTRASTE MODO OSCURO (ampliación: fondos pastel, hovers y textos oscuros) === */
+    html.dark .bg-emerald-100, html.dark .bg-emerald-200 { background-color: rgba(16, 185, 129, .22) !important; }
+    html.dark .bg-amber-100, html.dark .bg-amber-200, html.dark .bg-amber-50\/50 { background-color: rgba(245, 158, 11, .22) !important; }
+    html.dark .bg-red-100 { background-color: rgba(239, 68, 68, .22) !important; }
+    html.dark .bg-teal-100 { background-color: rgba(20, 184, 166, .22) !important; }
+    html.dark .bg-indigo-100, html.dark .bg-blue-100 { background-color: rgba(59, 130, 246, .22) !important; }
+    html.dark .bg-slate-200, html.dark .bg-slate-200\/70, html.dark .bg-slate-200\/80 { background-color: #273549 !important; }
+    html.dark .bg-slate-50\/60, html.dark .bg-slate-50\/90 { background-color: #131f35 !important; }
+    html.dark .hover\:bg-red-100:hover { background-color: rgba(239, 68, 68, .32) !important; }
+    html.dark .hover\:bg-teal-100:hover { background-color: rgba(20, 184, 166, .32) !important; }
+    html.dark .hover\:bg-amber-100:hover { background-color: rgba(245, 158, 11, .32) !important; }
+    html.dark .hover\:bg-indigo-50:hover { background-color: rgba(59, 130, 246, .22) !important; }
+
+    html.dark .text-red-950, html.dark .text-red-600 { color: #fca5a5 !important; }
+    html.dark .text-teal-950, html.dark .text-teal-700 { color: #5eead4 !important; }
+    html.dark .text-amber-600 { color: #fbbf24 !important; }
+    html.dark .text-slate-900, html.dark .text-slate-950 { color: #f1f5f9 !important; }
+    html.dark .text-slate-400 { color: #94a3b8 !important; }
+
+    /* Botones con fondo ámbar sólido: texto oscuro (antes quedaba blanco sobre ámbar) */
+    html.dark .bg-amber-300.text-navy-950, html.dark .bg-amber-400.text-navy-950, html.dark .bg-amber-500.text-navy-950 { color: #0b1426 !important; }
+
+    html.dark select option { background-color: #0b1324 !important; color: #f1f5f9 !important; }
+    html.dark input:disabled, html.dark textarea:disabled, html.dark select:disabled,
+    html.dark input[readonly], html.dark textarea[readonly] { background-color: #1e293b !important; color: #94a3b8 !important; }
   </style>
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans antialiased selection:bg-navy-900 selection:text-white min-h-screen flex flex-col">
@@ -297,18 +322,12 @@
                 <textarea id="presTaskDesc" rows="3" required placeholder="Detalla el mandato presidencial, metas verificables, coordinación intersectorial y entregables esperados..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-navy-900"></textarea>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label for="presTaskPriority" class="block text-xs font-extrabold text-navy-950 mb-1">Prioridad</label>
+              \1\2 class="block text-xs font-extrabold text-navy-950 mb-1">Prioridad</label>
                   <select id="presTaskPriority" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900">
                     <option value="Urgente">🔴 Urgente</option>
                     <option value="Alta" selected>🟠 Alta</option>
                     <option value="Normal">🔵 Normal</option>
                   </select>
-                </div>
-                <div>
-                  <label for="presTaskDeadline" class="block text-xs font-extrabold text-navy-950 mb-1">Fecha Límite *</label>
-                  <input id="presTaskDeadline" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900" />
                 </div>
               </div>
 
@@ -1010,24 +1029,19 @@
         <div class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
           <div>
             <label class="block text-xs font-extrabold text-navy-950 mb-1">1. 📋 Explicar medida *</label>
-            <textarea id="directDecDesc" rows="2" required placeholder="Qué hace exactamente este decreto y cómo se ejecuta operativamente..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea>
+            <textarea id="directDecDesc" maxlength="5000" rows="2" required placeholder="Qué hace exactamente este decreto y cómo se ejecuta operativamente..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-extrabold text-navy-950 mb-1">2. 🎯 A quién llega y qué esperas que cambie *</label>
-              <textarea id="directDecTarget" rows="2" required placeholder="Beneficiarios directos (familias, pymes, regiones) y métricas concretas de impacto..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea>
+              <textarea id="directDecTarget" maxlength="5000" rows="2" required placeholder="Beneficiarios directos (familias, pymes, regiones) y métricas concretas de impacto..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea>
             </div>
             <div>
               <label class="block text-xs font-extrabold text-navy-950 mb-1">3. 🌐 Fuentes o ejemplo de otro país *</label>
-              <textarea id="directDecSources" rows="2" required placeholder="Respaldo DIPRES / INE / OCDE o experiencia comparada internacional..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea>
+              <textarea id="directDecSources" maxlength="5000" rows="2" required placeholder="Respaldo DIPRES / INE / OCDE o experiencia comparada internacional..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea>
             </div>
             <div>
-              <label class="block text-xs font-extrabold text-navy-950 mb-1">4. ⏳ Plazos e hitos de ejecución *</label>
-              <textarea id="directDecTimeline" rows="2" required placeholder="Cronograma verificable: Día 1, 30 días, cierre Año 1 / Año 2..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea>
-            </div>
-            <div>
-              <label class="block text-xs font-extrabold text-navy-950 mb-1">5. 📊 Evidencia [A/B] y riesgos acotados <span class="font-semibold text-slate-500">(opcional)</span></label>
-              <textarea id="directDecEvidence" rows="2" placeholder="Evidencia empírica [A/B], supuestos y mitigación de riesgos (opcional)..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea>
+              \g<1>4\2 maxlength="5000" rows="2" placeholder="Evidencia empírica [A/B], supuestos y mitigación de riesgos (opcional)..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea>
             </div>
           </div>
         </div>
@@ -1097,12 +1111,12 @@
         </div>
 
         <div class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
-          <div><label class="block text-xs font-extrabold text-navy-950 mb-1">1. 📋 Explicar medida *</label><textarea id="propJustifInput" rows="2" required placeholder="Qué establece exactamente esta ley y cómo se financia o implementa..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea></div>
+          <div><label class="block text-xs font-extrabold text-navy-950 mb-1">1. 📋 Explicar medida *</label><textarea id="propJustifInput" maxlength="5000" rows="2" required placeholder="Qué establece exactamente esta ley y cómo se financia o implementa..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea></div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div><label class="block text-xs font-extrabold text-navy-950 mb-1">2. 🎯 A quién llega y qué esperas que cambie *</label><textarea id="propTargetInput" rows="2" required placeholder="Beneficiarios directos y métricas concretas de impacto..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea></div>
-            <div><label class="block text-xs font-extrabold text-navy-950 mb-1">3. 🌐 Fuentes o ejemplo de otro país *</label><textarea id="propSourcesInput" rows="2" required placeholder="Respaldo DIPRES / OCDE o experiencia comparada internacional..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea></div>
-            <div><label class="block text-xs font-extrabold text-navy-950 mb-1">4. ⏳ Plazos e hitos <span class="font-semibold text-slate-500">(opcional)</span></label><textarea id="propTimelineInput" rows="2" placeholder="Cronograma legislativo y despliegue..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea></div>
-            <div><label class="block text-xs font-extrabold text-navy-950 mb-1">5. 📊 Evidencia [A/B] y riesgos acotados <span class="font-semibold text-slate-500">(opcional)</span></label><textarea id="propEvidenceInput" rows="2" placeholder="Evidencia empírica y riesgos acotados (opcional)..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea></div>
+            <div><label class="block text-xs font-extrabold text-navy-950 mb-1">2. 🎯 A quién llega y qué esperas que cambie *</label><textarea id="propTargetInput" maxlength="5000" rows="2" required placeholder="Beneficiarios directos y métricas concretas de impacto..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea></div>
+            <div><label class="block text-xs font-extrabold text-navy-950 mb-1">3. 🌐 Fuentes o ejemplo de otro país *</label><textarea id="propSourcesInput" maxlength="5000" rows="2" required placeholder="Respaldo DIPRES / OCDE o experiencia comparada internacional..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea></div>
+            <div><label class="block text-xs font-extrabold text-navy-950 mb-1">4. ⏳ Plazos e hitos <span class="font-semibold text-slate-500">(opcional)</span></label><textarea id="propTimelineInput" maxlength="5000" rows="2" placeholder="Cronograma legislativo y despliegue..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea></div>
+            <div><label class="block text-xs font-extrabold text-navy-950 mb-1">5. 📊 Evidencia [A/B] y riesgos acotados <span class="font-semibold text-slate-500">(opcional)</span></label><textarea id="propEvidenceInput" maxlength="5000" rows="2" placeholder="Evidencia empírica y riesgos acotados (opcional)..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea></div>
           </div>
         </div>
         <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs sm:text-sm font-extrabold transition">⚖️ Registrar Proyecto de Ley</button>
@@ -1293,12 +1307,12 @@
             <p id="editExecGdpHint" class="text-[10px] text-slate-500 mt-0.5"></p>
           </div>
         </div>
-        <textarea id="editExecDesc" rows="2" required placeholder="1. Explicar medida *" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"></textarea>
+        <textarea id="editExecDesc" maxlength="5000" rows="2" required placeholder="1. Explicar medida *" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"></textarea>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <textarea id="editExecTarget" rows="2" required placeholder="2. A quién llega y qué cambia *" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"></textarea>
-          <textarea id="editExecSources" rows="2" required placeholder="3. Fuentes o ejemplo comparado *" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"></textarea>
+          <textarea id="editExecTarget" maxlength="5000" rows="2" required placeholder="2. A quién llega y qué cambia *" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"></textarea>
+          <textarea id="editExecSources" maxlength="5000" rows="2" required placeholder="3. Fuentes o ejemplo comparado *" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"></textarea>
           <textarea id="editExecTimeline" rows="2" placeholder="4. Plazos e hitos de ejecución" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"></textarea>
-          <textarea id="editExecEvidence" rows="2" placeholder="5. Evidencia [A/B] y riesgos acotados (opcional)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"></textarea>
+          <textarea id="editExecEvidence" maxlength="5000" rows="2" placeholder="5. Evidencia [A/B] y riesgos acotados (opcional)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"></textarea>
         </div>
         <input id="editExecDocUrl" type="url" placeholder="Enlace documento (opcional)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
         <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs">✅ Guardar Correcciones y Reenviar a E2</button>
@@ -1657,7 +1671,6 @@
             title: 'Plan de Resolución Quirúrgica Vespertina y Sábados',
             description: 'Habilitar extensión horaria en 28 hospitales base para reducir en 18% la lista de espera quirúrgica no GES mediante reasignación interna y pago por productividad médica.',
             priority: 'Urgente',
-            deadline: plusDays(7),
             completed: false,
             requiresHacienda: true,
             fiscalAmount: 4200,
@@ -1670,7 +1683,6 @@
             title: 'Despliegue de Pórticos Lectores y Control Fronterizo Integrado',
             description: 'Coordinar con Carabineros, PDI y Delegaciones Presidenciales la instalación de 45 puntos de control vehicular automatizado en rutas estructurantes macrozona norte y centro.',
             priority: 'Urgente',
-            deadline: plusDays(5),
             completed: false,
             requiresHacienda: true,
             fiscalAmount: 3150,
@@ -1683,7 +1695,6 @@
             title: 'Catastro Nacional de Infraestructura Escolar Crítica y Continuidad Gratuidad',
             description: 'Entregar informe auditado por SLEP sobre reparaciones urgentes de calefacción y techumbres previo al invierno, asegurando continuidad operativa sin afectar cobertura de Gratuidad.',
             priority: 'Alta',
-            deadline: plusDays(12),
             completed: true,
             requiresHacienda: false,
             fiscalAmount: 0,
@@ -1696,7 +1707,6 @@
             title: 'Aceleración de Licitaciones de Concesiones Hídricas y Embalses',
             description: 'Publicar calendario vinculante de apertura de ofertas para 3 obras de acumulación hídrica en regiones de Coquimbo y Valparaíso.',
             priority: 'Alta',
-            deadline: plusDays(14),
             completed: false,
             requiresHacienda: false,
             fiscalAmount: 0,
@@ -1709,7 +1719,6 @@
             title: 'Ventanilla Única de Permisos Sectoriales para Proyectos de Inversión',
             description: 'Reducir en 35% los plazos de tramitación sectorial mediante silencio administrativo positivo y trazabilidad digital interoperable.',
             priority: 'Alta',
-            deadline: plusDays(10),
             completed: true,
             requiresHacienda: false,
             fiscalAmount: 0,
@@ -1722,7 +1731,6 @@
             title: 'Plan de Emergencia Habitacional: Reactivación de Obras Paralizadas',
             description: 'Aplicar mecanismo de reajuste polinómico extraordinario para destrabar 14 proyectos habitacionales con avance superior al 60%.',
             priority: 'Urgente',
-            deadline: plusDays(9),
             completed: false,
             requiresHacienda: true,
             fiscalAmount: 5800,
@@ -1735,7 +1743,6 @@
             title: 'Programa de Subsidio a la Contratación Formal Juvenil y Femenina',
             description: 'Diseñar focalización de bonificación a la contratación formal en sectores de comercio, turismo y servicios regionales.',
             priority: 'Normal',
-            deadline: plusDays(18),
             completed: false,
             requiresHacienda: false,
             fiscalAmount: 0,
@@ -1748,7 +1755,6 @@
             title: 'Misión Comercial Asia-Pacífico para Atracción de Inversión en Energías Limpias',
             description: 'Preparar agenda bilateral con fondos soberanos e inversionistas en hidrógeno verde, almacenamiento BESS y minería sostenible.',
             priority: 'Normal',
-            deadline: plusDays(20),
             completed: false,
             requiresHacienda: false,
             fiscalAmount: 0,
@@ -2106,6 +2112,62 @@
       };
     }
 
+    // Observación de Presidencia al mandar a corrección (se muestra al ministro hasta que subsane y reenvíe a E2)
+    function presCorrectionNote(item) {
+      if (!item || item.presResolution !== 'CORRECCION') return null;
+      const msgs = Array.isArray(item.privateMessages) ? item.privateMessages : [];
+      for (let i = msgs.length - 1; i >= 0; i--) {
+        if (msgs[i] && msgs[i].status === 'CORRECCION') return msgs[i];
+      }
+      return null;
+    }
+    function correctionNoteHtml(item) {
+      const m = presCorrectionNote(item);
+      if (!m) return '';
+      return `<div class="mt-2 p-3 rounded-lg border border-amber-400 bg-amber-50 text-amber-950 text-xs">
+        <div class="font-extrabold uppercase tracking-wider text-[10px] text-amber-800 mb-1">🛠️ Observación de Presidencia · corregir y reenviar a E2</div>
+        ${m.subject ? `<div class="font-bold">${esc(m.subject)}</div>` : ''}
+        <p class="whitespace-pre-line leading-relaxed mt-0.5">${esc(m.body || '')}</p>
+        ${m.time ? `<div class="text-[10px] opacity-70 mt-1">${esc(m.time)}</div>` : ''}
+      </div>`;
+    }
+
+    // Límite de 5.000 caracteres con contador en tiempo real (Decretos y Proyectos de Ley)
+    const MAX_NORM_CHARS = 5000;
+    const NORM_TEXT_IDS = ['directDecDesc','directDecTarget','directDecSources','directDecEvidence',
+      'propJustifInput','propTargetInput','propSourcesInput','propTimelineInput','propEvidenceInput',
+      'editExecDesc','editExecTarget','editExecSources','editExecEvidence','inCorrDesc','inCorrTarget','inCorrSources'];
+    function updateCharCounter(textarea, counterId, max = MAX_NORM_CHARS) {
+      const counter = document.getElementById(counterId);
+      if (!counter) return;
+      const len = textarea.value.length;
+      counter.textContent = `${len.toLocaleString('es-CL')} / ${max.toLocaleString('es-CL')} caracteres`;
+      counter.classList.toggle('text-red-600', len >= max);
+      counter.classList.toggle('font-bold', len >= max);
+    }
+    function ensureCharCounters() {
+      NORM_TEXT_IDS.forEach((id) => {
+        const ta = document.getElementById(id);
+        if (!ta || ta.dataset.cc === '1') return;
+        ta.dataset.cc = '1';
+        ta.setAttribute('maxlength', String(MAX_NORM_CHARS));
+        const cid = `cc-${id}`;
+        const wrap = document.createElement('div');
+        wrap.className = 'flex justify-end mt-0.5';
+        wrap.innerHTML = `<span id="${cid}" class="text-[10px] text-slate-500"></span>`;
+        ta.insertAdjacentElement('afterend', wrap);
+        ta.addEventListener('input', () => updateCharCounter(ta, cid));
+        updateCharCounter(ta, cid);
+      });
+    }
+    function exceedsNormLimit(ids) {
+      return ids.some((id) => ($(id)?.value || '').length > MAX_NORM_CHARS);
+    }
+    let _ccRaf = 0;
+    new MutationObserver(() => { cancelAnimationFrame(_ccRaf); _ccRaf = requestAnimationFrame(ensureCharCounters); })
+      .observe(document.body, { childList: true, subtree: true });
+    ensureCharCounters();
+
     function resBadge(res, stageCode) {
       if (res === 'CORRECCION') return `<span class="px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 text-[10px] font-extrabold">🛠️ Recorregir</span>`;
       if (res === 'DESCARTADO') return `<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-800 text-[10px] font-extrabold">🚫 Descartado</span>`;
@@ -2149,9 +2211,8 @@
         '',
         `3. FUENTES O EJEMPLO COMPARADO:\n${item.sourcesExample || 'Sin detalle'}`,
         '',
-        `4. PLAZOS E HITOS DE EJECUCIÓN:\n${item.timelineHitos || 'No especificado'}`,
-        '',
-        `5. EVIDENCIA [A/B] Y RIESGOS ACOTADOS:\n${item.evidenceRisks || 'No especificado'}`,
+        ...(item.kind === 'PROP' ? [`4. PLAZOS E HITOS:\n${item.timelineHitos || 'No especificado'}`, ''] : []),
+        `${item.kind === 'PROP' ? '5' : '4'}. EVIDENCIA [A/B] Y RIESGOS ACOTADOS:\n${item.evidenceRisks || 'No especificado'}`,
         '',
         '--- PROTOCOLO DE VOCERÍA PÚBLICA (SEGÚN ESTADO ACTUAL) ---',
         `PERMITIDO COMUNICAR: ${st.canSay}`,
@@ -2774,9 +2835,6 @@
       ].join('');
       $('presFilterMinistry').value = curFilter;
 
-      if (!$('presTaskDeadline').value) {
-        $('presTaskDeadline').value = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
-      }
     }
 
     $('selectAllMinsBtn').addEventListener('click', () => {
@@ -2802,7 +2860,6 @@
       const title = $('presTaskTitle').value.trim();
       const description = $('presTaskDesc').value.trim();
       const priority = $('presTaskPriority').value;
-      const deadline = $('presTaskDeadline').value;
       const requiresHacienda = $('presRequiresHacienda').checked;
       const fiscalAmount = requiresHacienda ? Math.max(0, Number($('presFiscalAmount').value) || 0) : 0;
       const budgetLine = requiresHacienda ? ($('presBudgetLine').value.trim() || 'Por imputar en coordinación con DIPRES') : '';
@@ -2815,7 +2872,6 @@
           title,
           description,
           priority,
-          deadline,
           completed: false,
           requiresHacienda,
           fiscalAmount,
@@ -2852,7 +2908,6 @@
       e.target.reset();
       $('presHaciendaFields').classList.add('hidden');
       $('selectAllMinsBtn').textContent = 'Seleccionar todos';
-      $('presTaskDeadline').value = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
 
       renderAll();
       showToast(
@@ -2950,7 +3005,6 @@
                     ${priorityBadge(t.priority)}
                     ${hacBadge}
                   </div>
-                  <span class="text-[11px] font-bold text-slate-500">Plazo: ${fmtDateISO(t.deadline)}</span>
                 </div>
 
                 <div>
@@ -2992,7 +3046,7 @@
         '--------------------------------------------------------------------',
         ...sgpm.presTasks.map((t) => {
           const min = getMinistryObj(t.ministryId);
-          return `[${t.completed ? 'CUMPLIDA' : 'PENDIENTE'}] ${min.name} | ${t.title} (Prioridad: ${t.priority} · Plazo: ${fmtDateISO(t.deadline)})${t.requiresHacienda ? ` · Hacienda: ${fmtMoneyMM(t.fiscalAmount)}` : ''}`;
+          return `[${t.completed ? 'CUMPLIDA' : 'PENDIENTE'}] ${min.name} | ${t.title} (Prioridad: ${t.priority})${t.requiresHacienda ? ` · Hacienda: ${fmtMoneyMM(t.fiscalAmount)}` : ''}`;
         })
       ];
       copyPlainText(lines.join('\n'), e.currentTarget);
@@ -3126,7 +3180,7 @@
 
       myDecs.forEach((d) => {
         if (!d.isPromulgated && (d.presResolution === 'CORRECCION' || d.haciendaStatus === 'OBSERVACIONES')) {
-          alerts.push({ tone: 'amber', type: 'DECREE', id: d.id, icon: '🛠️', title: `Recorrección solicitada: ${d.title}`, desc: d.presResolution === 'CORRECCION' ? 'Presidencia solicitó subsanar este decreto.' : 'Hacienda solicitó observaciones técnicas antes de certificar.' });
+          alerts.push({ tone: 'amber', type: 'DECREE', id: d.id, note: presCorrectionNote(d), icon: '🛠️', title: `Recorrección solicitada: ${d.title}`, desc: d.presResolution === 'CORRECCION' ? 'Presidencia solicitó subsanar este decreto.' : 'Hacienda solicitó observaciones técnicas antes de certificar.' });
         } else if (!d.isPromulgated && (d.presResolution === 'DESCARTADO' || d.haciendaStatus === 'RECHAZADO')) {
           alerts.push({ tone: 'red', type: 'DECREE', id: d.id, icon: '🚫', title: `Decreto descartado: ${d.title}`, desc: 'Revisa el fundamento oficial dentro del expediente.' });
         } else if (d.stageCode === 'E3' && cd.available) {
@@ -3136,7 +3190,7 @@
 
       myLaws.forEach((p) => {
         if (p.presResolution === 'CORRECCION' || p.haciendaStatus === 'OBSERVACIONES') {
-          alerts.push({ tone: 'amber', type: 'PROP', id: p.id, icon: '🛠️', title: `Recorrección en Proyecto de Ley: ${p.title}`, desc: 'Abre el expediente para leer la observación, responder o subsanar.' });
+          alerts.push({ tone: 'amber', type: 'PROP', id: p.id, note: presCorrectionNote(p), icon: '🛠️', title: `Recorrección en Proyecto de Ley: ${p.title}`, desc: 'Abre el expediente para leer la observación, responder o subsanar.' });
         } else if (p.presResolution === 'DESCARTADO' || p.haciendaStatus === 'RECHAZADO') {
           alerts.push({ tone: 'red', type: 'PROP', id: p.id, icon: '🚫', title: `Proyecto de Ley descartado: ${p.title}`, desc: 'Revisa los motivos registrados en el expediente.' });
         }
@@ -3151,7 +3205,7 @@
         const cls = a.tone === 'emerald' ? 'bg-emerald-50 border-emerald-300 text-emerald-950' : a.tone === 'red' ? 'bg-red-50 border-red-300 text-red-950' : 'bg-amber-50 border-amber-300 text-amber-950 pulse-reminder';
         return `
           <div class="p-3.5 rounded-2xl border ${cls} flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div><div class="font-extrabold">${a.icon} ${esc(a.title)}</div><div class="text-[11px] opacity-90 mt-0.5">${esc(a.desc)}</div></div>
+            <div class="min-w-0 flex-1"><div class="font-extrabold">${a.icon} ${esc(a.title)}</div><div class="text-[11px] opacity-90 mt-0.5">${esc(a.desc)}</div>${a.note ? `<div class="mt-1.5 p-2 rounded-lg border border-amber-400 text-[11px] font-semibold whitespace-pre-line">💬 ${a.note.subject ? `<strong>${esc(a.note.subject)}:</strong> ` : ''}${esc(a.note.body || '')}</div>` : ''}</div>
             <button type="button" data-open-exec-type="${a.type}" data-open-exec-id="${esc(a.id)}" class="open-exec-btn px-3 py-1.5 rounded-xl bg-navy-900 text-white text-[11px] font-extrabold shrink-0">Abrir Expediente →</button>
           </div>`;
       }).join('');
@@ -3166,7 +3220,6 @@
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div class="flex flex-wrap items-center gap-1.5">
                     ${priorityBadge(t.priority)}
-                    <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-bold">Plazo: ${fmtDateISO(t.deadline)}</span>
                   </div>
                   <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl cursor-pointer select-none border ${t.completed ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-slate-50 border-slate-300 text-navy-950 hover:bg-slate-100'} text-xs font-extrabold transition">
                     <input type="checkbox" data-toggle-pres-task="${esc(t.id)}" class="toggle-pres-task-cb w-4 h-4 accent-emerald-600 rounded" ${t.completed ? 'checked' : ''} />
@@ -3231,6 +3284,7 @@
               </div>
               <div class="font-extrabold text-navy-950">${esc(d.title)}</div>
               <p class="text-[11px] text-slate-600 line-clamp-2">${esc(d.desc)}</p>
+              ${correctionNoteHtml(d)}
               <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1">
                 <span class="text-[10px] text-slate-400">${esc(d.dateStr)}</span>
                 <div class="flex flex-wrap gap-1.5">
@@ -3254,6 +3308,7 @@
               </div>
               <div class="font-extrabold text-navy-950">${esc(p.title)}</div>
               <p class="text-[11px] text-slate-600 line-clamp-2">${esc(p.desc)}</p>
+              ${correctionNoteHtml(p)}
               <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1">
                 <span class="text-[10px] text-slate-400">${esc(p.dateStr)}</span>
                 <div class="flex flex-wrap gap-1.5">
@@ -3314,7 +3369,7 @@
         '==================================================',
         '1. TAREAS ASIGNADAS POR PRESIDENCIA:',
         ...(tasks.length
-          ? tasks.map((t) => `- [${t.completed ? 'CUMPLIDA' : 'PENDIENTE'}] ${t.title} (Plazo: ${fmtDateISO(t.deadline)})`)
+          ? tasks.map((t) => `- [${t.completed ? 'CUMPLIDA' : 'PENDIENTE'}] ${t.title}`)
           : ['- Sin mandatos asignados']),
         '',
         '2. BLOCK DE TAREAS INTERNAS:',
@@ -3660,6 +3715,7 @@
       if (fiscalFirewall.active && fiscalFirewall.freezePaidDecrees && gdp > 0 && !isAdmin()) return showToast('Cortafuego Fiscal activo: solo decretos $0', 'danger');
       const minObj = ministries.find((m) => Number(m.id) === minId);
       const docUrl = safeUrl($('directDecDocUrl').value);
+      if (exceedsNormLimit(['directDecDesc','directDecTarget','directDecSources','directDecEvidence'])) return showToast('El texto supera el límite permitido de 5.000 caracteres', 'danger');
 
       isSubmittingDec = true;
       $('signDirectBtn').disabled = true;
@@ -3679,7 +3735,6 @@
         desc: $('directDecDesc').value.trim(),
         targetImpact: $('directDecTarget').value.trim(),
         sourcesExample: $('directDecSources').value.trim(),
-        timelineHitos: $('directDecTimeline').value.trim(),
         evidenceRisks: $('directDecEvidence').value.trim(),
         docUrl,
         docTag: docUrl ? $('directDecDocTag').value : '',
@@ -3718,6 +3773,7 @@
       const gdp = Math.max(0, Number($('propGdpInput').value) || 0);
       const initStage = $('propStageSelect').value === 'E1' ? 'E1' : 'E2';
       const docUrl = safeUrl($('propDocUrlInput').value);
+      if (exceedsNormLimit(['propJustifInput','propTargetInput','propSourcesInput','propTimelineInput','propEvidenceInput'])) return showToast('El texto supera el límite permitido de 5.000 caracteres', 'danger');
 
       const newLaw = {
         id: 'prop-' + Date.now(),
@@ -3817,6 +3873,7 @@
                 </div>
                 <h4 class="text-sm font-extrabold text-navy-950 leading-snug">${esc(d.title)}</h4>
                 <p class="text-xs text-slate-600 line-clamp-2">${esc(d.desc)}</p>
+                ${needsAttention ? correctionNoteHtml(d) : ''}
               </div>
               <div class="pt-2 border-t border-slate-100 space-y-2">
                 <div class="flex flex-wrap items-center justify-between gap-1.5">
@@ -3888,6 +3945,7 @@
                 </div>
                 <h4 class="text-sm font-extrabold text-navy-950 leading-snug">${esc(p.title)}</h4>
                 <p class="text-xs text-slate-600 line-clamp-2">${esc(p.desc)}</p>
+                ${needsAttention ? correctionNoteHtml(p) : ''}
               </div>
               <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
                 <span class="text-slate-400">${esc(p.signedBy)} · ${esc(p.dateStr)}</span>
@@ -3992,8 +4050,8 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             ${item.targetImpact ? `<div class="p-3 rounded-2xl bg-blue-50/70 border border-blue-200"><div class="text-[10px] font-extrabold uppercase text-blue-900">2. 🎯 A quién llega y qué cambia</div><p class="text-slate-700 mt-1 whitespace-pre-line">${esc(item.targetImpact)}</p></div>` : ''}
             ${item.sourcesExample ? `<div class="p-3 rounded-2xl bg-emerald-50/60 border border-emerald-200"><div class="text-[10px] font-extrabold uppercase text-emerald-900">3. 🌐 Fuentes o ejemplo comparado</div><p class="text-slate-700 mt-1 whitespace-pre-line">${esc(item.sourcesExample)}</p></div>` : ''}
-            ${item.timelineHitos ? `<div class="p-3 rounded-2xl bg-amber-50/60 border border-amber-200"><div class="text-[10px] font-extrabold uppercase text-amber-900">4. ⏳ Plazos e hitos</div><p class="text-slate-700 mt-1 whitespace-pre-line">${esc(item.timelineHitos)}</p></div>` : ''}
-            ${item.evidenceRisks ? `<div class="p-3 rounded-2xl bg-purple-50/70 border border-purple-200"><div class="text-[10px] font-extrabold uppercase text-purple-950">5. 📊 Evidencia [A/B] y riesgos</div><p class="text-slate-700 mt-1 whitespace-pre-line">${esc(item.evidenceRisks)}</p></div>` : ''}
+            ${item.kind === 'PROP' && item.timelineHitos ? `<div class="p-3 rounded-2xl bg-amber-50/60 border border-amber-200"><div class="text-[10px] font-extrabold uppercase text-amber-900">4. ⏳ Plazos e hitos</div><p class="text-slate-700 mt-1 whitespace-pre-line">${esc(item.timelineHitos)}</p></div>` : ''}
+            ${item.evidenceRisks ? `<div class="p-3 rounded-2xl bg-purple-50/70 border border-purple-200"><div class="text-[10px] font-extrabold uppercase text-purple-950">${item.kind === 'PROP' ? '5' : '4'}. 📊 Evidencia [A/B] y riesgos</div><p class="text-slate-700 mt-1 whitespace-pre-line">${esc(item.evidenceRisks)}</p></div>` : ''}
           </div>
         </div>`;
 
@@ -4105,6 +4163,7 @@
             ${exportBtns}
           </div>
         </div>
+        ${canAccessPrivate(item) ? correctionNoteHtml(item) : ''}
         ${stageSelectorHtml}
         ${commsGuideHtml}
         ${blocksHtml}
@@ -4134,6 +4193,7 @@
           ev.preventDefault();
           const gdp = Math.max(0, Number($('inCorrGdp').value) || 0);
           if (!isLaw && gdp > 0.5) return showToast('Tope máximo de decreto: 0,50% PIB', 'danger');
+          if (exceedsNormLimit(['inCorrDesc','inCorrTarget','inCorrSources'])) return showToast('El texto supera el límite permitido de 5.000 caracteres', 'danger');
           const note = $('inCorrNote').value.trim();
           const node = isLaw ? 'proposedDecrees' : 'ministerialDecrees';
           const ok = await txDB(node, (cur) => toList(cur).map((x) => {
@@ -4787,7 +4847,7 @@
         const text = [
           `INSTRUCCIÓN PRESIDENCIAL · MINISTERIO DE ${min.name.toUpperCase()}`,
           `Título: ${task.title}`,
-          `Prioridad: ${task.priority} · Plazo: ${fmtDateISO(task.deadline)} · Estado: ${task.completed ? 'Cumplida' : 'Pendiente'}`,
+          `Prioridad: ${task.priority} · Estado: ${task.completed ? 'Cumplida' : 'Pendiente'}`,
           `Detalle: ${task.description}`,
           ...(task.requiresHacienda ? [`Visación Hacienda: Sí · Impacto: ${fmtMoneyMM(task.fiscalAmount)} · Partida: ${task.budgetLine}`] : [])
         ].join('\n');
