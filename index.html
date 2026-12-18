@@ -157,7 +157,7 @@
             <span class="px-2 py-0.5 rounded-full bg-navy-900 text-amber-300 text-[10px] font-extrabold">Año 1 · Sem. 1</span>
             <span id="liveSyncBadge" class="px-2 py-0.5 rounded-full bg-emerald-100 text-[10px] font-extrabold text-emerald-800">● Sincronizado</span>
           </div>
-          <p class="text-[11px] text-slate-500 truncate hidden sm:block">Coordinación Ejecutiva de Gabinete · Control Ministerial · 3 Fases · Visación DIPRES / Hacienda</p>
+          <p class="text-[11px] text-slate-500 truncate hidden sm:block">Coordinación Ejecutiva de Gabinete · Control Ministerial · Semáforo E1–E6 · Visación DIPRES / Hacienda</p>
         </div>
       </div>
 
@@ -216,9 +216,9 @@
         <div id="kpiOnlineSub" class="text-[11px] text-slate-500 truncate">Ver sesiones activas y última vez</div>
       </button>
       <button id="kpiCardDecrees" type="button" class="anim-card text-left bg-white hover:border-navy-900/40 rounded-2xl border border-slate-200/90 px-4 py-3 shadow-xs hover:shadow-sm group">
-        <div class="flex justify-between text-[10px] font-bold uppercase tracking-wider text-slate-500"><span>Fases Normativas</span><span class="text-slate-300 group-hover:text-navy-900">↗</span></div>
-        <div id="kpiPromulgatedVal" class="mt-0.5 text-sm sm:text-base font-extrabold text-navy-950">3 promulgados</div>
-        <div id="kpiPendingSub" class="text-[11px] text-amber-700 font-semibold">0 en borrador / revisión</div>
+        <div class="flex justify-between text-[10px] font-bold uppercase tracking-wider text-slate-500"><span>Semáforo Normativo</span><span class="text-slate-300 group-hover:text-navy-900">↗</span></div>
+        <div id="kpiPromulgatedVal" class="mt-0.5 text-sm sm:text-base font-extrabold text-navy-950">3 en ciclo (E4–E6)</div>
+        <div id="kpiPendingSub" class="text-[11px] text-amber-700 font-semibold">0 en revisión/cola (E1–E3)</div>
       </button>
       <button id="kpiCardCabinet" type="button" class="anim-card text-left bg-white hover:border-navy-900/40 rounded-2xl border border-slate-200/90 px-4 py-3 shadow-xs hover:shadow-sm group">
         <div class="flex justify-between text-[10px] font-bold uppercase tracking-wider text-slate-500"><span>25 Ministerios</span><span class="text-slate-300 group-hover:text-navy-900">↗</span></div>
@@ -235,7 +235,7 @@
     </section>
 
     <!-- ==========================================================
-         PESTAÑA 1: PORTAL MI PRESIDENTE (INSTRUCCIONES + MANDO 3 FASES)
+         PESTAÑA 1: PORTAL MI PRESIDENTE (INSTRUCCIONES + MANDO E1–E6)
          ========================================================== -->
     <section id="tab-presidencia" class="tab-panel hidden space-y-5">
       <!-- Encabezado de Contexto Presidencial -->
@@ -246,7 +246,7 @@
           </span>
           <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Portal Mi Presidente</h2>
           <p class="text-xs sm:text-sm text-slate-300 max-w-2xl">
-            Asigna instrucciones directas a uno o varios ministerios, monitorea el cumplimiento en tiempo real, deriva actos fiscales a Hacienda y gestiona las 3 fases: Borrador, Revisión y Promulgación y efectos.
+            Asigna instrucciones directas a uno o varios ministerios, monitorea el cumplimiento en tiempo real, deriva actos fiscales a Hacienda y despacha el Semáforo E1–E6.
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -273,15 +273,15 @@
             📤 Instrucciones y Metas al Gabinete
           </button>
           <button type="button" data-pres-sub="mando" class="pres-sub-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-navy-900 transition">
-            ⚖️ Despacho 3 Fases, 25 Carteras y Control Ejecutivo
+            ⚖️ Despacho E1–E6, 25 Carteras y Control Ejecutivo
           </button>
         </div>
         <div class="flex items-center gap-2 text-xs">
           <select id="exportScopeSelect" class="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-slate-50 text-navy-900 text-xs font-bold" title="Filtro de exportación .txt">
-            <option value="ALL">📦 Exportar .txt: Todo (3 fases)</option>
-            <option value="BORRADOR">📝 Solo Borrador (Fase 1)</option>
-            <option value="REVISION">⏳ Solo Revisión (Fase 2)</option>
-            <option value="PROMULGACION">👑 Solo Promulgación y efectos (Fase 3)</option>
+            <option value="ALL">📦 Exportar .txt: Todo (E1–E6)</option>
+            <option value="E2">⏳ Solo E2 (En revisión)</option>
+            <option value="E3E4">🚦 Solo E3–E4 (Cola y Árbitro)</option>
+            <option value="E5E6">👑 Solo E5–E6 (Sancionados/Vigentes)</option>
           </select>
         </div>
       </div>
@@ -322,9 +322,7 @@
                 <textarea id="presTaskDesc" rows="3" required placeholder="Detalla el mandato presidencial, metas verificables, coordinación intersectorial y entregables esperados..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-navy-900"></textarea>
               </div>
 
-              <div>
-                <div>
-                  <label for="presTaskPriority" class="block text-xs font-extrabold text-navy-950 mb-1">Prioridad</label>
+              \1\2 class="block text-xs font-extrabold text-navy-950 mb-1">Prioridad</label>
                   <select id="presTaskPriority" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900">
                     <option value="Urgente">🔴 Urgente</option>
                     <option value="Alta" selected>🟠 Alta</option>
@@ -403,7 +401,7 @@
         </div>
       </div>
 
-      <!-- SUB-VISTA PRESIDENCIA B: DESPACHO 3 FASES, 25 CARTERAS Y CONTROL EJECUTIVO -->
+      <!-- SUB-VISTA PRESIDENCIA B: DESPACHO E1–E6, 25 CARTERAS Y CONTROL EJECUTIVO -->
       <div id="pres-sub-mando" class="pres-sub-panel hidden space-y-4">
         <div id="criticalPendingGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
 
@@ -421,7 +419,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-3">
             <div class="flex items-center justify-between">
-              <h3 class="text-xs font-extrabold uppercase tracking-wider text-navy-950">🖋️ Despacho de Decretos (Borrador y Revisión)</h3>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-navy-950">🖋️ Despacho de Decretos (E1–E4)</h3>
               <button type="button" data-jump="gabinete" class="jump-btn text-xs font-bold text-navy-700 hover:underline">Ver todos →</button>
             </div>
             <div id="presDecreesQueue" class="space-y-2"></div>
@@ -498,7 +496,7 @@
               Cartera Sectorial
             </span>
             <span id="minCooldownBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-900 text-[11px] font-extrabold">
-              ✓ Lista para Promulgación
+              ✓ Ventana abierta (E4/E5)
             </span>
           </div>
           <h2 id="minActiveTitle" class="text-xl sm:text-2xl font-extrabold text-navy-950">
@@ -600,7 +598,7 @@
           <div class="flex items-center justify-between gap-2">
             <div>
               <h3 class="text-sm font-extrabold text-navy-950">📜 Decretos Ejecutivos de la Cartera</h3>
-              <p class="text-[11px] text-slate-500">Tope 0,50% PIB · 1. Borrador → 2. Revisión → 3. Promulgación y efectos.</p>
+              <p class="text-[11px] text-slate-500">Tope 0,50% PIB · Redacta en E1, envía a E2, sube a E4 al abrirse cooldown.</p>
             </div>
             <button type="button" id="myMinCreateDecreeBtn" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold transition shrink-0">+ Crear</button>
           </div>
@@ -667,11 +665,11 @@
             <div id="hacInboxList" class="space-y-4"></div>
           </div>
 
-          <!-- Decretos y Proyectos de Ley pendientes de certificación fiscal en el flujo de 3 fases -->
+          <!-- Decretos y Proyectos de Ley pendientes de certificación fiscal en el Semáforo E1–E6 -->
           <div class="bg-white rounded-2xl border border-teal-200 p-5 shadow-xs space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div>
-                <span class="text-[10px] font-extrabold uppercase tracking-wider text-teal-700">Flujo Normativo (3 Fases)</span>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-teal-700">Semáforo Normativo E1–E6</span>
                 <h3 class="text-sm font-extrabold text-navy-950">🖋️ Decretos y Leyes Pendientes de Certificación Hacienda</h3>
               </div>
               <span id="hacSemPendingCount" class="px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-900 text-xs font-extrabold">0</span>
@@ -700,7 +698,7 @@
     </section>
 
     <!-- ==========================================================
-         PESTAÑA 4: LEYES, DECRETOS Y GABINETE (3 FASES)
+         PESTAÑA 4: LEYES, DECRETOS Y GABINETE (SEMÁFORO E1–E6)
          ========================================================== -->
     <section id="tab-gabinete" class="tab-panel space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2.5 bg-white rounded-2xl border border-slate-200 p-3 shadow-xs">
@@ -710,18 +708,18 @@
           <button type="button" data-min-sub="gabinete" class="min-sub-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-navy-900 transition">🏢 25 Ministerios</button>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <button id="toggleSemaforoGuideBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-[11px] font-extrabold text-amber-950 transition">🚦 Guía 3 Fases</button>
+          <button id="toggleSemaforoGuideBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-[11px] font-extrabold text-amber-950 transition">🚦 Guía Semáforo E1–E6</button>
           <span id="myPortfoliosBadge" class="hidden px-2.5 py-1 rounded-xl bg-teal-50 border border-teal-200 text-[11px] font-extrabold text-teal-800"></span>
           <button id="openCreateNormBtn" type="button" class="hidden px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-700 to-navy-900 hover:brightness-110 text-white text-xs font-extrabold shadow-xs transition">+ Crear Ley o Decreto</button>
         </div>
       </div>
 
-      <!-- LEYENDA DESPLEGABLE DEL SISTEMA DE 3 FASES -->
+      <!-- LEYENDA DESPLEGABLE DEL SEMÁFORO OFICIAL E1-E6 -->
       <div id="semaforoGuidePanel" class="hidden bg-white rounded-2xl border border-amber-300 p-4 shadow-xs space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-navy-950">🚦 Flujo Simplificado en 3 Fases</h3>
-            <p class="text-[11px] text-slate-500">1. Borrador · 2. Revisión · 3. Promulgación y efectos.</p>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-navy-950">🚦 Código Único de Estado Oficial (Semáforo E1 – E6)</h3>
+            <p class="text-[11px] text-slate-500">Estándar de transparencia institucional: delimita qué se puede comunicar públicamente en cada etapa.</p>
           </div>
           <button type="button" id="closeSemaforoGuideBtn" class="px-2 py-1 rounded-lg bg-slate-100 text-xs font-bold text-slate-600">Cerrar ✕</button>
         </div>
@@ -734,13 +732,15 @@
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
             <div class="inline-flex flex-wrap p-1 rounded-xl bg-slate-100 text-xs font-bold gap-1">
               <button type="button" data-dec-filter="ALL" class="dec-filter-btn px-2.5 py-1 rounded-lg bg-navy-900 text-white">Todos</button>
-              <button type="button" data-dec-filter="BORRADOR" class="dec-filter-btn px-2.5 py-1 rounded-lg text-slate-600">1. Borrador (<span id="borradorDecCount">0</span>)</button>
-<button type="button" data-dec-filter="REVISION" class="dec-filter-btn px-2.5 py-1 rounded-lg text-slate-600">2. Revisión (<span id="revisionDecCount">0</span>)</button>
-<button type="button" data-dec-filter="PROMULGACION" class="dec-filter-btn px-2.5 py-1 rounded-lg text-slate-600">3. Promulgación y efectos (<span id="promulgatedDecCount">0</span>)</button>
+              <button type="button" data-dec-filter="E1" class="dec-filter-btn px-2.5 py-1 rounded-lg text-slate-600">E1 Borrador</button>
+              <button type="button" data-dec-filter="E2" class="dec-filter-btn px-2.5 py-1 rounded-lg text-slate-600">E2 Revisión (<span id="e2DecCount">0</span>)</button>
+              <button type="button" data-dec-filter="E3" class="dec-filter-btn px-2.5 py-1 rounded-lg text-slate-600">E3 Cola (<span id="e3DecCount">0</span>)</button>
+              <button type="button" data-dec-filter="E4" class="dec-filter-btn px-2.5 py-1 rounded-lg text-slate-600">E4 Árbitro (<span id="e4DecCount">0</span>)</button>
+              <button type="button" data-dec-filter="E5E6" class="dec-filter-btn px-2.5 py-1 rounded-lg text-slate-600">E5–E6 Vigentes (<span id="promulgatedDecCount">0</span>)</button>
               <button type="button" data-dec-filter="CORR" class="dec-filter-btn px-2.5 py-1 rounded-lg text-slate-600">🛠️ Recorregir (<span id="corrDecCount">0</span>)</button>
               <button type="button" data-dec-filter="DISCARDED" class="dec-filter-btn px-2.5 py-1 rounded-lg text-slate-600">🚫 Descartados (<span id="discardedDecCount">0</span>)</button>
             </div>
-            <input id="decSearchInput" type="search" placeholder="🔍 Buscar decreto, ministerio o fase..." class="w-full md:w-64 px-3 py-1.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-navy-900" />
+            <input id="decSearchInput" type="search" placeholder="🔍 Buscar decreto, ministerio o E1–E6..." class="w-full md:w-64 px-3 py-1.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-navy-900" />
           </div>
         </div>
         <div id="ministerialDecreesList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
@@ -751,9 +751,10 @@
         <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-2.5">
           <div class="inline-flex flex-wrap p-1 rounded-xl bg-slate-100 text-xs font-bold gap-1">
             <button type="button" data-law-filter="ALL" class="law-filter-btn px-2.5 py-1 rounded-lg bg-navy-900 text-white">Todas</button>
-            <button type="button" data-law-filter="BORRADOR" class="law-filter-btn px-2.5 py-1 rounded-lg text-slate-600">1. Borrador</button>
-<button type="button" data-law-filter="REVISION" class="law-filter-btn px-2.5 py-1 rounded-lg text-slate-600">2. Revisión</button>
-<button type="button" data-law-filter="PROMULGACION" class="law-filter-btn px-2.5 py-1 rounded-lg text-slate-600">3. Promulgación y efectos</button>
+            <button type="button" data-law-filter="E1" class="law-filter-btn px-2.5 py-1 rounded-lg text-slate-600">E1 Borrador</button>
+            <button type="button" data-law-filter="E2" class="law-filter-btn px-2.5 py-1 rounded-lg text-slate-600">E2 Revisión</button>
+            <button type="button" data-law-filter="E3E4" class="law-filter-btn px-2.5 py-1 rounded-lg text-slate-600">E3–E4 Debate/Cola</button>
+            <button type="button" data-law-filter="E5E6" class="law-filter-btn px-2.5 py-1 rounded-lg text-slate-600">E5–E6 Sancionadas</button>
             <button type="button" data-law-filter="CORR" class="law-filter-btn px-2.5 py-1 rounded-lg text-slate-600">🛠️ Recorregir</button>
           </div>
           <input id="lawSearchInput" type="search" placeholder="🔍 Buscar proyecto de ley o cartera..." class="w-full md:w-64 px-3 py-1.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-navy-900" />
@@ -769,7 +770,7 @@
             <option value="ALL">Estado: Todos (25)</option>
             <option value="NAMED">Nombrados</option>
             <option value="VACANT">Vacantes / Por designar</option>
-            <option value="AVAILABLE">Disponibles para Promulgación</option>
+            <option value="AVAILABLE">Disponibles para ingreso E4/E5</option>
           </select>
           <select id="minAreaFilter" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold">
             <option value="ALL">Área: Todas</option>
@@ -849,7 +850,7 @@
       <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div class="space-y-1">
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-navy-700">📉 Balance Fiscal · 3 Fases</span>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-navy-700">📉 Balance Fiscal · Semáforo E1–E6</span>
             <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Fuentes: DIPRES · BCCh · INE</span>
           </div>
           <div class="flex items-baseline gap-3 flex-wrap">
@@ -893,7 +894,7 @@
 
       <div class="bg-white rounded-2xl border border-emerald-200 p-4 shadow-xs space-y-3">
         <div class="flex items-center justify-between gap-2">
-          <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">📜 Decretos Promulgados y en Revisión · Haz clic para leer completo</h3>
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">📜 Decretos en Ciclo Oficial (E4–E6) · Haz clic para leer completo</h3>
           <button type="button" data-jump="gabinete" class="jump-btn text-xs font-bold text-navy-700 hover:underline">Ver todos →</button>
         </div>
         <div id="cuentaDecreesFeed" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
@@ -935,7 +936,7 @@
   </main>
 
   <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 mt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-    <div><strong class="text-navy-900">Sistema de Gestión Presidencial y Ministerial · Gobierno de Chile</strong> · Flujo de 3 Fases</div>
+    <div><strong class="text-navy-900">Sistema de Gestión Presidencial y Ministerial · Gobierno de Chile</strong> · Semáforo Oficial E1–E6</div>
     <span id="footerUpdateStamp" class="px-2.5 py-0.5 rounded-full bg-slate-200/80 text-navy-900 font-bold text-[11px]">Sincronizado</span>
   </footer>
 
@@ -975,7 +976,7 @@
       <div class="bg-navy-900 text-white px-5 py-4 space-y-3 shrink-0">
         <div class="flex items-center justify-between gap-3">
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Iniciativa Ministerial · 3 Fases</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Iniciativa Ministerial · Semáforo E1–E6</span>
             <h4 class="text-base sm:text-lg font-extrabold">Crear Ley o Decreto</h4>
           </div>
           <button type="button" data-close-modal="createNormModal" class="p-1.5 rounded-xl text-slate-300 hover:bg-white/10">✕</button>
@@ -991,7 +992,7 @@
         <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-2">
           <div>
             <div class="text-sm font-extrabold text-emerald-950">✍️ Redactar Decreto Ejecutivo</div>
-            <p class="text-xs text-emerald-800 mt-0.5">Puedes guardarlo en <strong>1. Borrador</strong>, enviarlo a <strong>2. Revisión</strong> con Hacienda y Presidencia, o pasarlo directo a <strong>3. Promulgación y efectos</strong> (<strong>Tope 0,50% PIB</strong>).</p>
+            <p class="text-xs text-emerald-800 mt-0.5">Puedes guardarlo en <strong>E1 (Borrador interno)</strong> o enviarlo directo a <strong>E2 (Revisión Técnica)</strong> con Hacienda y Presidencia (<strong>Tope 0,50% PIB</strong>).</p>
           </div>
         </div>
 
@@ -1014,21 +1015,35 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-amber-50/60 p-3 rounded-2xl border border-amber-200">
           <div>
-            <label class="block text-xs font-extrabold text-navy-950 mb-1">🚦 Fase Inicial</label>
+            <label class="block text-xs font-extrabold text-navy-950 mb-1">🚦 Etapa Inicial del Semáforo</label>
             <select id="directDecStageSelect" class="w-full px-3 py-2 rounded-xl border border-amber-300 text-xs bg-white font-bold text-navy-950">
-              <option value="REVISION">2. Revisión — Enviar a Revisión Técnica (Hacienda y Presidencia)</option>
-              <option value="BORRADOR">1. Borrador — Guardar en Mi Ministerio (Aún sin enviar)</option>
-              <option value="PROMULGACION">3. Promulgación y efectos — Publicación / vigencia directa</option>
+              <option value="E2">E2 — Enviar a Revisión Técnica (Hacienda y Presidencia)</option>
+              <option value="E1">E1 — Guardar Borrador en Mi Ministerio (Aún sin enviar)</option>
             </select>
           </div>
           <div class="text-[11px] text-amber-950 flex items-center">
-            <span>💡 En <strong>Borrador</strong> solo lo ve tu cartera y Presidencia; en <strong>Revisión</strong> ingresa a Hacienda; en <strong>Promulgación y efectos</strong> queda listo o vigente.</span>
+            <span>💡 En <strong>E1</strong> solo lo ve tu cartera y Presidencia; al pasarlo a <strong>E2</strong> ingresa oficialmente a revisión de Hacienda.</span>
           </div>
         </div>
 
-        <div class="space-y-2 bg-slate-50 p-4 rounded-2xl border border-slate-200">
-          <label for="directDecDesc" class="block text-xs font-extrabold text-navy-950">📋 Resumen Ejecutivo del Decreto * <span class="font-semibold text-slate-500">(Máx. 3.000 caracteres)</span></label>
-          <textarea id="directDecDesc" maxlength="3000" rows="7" required placeholder="Resume en un solo texto: qué hace la medida, a quién beneficia y qué cambia, fuentes o ejemplo de otro país, plazos, evidencia y riesgos acotados..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs bg-white leading-relaxed"></textarea>
+        <div class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+          <div>
+            <label class="block text-xs font-extrabold text-navy-950 mb-1">1. 📋 Explicar medida *</label>
+            <textarea id="directDecDesc" maxlength="5000" rows="2" required placeholder="Qué hace exactamente este decreto y cómo se ejecuta operativamente..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-extrabold text-navy-950 mb-1">2. 🎯 A quién llega y qué esperas que cambie *</label>
+              <textarea id="directDecTarget" maxlength="5000" rows="2" required placeholder="Beneficiarios directos (familias, pymes, regiones) y métricas concretas de impacto..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-navy-950 mb-1">3. 🌐 Fuentes o ejemplo de otro país *</label>
+              <textarea id="directDecSources" maxlength="5000" rows="2" required placeholder="Respaldo DIPRES / INE / OCDE o experiencia comparada internacional..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea>
+            </div>
+            <div>
+              \g<1>4\2 maxlength="5000" rows="2" placeholder="Evidencia empírica [A/B], supuestos y mitigación de riesgos (opcional)..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea>
+            </div>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -1056,11 +1071,10 @@
           <div><label class="block text-xs font-bold text-slate-700 mb-1">Cartera Patrocinante</label><select id="propMinSelect" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white font-semibold"></select></div>
           <div><label class="block text-xs font-bold text-slate-700 mb-1">Título de la Ley *</label><input id="propTitleInput" type="text" required placeholder="Ej: Ley Marco de Infraestructura Hídrica" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" /></div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">🚦 Fase Inicial</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">🚦 Etapa Inicial / Urgencia</label>
             <select id="propStageSelect" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white font-bold">
-              <option value="REVISION">2. Revisión — Enviar a Revisión Técnica</option>
-              <option value="BORRADOR">1. Borrador — Guardar en Cartera</option>
-              <option value="PROMULGACION">3. Promulgación y efectos — Sancionada / vigente</option>
+              <option value="E2">E2 — Enviar a Revisión Técnica</option>
+              <option value="E1">E1 — Guardar Borrador en Cartera</option>
             </select>
           </div>
         </div>
@@ -1096,9 +1110,14 @@
           </div>
         </div>
 
-        <div class="space-y-2 bg-slate-50 p-4 rounded-2xl border border-slate-200">
-          <label for="propJustifInput" class="block text-xs font-extrabold text-navy-950">📋 Resumen Ejecutivo del Proyecto de Ley * <span class="font-semibold text-slate-500">(Máx. 3.000 caracteres)</span></label>
-          <textarea id="propJustifInput" maxlength="3000" rows="7" required placeholder="Resume en un solo texto: qué establece la ley, beneficiarios e impacto esperado, financiamiento, fuentes o ejemplo internacional, plazos y riesgos acotados..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs bg-white leading-relaxed"></textarea>
+        <div class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+          <div><label class="block text-xs font-extrabold text-navy-950 mb-1">1. 📋 Explicar medida *</label><textarea id="propJustifInput" maxlength="5000" rows="2" required placeholder="Qué establece exactamente esta ley y cómo se financia o implementa..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="block text-xs font-extrabold text-navy-950 mb-1">2. 🎯 A quién llega y qué esperas que cambie *</label><textarea id="propTargetInput" maxlength="5000" rows="2" required placeholder="Beneficiarios directos y métricas concretas de impacto..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea></div>
+            <div><label class="block text-xs font-extrabold text-navy-950 mb-1">3. 🌐 Fuentes o ejemplo de otro país *</label><textarea id="propSourcesInput" maxlength="5000" rows="2" required placeholder="Respaldo DIPRES / OCDE o experiencia comparada internacional..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea></div>
+            <div><label class="block text-xs font-extrabold text-navy-950 mb-1">4. ⏳ Plazos e hitos <span class="font-semibold text-slate-500">(opcional)</span></label><textarea id="propTimelineInput" maxlength="5000" rows="2" placeholder="Cronograma legislativo y despliegue..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea></div>
+            <div><label class="block text-xs font-extrabold text-navy-950 mb-1">5. 📊 Evidencia [A/B] y riesgos acotados <span class="font-semibold text-slate-500">(opcional)</span></label><textarea id="propEvidenceInput" maxlength="5000" rows="2" placeholder="Evidencia empírica y riesgos acotados (opcional)..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></textarea></div>
+          </div>
         </div>
         <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs sm:text-sm font-extrabold transition">⚖️ Registrar Proyecto de Ley</button>
       </form>
@@ -1259,7 +1278,7 @@
         <div id="resRecipientInfo" class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-extrabold text-navy-900"></div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <select id="resStatusSelect" required class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
-            <option value="APROBADO">✅ Aprobado (Pasa a Promulgación y efectos)</option>
+            <option value="APROBADO">✅ Aprobado (Pasa a E3/E4 según cooldown)</option>
             <option value="CORRECCION">🛠️ Mandado a Recorrección</option>
             <option value="DESCARTADO">🚫 Descartado</option>
             <option value="NOTA">💬 Solo Mensaje Privado</option>
@@ -1288,12 +1307,15 @@
             <p id="editExecGdpHint" class="text-[10px] text-slate-500 mt-0.5"></p>
           </div>
         </div>
-        <div class="space-y-1.5">
-          <label for="editExecDesc" class="block text-xs font-extrabold text-navy-950">📋 Resumen Ejecutivo * <span class="font-semibold text-slate-500">(Máx. 3.000 caracteres)</span></label>
-          <textarea id="editExecDesc" maxlength="3000" rows="7" required placeholder="Resume en un solo texto: qué hace la medida, a quién beneficia, fuentes o ejemplo comparado, plazos y riesgos acotados..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs leading-relaxed"></textarea>
+        <textarea id="editExecDesc" maxlength="5000" rows="2" required placeholder="1. Explicar medida *" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"></textarea>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <textarea id="editExecTarget" maxlength="5000" rows="2" required placeholder="2. A quién llega y qué cambia *" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"></textarea>
+          <textarea id="editExecSources" maxlength="5000" rows="2" required placeholder="3. Fuentes o ejemplo comparado *" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"></textarea>
+          <textarea id="editExecTimeline" rows="2" placeholder="4. Plazos e hitos de ejecución" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"></textarea>
+          <textarea id="editExecEvidence" maxlength="5000" rows="2" placeholder="5. Evidencia [A/B] y riesgos acotados (opcional)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"></textarea>
         </div>
         <input id="editExecDocUrl" type="url" placeholder="Enlace documento (opcional)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs">✅ Guardar Correcciones y Reenviar a Revisión</button>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs">✅ Guardar Correcciones y Reenviar a E2</button>
       </form>
     </div>
   </div>
@@ -1413,48 +1435,69 @@
     // ==========================================================
     // SEMÁFORO OFICIAL DE ESTADOS E1 – E6 (CÓDIGO ÚNICO)
     // ==========================================================
-    const STAGE_CODES = ['BORRADOR', 'REVISION', 'PROMULGACION'];
+    const STAGE_CODES = ['E1', 'E2', 'E3', 'E4', 'E5', 'E6'];
     const STAGE_INFO = {
-      BORRADOR: {
-        code: 'BORRADOR', short: '1 · Borrador', label: 'Fase 1 — Borrador',
-        badgeCls: 'bg-slate-200 text-slate-800 border border-slate-300', cardBorder: 'border-slate-300 bg-slate-50/30',
-        desc: 'Documento en redacción dentro de la cartera antes de enviarlo a revisión.',
-        canSay: '«Estamos redactando una propuesta enfocada en [área].»',
-        forbidden: 'Dar cifras cerradas o decir que ya está promulgada o vigente.'
+      E1: {
+        code: 'E1',
+        short: 'E1 · En elaboración',
+        label: 'E1 — En elaboración (Borrador interno)',
+        badgeCls: 'bg-slate-200 text-slate-800 border border-slate-300',
+        cardBorder: 'border-slate-300 bg-slate-50/30',
+        desc: 'Borrador interno en redacción dentro de la cartera antes de enviarlo a revisión.',
+        canSay: '«Estamos diseñando una propuesta enfocada en [área].»',
+        forbidden: 'Dar cifras cerradas, comprometer fechas de entrada en vigencia o decir «decreto/ley listo».'
       },
-      REVISION: {
-        code: 'REVISION', short: '2 · Revisión', label: 'Fase 2 — Revisión',
-        badgeCls: 'bg-amber-100 text-amber-900 border border-amber-300', cardBorder: 'border-amber-300 bg-amber-50/15',
-        desc: 'En revisión técnica, fiscal y de gabinete con Hacienda y Presidencia.',
-        canSay: '«La iniciativa se encuentra en revisión técnica y evaluación fiscal.»',
-        forbidden: 'Asegurar que ya fue promulgada o que sus efectos ya están operando.'
+      E2: {
+        code: 'E2',
+        short: 'E2 · Revisión técnica',
+        label: 'E2 — En revisión técnica (Hacienda / Presidencia)',
+        badgeCls: 'bg-amber-100 text-amber-900 border border-amber-300',
+        cardBorder: 'border-slate-200 hover:border-navy-900/40',
+        desc: 'Ingresado a chequeo presupuestario con Hacienda y revisión normativa con Presidencia.',
+        canSay: '«La iniciativa fue ingresada a revisión técnica y financiera con Hacienda.»',
+        forbidden: 'Afirmar que cuenta con doble firma o certificación definitiva.'
       },
-      PROMULGACION: {
-        code: 'PROMULGACION', short: '3 · Promulgación y efectos', label: 'Fase 3 — Promulgación y efectos',
-        badgeCls: 'bg-emerald-100 text-emerald-900 border border-emerald-300', cardBorder: 'border-emerald-300 hover:border-emerald-500',
-        desc: 'Iniciativa aprobada, promulgada y vigente con efectos contabilizados.',
-        canSay: 'Comunicar oficialmente su vigencia y los efectos medidos en la cuenta pública.',
-        forbidden: 'Extrapolar resultados adicionales no respaldados por las cifras oficiales.'
+      E3: {
+        code: 'E3',
+        short: 'E3 · Visado (cola cooldown)',
+        label: 'E3 — Aprobado internamente (en cola por cooldown)',
+        badgeCls: 'bg-blue-100 text-blue-900 border border-blue-300',
+        cardBorder: 'border-blue-300 bg-blue-50/15',
+        desc: 'Cuenta con doble firma / visación interna, pero espera que se abra la ventana de 7 días de la cartera.',
+        canSay: '«Visado internamente con reasignación verificada; listo para ingreso al abrirse el cooldown.»',
+        forbidden: 'Decir que «ya rige», «está operando» o que «ya generó ahorros o empleos».'
+      },
+      E4: {
+        code: 'E4',
+        short: 'E4 · En Árbitro / Debate',
+        label: 'E4 — Ingresado a Árbitro / Debate',
+        badgeCls: 'bg-indigo-100 text-indigo-900 border border-indigo-300',
+        cardBorder: 'border-indigo-300 bg-indigo-50/15',
+        desc: 'Presentado formalmente a evaluación del Árbitro o discusión parlamentaria y debate público.',
+        canSay: '«Ingresado a escrutinio del Árbitro y abierto a debate público.»',
+        forbidden: 'Dar por asegurada la aprobación o presentar proyecciones como hechos cumplidos.'
+      },
+      E5: {
+        code: 'E5',
+        short: 'E5 · Sancionado (pend. ciclo)',
+        label: 'E5 — Sancionado (pendiente de ciclo / Loto)',
+        badgeCls: 'bg-teal-100 text-teal-900 border border-teal-300',
+        cardBorder: 'border-teal-300 bg-teal-50/15',
+        desc: 'Aprobado en su tramitación; aguarda cierre del ciclo y resolución del Loto para verificar impactos reales.',
+        canSay: '«Aprobado en su tramitación; el impacto real se verificará en el próximo ciclo tras el Loto.»',
+        forbidden: 'Atribuirse mejoras de indicadores antes del cierre oficial del ciclo.'
+      },
+      E6: {
+        code: 'E6',
+        short: 'E6 · Vigente (medido)',
+        label: 'E6 — Vigente con impacto medido',
+        badgeCls: 'bg-emerald-100 text-emerald-900 border border-emerald-300',
+        cardBorder: 'border-emerald-300 hover:border-emerald-500',
+        desc: 'Efectos ya contabilizados en la planilla oficial de indicadores tras el cierre del ciclo.',
+        canSay: 'Citar exactamente la variación publicada en la planilla oficial de indicadores.',
+        forbidden: 'Extrapolar beneficios adicionales no confirmados por las cifras oficiales.'
       }
     };
-
-    const AI_PROMPT_TEMPLATE = `Actúa como asesor técnico de un Ministerio del Gobierno de Chile.
-Redacta la siguiente propuesta (Decreto o Proyecto de Ley) en UN SOLO TEXTO continuo, claro y ejecutivo, sin superar los 3.000 caracteres (incluyendo espacios).
-
-Incluye brevemente en este orden:
-1. Qué hace la medida y cómo se implementa.
-2. A quién beneficia y qué resultado medible se espera.
-3. Costo fiscal estimado (% PIB o reasignación interna $0).
-4. Respaldo, fuente o ejemplo comparado (DIPRES, INE, OCDE u otro país).
-5. Plazos principales y riesgos acotados con su mitigación.
-
-Reglas de formato:
-- No uses tablas ni saludos iniciales.
-- Sé concreto y evita relleno.
-- Termina indicando entre paréntesis el total aproximado de caracteres.
-
-Mi idea / borrador:
-[PEGA AQUÍ TU IDEA O DOCUMENTO]`;
 
     const HACIENDA_PILLARS = [
       {
@@ -1515,7 +1558,7 @@ Mi idea / borrador:
     ];
 
     function stageBadge(code) {
-      const st = STAGE_INFO[code] || STAGE_INFO.REVISION;
+      const st = STAGE_INFO[code] || STAGE_INFO.E2;
       return `<span title="${esc(st.label)}" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${st.badgeCls}">${esc(st.short)}</span>`;
     }
 
@@ -1570,9 +1613,9 @@ Mi idea / borrador:
     };
 
     const INITIAL_DECREES = [
-      { id: 'mdec-day1-vivienda', ministryId: 15, ministryName: 'Vivienda y Urbanismo', title: 'Rescate Operativo de Obras Habitacionales', gdpCost: 0, stageCode: 'PROMULGACION', haciendaSigned: true, presidentSigned: true, cabinetVotes: { 15: 'favor', 1: 'favor', 5: 'favor', 6: 'favor' }, desc: 'Agilización administrativa de estados de pago y reajuste polinómico mediante reasignación interna MINVU.', targetImpact: 'Familias beneficiarias con obras detenidas y PyMEs constructoras; reactiva faenas y empleo.', sourcesExample: 'Catastro MINVU / CChC y modelo de pago oportuno de España y Corea del Sur.', signedBy: 'Vivienda y Urbanismo', timestamp: Date.now() - 3600000, dateStr: 'Año 1 · Sem. 1 (Día 1)' },
-      { id: 'mdec-day1-salud', ministryId: 14, ministryName: 'Salud', title: 'Extensión Horaria de Pabellones Quirúrgicos (Tardes y Sábados)', gdpCost: 0, stageCode: 'PROMULGACION', haciendaSigned: true, presidentSigned: true, cabinetVotes: { 14: 'favor', 1: 'favor', 5: 'favor', 6: 'favor' }, desc: 'Uso intensivo de pabellones públicos subutilizados en bloque vespertino (17:00-21:00) y sábados.', targetImpact: 'Pacientes FONASA en lista de espera quirúrgica no GES (+25% cirugías resueltas).', sourcesExample: 'Informe CNEP / MINSAL y plan quirúrgico vespertino NHS (Reino Unido).', signedBy: 'Salud', timestamp: Date.now() - 3500000, dateStr: 'Año 1 · Sem. 1 (Día 1)' },
-      { id: 'mdec-day1-seguridad', ministryId: 1, ministryName: 'Interior y Defensa Nacional', title: 'Corredores de Seguridad Productiva y Vigilancia Fronteriza', gdpCost: 0, stageCode: 'PROMULGACION', haciendaSigned: true, presidentSigned: true, cabinetVotes: { 1: 'favor', 4: 'favor', 5: 'favor', 3: 'favor' }, desc: 'Despliegue coordinado Carabineros, PDI y FF.AA. con pórticos lectores y vigilancia aérea en rutas y frontera.', targetImpact: 'Transportistas, cadenas productivas y comunas fronterizas; reduce encerronas e ingresos irregulares.', sourcesExample: 'CEAD / Subsecretaría del Interior y control fronterizo integrado de Polonia y Canadá.', signedBy: 'Interior y Defensa', timestamp: Date.now() - 3400000, dateStr: 'Año 1 · Sem. 1 (Día 1)' }
+      { id: 'mdec-day1-vivienda', ministryId: 15, ministryName: 'Vivienda y Urbanismo', title: 'Rescate Operativo de Obras Habitacionales', gdpCost: 0, stageCode: 'E6', haciendaSigned: true, presidentSigned: true, cabinetVotes: { 15: 'favor', 1: 'favor', 5: 'favor', 6: 'favor' }, desc: 'Agilización administrativa de estados de pago y reajuste polinómico mediante reasignación interna MINVU.', targetImpact: 'Familias beneficiarias con obras detenidas y PyMEs constructoras; reactiva faenas y empleo.', sourcesExample: 'Catastro MINVU / CChC y modelo de pago oportuno de España y Corea del Sur.', signedBy: 'Vivienda y Urbanismo', timestamp: Date.now() - 3600000, dateStr: 'Año 1 · Sem. 1 (Día 1)' },
+      { id: 'mdec-day1-salud', ministryId: 14, ministryName: 'Salud', title: 'Extensión Horaria de Pabellones Quirúrgicos (Tardes y Sábados)', gdpCost: 0, stageCode: 'E6', haciendaSigned: true, presidentSigned: true, cabinetVotes: { 14: 'favor', 1: 'favor', 5: 'favor', 6: 'favor' }, desc: 'Uso intensivo de pabellones públicos subutilizados en bloque vespertino (17:00-21:00) y sábados.', targetImpact: 'Pacientes FONASA en lista de espera quirúrgica no GES (+25% cirugías resueltas).', sourcesExample: 'Informe CNEP / MINSAL y plan quirúrgico vespertino NHS (Reino Unido).', signedBy: 'Salud', timestamp: Date.now() - 3500000, dateStr: 'Año 1 · Sem. 1 (Día 1)' },
+      { id: 'mdec-day1-seguridad', ministryId: 1, ministryName: 'Interior y Defensa Nacional', title: 'Corredores de Seguridad Productiva y Vigilancia Fronteriza', gdpCost: 0, stageCode: 'E6', haciendaSigned: true, presidentSigned: true, cabinetVotes: { 1: 'favor', 4: 'favor', 5: 'favor', 3: 'favor' }, desc: 'Despliegue coordinado Carabineros, PDI y FF.AA. con pórticos lectores y vigilancia aérea en rutas y frontera.', targetImpact: 'Transportistas, cadenas productivas y comunas fronterizas; reduce encerronas e ingresos irregulares.', sourcesExample: 'CEAD / Subsecretaría del Interior y control fronterizo integrado de Polonia y Canadá.', signedBy: 'Interior y Defensa', timestamp: Date.now() - 3400000, dateStr: 'Año 1 · Sem. 1 (Día 1)' }
     ];
 
     const MINISTRY_SEED = [
@@ -1994,8 +2037,8 @@ Mi idea / borrador:
         if (excludeId && raw.id === excludeId) return false;
         if (Number(raw.ministryId) !== Number(minId)) return false;
         if (raw.presResolution === 'DESCARTADO') return false;
-        const sc = resolveStageCode(raw, 'DECREE');
-        return sc === 'PROMULGACION';
+        const sc = STAGE_CODES.includes(raw.stageCode) ? raw.stageCode : (raw.presidentSigned ? 'E5' : 'E2');
+        return ['E4', 'E5', 'E6'].includes(sc) || raw.presidentSigned === true;
       });
       if (!entered.length) return { available: true, txt: '' };
       const diff = Math.max(...entered.map((d) => Number(d.enteredCycleAt || d.promulgatedAt || d.createdAt || d.timestamp) || 0)) + COOLDOWN_MS - Date.now();
@@ -2005,14 +2048,16 @@ Mi idea / borrador:
     }
 
     function resolveStageCode(raw, kind = 'DECREE') {
-      const sc = String(raw?.stageCode || '').toUpperCase();
-      if (STAGE_CODES.includes(sc)) return sc;
-      // Compatibilidad con registros antiguos E1–E6 guardados en Firebase
-      if (sc === 'E1') return 'BORRADOR';
-      if (['E2', 'E3', 'E4'].includes(sc)) return 'REVISION';
-      if (['E5', 'E6'].includes(sc)) return 'PROMULGACION';
-      if (raw?.presidentSigned === true) return 'PROMULGACION';
-      return 'REVISION';
+      if (STAGE_CODES.includes(raw.stageCode)) return raw.stageCode;
+      if (kind === 'DECREE') {
+        if (raw.presidentSigned === true) return String(raw.id).startsWith('mdec-day1-') ? 'E6' : 'E5';
+        if ((raw.haciendaSigned || raw.haciendaCertified) && raw.presResolution === 'APROBADO') {
+          return getCooldown(raw.ministryId, raw.id).available ? 'E4' : 'E3';
+        }
+        return 'E2';
+      }
+      if (raw.presResolution === 'APROBADO') return 'E4';
+      return 'E2';
     }
 
     function normDec(d) {
@@ -2024,12 +2069,16 @@ Mi idea / borrador:
       });
       const viewedBy = d.viewedBy && typeof d.viewedBy === 'object' ? d.viewedBy : {};
       const stageCode = resolveStageCode(d, 'DECREE');
-      const isProm = stageCode === 'PROMULGACION';
+      const isInCycle = ['E4', 'E5', 'E6'].includes(stageCode) || d.presidentSigned === true;
       return {
-        ...d, kind: 'DECREE', stageCode,
-        stageInfo: STAGE_INFO[stageCode] || STAGE_INFO.REVISION,
+        ...d,
+        kind: 'DECREE',
+        stageCode,
+        stageInfo: STAGE_INFO[stageCode] || STAGE_INFO.E2,
         haciendaSigned: Boolean(d.haciendaSigned || d.haciendaCertified),
-        presidentSigned: isProm, isPromulgated: isProm, isInCycle: isProm,
+        presidentSigned: d.presidentSigned === true || ['E5', 'E6'].includes(stageCode),
+        isPromulgated: d.presidentSigned === true || ['E5', 'E6'].includes(stageCode),
+        isInCycle,
         presResolution: d.presResolution || '',
         privateMessages: Array.isArray(d.privateMessages) ? d.privateMessages : [],
         haciendaThread: Array.isArray(d.haciendaThread) ? d.haciendaThread : [],
@@ -2041,19 +2090,21 @@ Mi idea / borrador:
     function normLaw(p) {
       const viewedBy = p.viewedBy && typeof p.viewedBy === 'object' ? p.viewedBy : {};
       const stageCode = resolveStageCode(p, 'PROP');
-      const isProm = stageCode === 'PROMULGACION';
       const minId = resolveMinId(p);
       return {
-        ...p, kind: 'PROP', ministryId: minId,
+        ...p,
+        kind: 'PROP',
+        ministryId: minId,
         ministryName: p.ministry || p.ministryName || 'Ministerio',
         gdpCost: Number(p.gdp ?? p.gdpCost ?? 0),
         desc: p.justification || p.desc || '',
         signedBy: p.author || p.signedBy || 'Ministro',
         dateStr: p.date || p.dateStr || '',
         stageCode,
-        stageInfo: STAGE_INFO[stageCode] || STAGE_INFO.REVISION,
+        stageInfo: STAGE_INFO[stageCode] || STAGE_INFO.E2,
         haciendaSigned: Boolean(p.haciendaSigned),
-        presidentSigned: isProm, isPromulgated: isProm,
+        presidentSigned: p.presidentSigned === true || ['E5', 'E6'].includes(stageCode),
+        isPromulgated: p.presidentSigned === true || ['E5', 'E6'].includes(stageCode),
         presResolution: p.presResolution || '',
         privateMessages: Array.isArray(p.privateMessages) ? p.privateMessages : [],
         haciendaThread: Array.isArray(p.haciendaThread) ? p.haciendaThread : [],
@@ -2074,16 +2125,18 @@ Mi idea / borrador:
       const m = presCorrectionNote(item);
       if (!m) return '';
       return `<div class="mt-2 p-3 rounded-lg border border-amber-400 bg-amber-50 text-amber-950 text-xs">
-        <div class="font-extrabold uppercase tracking-wider text-[10px] text-amber-800 mb-1">🛠️ Observación de Presidencia · corregir y reenviar a Revisión</div>
+        <div class="font-extrabold uppercase tracking-wider text-[10px] text-amber-800 mb-1">🛠️ Observación de Presidencia · corregir y reenviar a E2</div>
         ${m.subject ? `<div class="font-bold">${esc(m.subject)}</div>` : ''}
         <p class="whitespace-pre-line leading-relaxed mt-0.5">${esc(m.body || '')}</p>
         ${m.time ? `<div class="text-[10px] opacity-70 mt-1">${esc(m.time)}</div>` : ''}
       </div>`;
     }
 
-    // Límite de 3.000 caracteres con contador en tiempo real (cuadro único)
-    const MAX_NORM_CHARS = 3000;
-    const NORM_TEXT_IDS = ['directDecDesc','propJustifInput','editExecDesc','inCorrDesc'];
+    // Límite de 5.000 caracteres con contador en tiempo real (Decretos y Proyectos de Ley)
+    const MAX_NORM_CHARS = 5000;
+    const NORM_TEXT_IDS = ['directDecDesc','directDecTarget','directDecSources','directDecEvidence',
+      'propJustifInput','propTargetInput','propSourcesInput','propTimelineInput','propEvidenceInput',
+      'editExecDesc','editExecTarget','editExecSources','editExecEvidence','inCorrDesc','inCorrTarget','inCorrSources'];
     function updateCharCounter(textarea, counterId, max = MAX_NORM_CHARS) {
       const counter = document.getElementById(counterId);
       if (!counter) return;
@@ -2125,7 +2178,7 @@ Mi idea / borrador:
     // Generador de texto plano para exportación .txt
     function buildItemPlainText(item) {
       const isLaw = item.kind === 'PROP';
-      const st = item.stageInfo || STAGE_INFO[item.stageCode] || STAGE_INFO.REVISION;
+      const st = item.stageInfo || STAGE_INFO[item.stageCode] || STAGE_INFO.E2;
       const costVal = Number(item.gdpCost ?? item.gdp ?? 0);
       const costLine = costVal === 0
         ? '$0 (Reasignación interna / Sin impacto fiscal neto)'
@@ -3075,7 +3128,7 @@ Mi idea / borrador:
       $('activeMinistrySelect').value = minId;
       $('minPortfolioAreaBadge').textContent = `${meta.area} · ${meta.kpi}`;
       $('minCooldownBadge').className = `px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${cd.available ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : 'bg-amber-50 border border-amber-200 text-amber-900'}`;
-      $('minCooldownBadge').textContent = cd.available ? '✓ Lista para Promulgación' : `⏳ Cooldown (${cd.txt} · E3 en cola)`;
+      $('minCooldownBadge').textContent = cd.available ? '✓ Ventana abierta (E4/E5)' : `⏳ Cooldown (${cd.txt} · E3 en cola)`;
 
       $('minActiveTitle').textContent = `Ministerio de ${activeMin.name}`;
       const titularTxt = activeMin.minister && activeMin.minister.toLowerCase() !== 'sin nombrar' ? `Titular: ${activeMin.minister}` : 'Titular por designar';
@@ -3461,7 +3514,7 @@ Mi idea / borrador:
 
       $('hacSemPendingCount').textContent = semPending.length;
       $('hacSemaphoreQueue').innerHTML = !semPending.length
-        ? `<div class="p-4 rounded-xl bg-slate-50 border border-dashed text-center text-xs text-slate-400">Sin decretos ni leyes pendientes de certificación en el flujo de 3 fases.</div>`
+        ? `<div class="p-4 rounded-xl bg-slate-50 border border-dashed text-center text-xs text-slate-400">Sin decretos ni leyes pendientes de certificación en el Semáforo E1–E6.</div>`
         : semPending.map((item) => {
             const isLaw = item.kind === 'PROP';
             return `
@@ -3586,7 +3639,7 @@ Mi idea / borrador:
     });
 
     // ==========================================================
-    // COMPOSITOR UNIFICADO DE LEYES Y DECRETOS (3 FASES)
+    // COMPOSITOR UNIFICADO DE LEYES Y DECRETOS (SEMÁFORO E1–E6)
     // ==========================================================
     function openCreateNormModal(defaultMode = 'DECREE') {
       const u = getEffUser();
@@ -3632,8 +3685,8 @@ Mi idea / borrador:
       const cd = getCooldown(minId);
       hint.className = `text-[11px] font-bold mt-1 ${cd.available ? 'text-emerald-700' : 'text-amber-700'}`;
       hint.textContent = cd.available
-        ? '✓ Cartera disponible para pasar a Promulgación y efectos'
-        : `⏳ En cooldown (${cd.txt}) — se puede redactar en Borrador o Revisión antes de promulgar`;
+        ? '✓ Cartera disponible para pasar a E4/E5 tras doble firma'
+        : `⏳ En cooldown (${cd.txt}) — se redacta en E1/E2 y pasará a cola E3`;
     }
     $('directMinSelect')?.addEventListener('change', updateDirectMinCooldownHint);
 
@@ -3657,16 +3710,12 @@ Mi idea / borrador:
       const u = getEffUser();
       if (!u || u.isPreview) return;
       const minId = Number($('directMinSelect').value), gdp = Math.max(0, Number($('directDecGdp').value) || 0);
-      const rawStage = String($('directDecStageSelect').value || '').toUpperCase();
-      let initStage = STAGE_CODES.includes(rawStage) ? rawStage : 'REVISION';
-      const forcedToRevision = initStage === 'PROMULGACION' && !isAdmin();
-      if (forcedToRevision) initStage = 'REVISION';
-      const isProm = initStage === 'PROMULGACION';
+      const initStage = $('directDecStageSelect').value === 'E1' ? 'E1' : 'E2';
       if (gdp > 0.5) return showToast('Tope máximo de decreto: 0,50% PIB (usa Proyecto de Ley para montos mayores)', 'danger');
       if (fiscalFirewall.active && fiscalFirewall.freezePaidDecrees && gdp > 0 && !isAdmin()) return showToast('Cortafuego Fiscal activo: solo decretos $0', 'danger');
       const minObj = ministries.find((m) => Number(m.id) === minId);
       const docUrl = safeUrl($('directDecDocUrl').value);
-      if (exceedsNormLimit(['directDecDesc'])) return showToast('El texto supera el límite permitido de 3.000 caracteres', 'danger');
+      if (exceedsNormLimit(['directDecDesc','directDecTarget','directDecSources','directDecEvidence'])) return showToast('El texto supera el límite permitido de 5.000 caracteres', 'danger');
 
       isSubmittingDec = true;
       $('signDirectBtn').disabled = true;
@@ -3680,14 +3729,13 @@ Mi idea / borrador:
         gdpCost: gdp,
         stageCode: initStage,
         haciendaSigned: false,
-        presidentSigned: isProm,
-        ...(isProm ? { enteredCycleAt: Date.now() } : {}),
+        presidentSigned: false,
         presResolution: '',
         cabinetVotes: { [minId]: 'favor' },
         desc: $('directDecDesc').value.trim(),
-        targetImpact: '',
-        sourcesExample: '',
-        evidenceRisks: '',
+        targetImpact: $('directDecTarget').value.trim(),
+        sourcesExample: $('directDecSources').value.trim(),
+        evidenceRisks: $('directDecEvidence').value.trim(),
         docUrl,
         docTag: docUrl ? $('directDecDocTag').value : '',
         signedBy: `${minObj.name} (${u.name})`,
@@ -3706,8 +3754,8 @@ Mi idea / borrador:
           $('directDecGdp').value = '0.00';
           $('directDecGdpEquiv').textContent = 'Costo fiscal $0 · Reasignación interna';
           closeModal('createNormModal');
-          addAudit(`Registró decreto "${newDec.title}" en etapa ${STAGE_INFO[initStage].short}`);
-          showToast(forcedToRevision ? `Registrado en ${STAGE_INFO[initStage].short} (solo Presidencia puede pasar directo a Promulgación)` : `Decreto registrado en ${STAGE_INFO[initStage].short}`, forcedToRevision ? 'warn' : undefined);
+          addAudit(`Registró decreto "${newDec.title}" en etapa ${initStage}`);
+          showToast(initStage === 'E1' ? 'Borrador guardado en Mi Ministerio (E1)' : 'Decreto enviado a Revisión Técnica (E2)');
         }
       } finally {
         isSubmittingDec = false;
@@ -3723,13 +3771,9 @@ Mi idea / borrador:
       const minId = Number($('propMinSelect').value);
       const minObj = ministries.find((m) => Number(m.id) === minId);
       const gdp = Math.max(0, Number($('propGdpInput').value) || 0);
-      const rawStage = String($('propStageSelect').value || '').toUpperCase();
-      let initStage = STAGE_CODES.includes(rawStage) ? rawStage : 'REVISION';
-      const forcedToRevision = initStage === 'PROMULGACION' && !isAdmin();
-      if (forcedToRevision) initStage = 'REVISION';
-      const isProm = initStage === 'PROMULGACION';
+      const initStage = $('propStageSelect').value === 'E1' ? 'E1' : 'E2';
       const docUrl = safeUrl($('propDocUrlInput').value);
-      if (exceedsNormLimit(['propJustifInput'])) return showToast('El texto supera el límite permitido de 3.000 caracteres', 'danger');
+      if (exceedsNormLimit(['propJustifInput','propTargetInput','propSourcesInput','propTimelineInput','propEvidenceInput'])) return showToast('El texto supera el límite permitido de 5.000 caracteres', 'danger');
 
       const newLaw = {
         id: 'prop-' + Date.now(),
@@ -3740,17 +3784,16 @@ Mi idea / borrador:
         stageCode: initStage,
         status: $('propStatusInput').value,
         justification: $('propJustifInput').value.trim(),
-        targetImpact: '',
-        sourcesExample: '',
-        timelineHitos: '',
-        evidenceRisks: '',
+        targetImpact: $('propTargetInput').value.trim(),
+        sourcesExample: $('propSourcesInput').value.trim(),
+        timelineHitos: $('propTimelineInput').value.trim(),
+        evidenceRisks: $('propEvidenceInput').value.trim(),
         docUrl,
         docTag: docUrl ? '⚖️ Proyecto de Ley' : '',
         author: u.name,
         date: nowStamp(),
         haciendaSigned: false,
-        presidentSigned: isProm,
-        ...(isProm ? { enteredCycleAt: Date.now() } : {}),
+        presidentSigned: false,
         presResolution: ''
       };
 
@@ -3760,8 +3803,8 @@ Mi idea / borrador:
         $('propGdpInput').value = '0.00';
         updateLawGdpDisplay();
         closeModal('createNormModal');
-        addAudit(`Registró Proyecto de Ley "${newLaw.title}" (${fmtPct(gdp)}% PIB) en ${STAGE_INFO[initStage].short}`);
-        showToast(forcedToRevision ? `Registrado en ${STAGE_INFO[initStage].short} (solo Presidencia puede pasar directo a Promulgación)` : `Proyecto de Ley registrado en ${STAGE_INFO[initStage].short}`, forcedToRevision ? 'warn' : undefined);
+        addAudit(`Registró Proyecto de Ley "${newLaw.title}" (${fmtPct(gdp)}% PIB) en ${initStage}`);
+        showToast(initStage === 'E1' ? 'Borrador de Ley guardado en E1' : 'Proyecto de Ley enviado a Revisión (E2)');
       }
     };
 
